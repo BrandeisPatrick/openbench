@@ -23,6 +23,7 @@ def main():
         for module in (
             "analyze",
             "sensitivity",
+            "cohorts",
             "rotation",
             "subjects",
             "drafts.analyze",

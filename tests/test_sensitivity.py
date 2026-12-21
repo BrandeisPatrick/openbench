@@ -118,3 +118,24 @@ def test_subject_references_ignore_global_advantage():
     assert np.isclose(parts["assigned"].mean(), 0.17)
     check = subjects.subject_means(parts["excess"])
     assert all(np.isclose(stat, 0.05) for stat in check.values())
+
+
+def test_group_omissions_are_nested():
+    from experiments.evidence import cohorts
+
+    models = {m for pair in (*rule.RIVALS, *rule.SHAMS) for m in pair}
+    panel = np.zeros((24, 2, 2, 2, 3, 3, 2, 12), dtype=int)
+    panel[..., 0] = panel[..., 1] = panel[..., 5] = 8
+    results = cohorts.derive({(m, "test"): panel for m in models})
+    assert len(results["mixed_baseline"]) == 3 and len(results["all_comparisons"]) == 6
+    for key, group in results.items():
+        for omit, answer in group.items():
+            assert answer["students"] and answer["controls"]
+            cert = answer["certificate"]
+            assert cert["weight_denominator"] == 1
+            assert not any(
+                row["left"].startswith(omit) or row["right"].startswith(omit)
+                for row in cert["targets"] + cert["controls"]
+            )
+            if key == "mixed_baseline":
+                assert answer["students"] == 2
