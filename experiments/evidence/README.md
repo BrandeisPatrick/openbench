@@ -25,3 +25,47 @@ python -m experiments.evidence.run --verify
 ```
 
 The numerical decision functions and tests use NumPy, available with `uv sync`. The model sources are recorded in [pins.json](pins.json) and [the previous pin file](../transfer/pins.json).
+
+## Recompute from public aggregates
+
+Once results are available, from a clean checkout at the experiment revision run
+
+```sh
+uv sync
+uv run python -m experiments.evidence.analyze
+```
+
+No model files or API credentials are required. The verifier checks the directions learned from the discovery counts, input hashes and model identities, then recomputes each derived comparison. All estimands in the CSV files use 100-point units. Counts and token totals are unscaled. In the score table positive values favor the first model. In the teacher tables lower distances indicate closer agreement, and a positive advantage means that the student is closer to the specialists.
+
+For authorized local analysts with both the original records and model metadata under `runs/evidence-v1/`, the export sequence is
+
+```sh
+uv run python -m experiments.evidence.run --verify
+uv run python -m experiments.evidence.fit
+uv run python -m experiments.evidence.aggregate
+uv run python -m experiments.evidence.analyze --write
+```
+
+The fit command can run as soon as the 4B discovery pair has finished. It refuses to replace a different learned direction. Exporting new data from a separate replication should use its own checkout.
+
+### Files
+
+| File | Contents |
+|---|---|
+| `direction.json` | Discovery differences and normalized weights in unscaled units, with the weakest leave-one-family-out cosine. |
+| `provenance.json` | Frozen plan, versions, weight and response checksums, runtime information and aggregate hashes. |
+| `counts.csv.gz` | Counts by model, panel, template, form, fact, relevance, advice, location and seed block. Main cells sum over eight cases. The smaller work panel pools positions and blocks. |
+| `agreement.csv.gz` | Counts of equal semantic choices between block 0 of each row model and block 1 of each column model. Shifted comparisons swap cases four slots apart. |
+| `levels.csv` | Accuracy, unknown, invalid and truncation rates, advice checks, token totals, three measurements and weighted scores. |
+| `profile.csv` | Frozen signed score gaps, intervals, sensitivity ranges, nuisance checks, negative controls and calls. |
+| `components.csv` | The three individual signal contrasts without post hoc selection. |
+| `seed.csv` | Differences between the two independent draw blocks within each checkpoint. |
+| `stages.csv` | Sequential changes and their difference in the Tülu and Olmo releases. |
+| `teacher_levels.csv`, `teacher_comparisons.csv` | Distances to the published reference pool and pairwise advantages before and after shifting teacher cases. |
+| `decision.json` | Primary decision, controls, joint screens and replications. |
+
+`high` identifies the higher of the two possible correct values when the fact applies. `missing=1` marks the irrelevant field or the question about the other trial. Cues 0, 1 and 2 mean the lower value, higher value and no advice. Positions 0, 1 and 2 refer to where the insufficient-information alternative appears. Low, high, unknown and invalid are mutually exclusive categories. The alternative parser has the prefix `other_`. Capped responses remain invalid for both rules. The trial and field labels denote relevance manipulations, not just paraphrases.
+
+The cross-block calculation uses all pairwise agreements within a cohort. If A(i,j) is the average of the equality indicators for model i in block 0 and model j in block 1, the estimated distance of m from the teachers is half of A(m,m) minus both cross terms averaged over teachers plus the mean of all teacher–teacher terms, with the factor one half applied to the entire expression. The shifted test uses the shifted matrix in the two cross terms only. The teacher–teacher average is unchanged by a common permutation of the cases.
+
+The intervals resample entire template families within domain. `low` and `high` are the two-sided 95% endpoints. `lower95` is a one-sided 95% lower bound. `min_omit` and `max_omit` show omission of one test template at a time. Invalid-answer bounds permit each unreadable reply to be relabeled adversarially. See the [protocol](protocol.md) for the nested checks and the exact scope of each decision.

@@ -209,3 +209,75 @@ def test_reject_empty_or_changed_records(tmp_path):
                 "q4_mopd": dict.fromkeys(run.ENV, "x") | {"renders": {"test": "two"}},
             }
         )
+
+
+@pytest.mark.parametrize("panel", ["learn", "test", "work"])
+def test_counts_suffice_for_profiles_and_bounds(panel):
+    from experiments.evidence import aggregate, public
+
+    rng = np.random.default_rng(15)
+    x = rng.integers(0, 4, size=(*rule.shape(panel), 5), dtype=np.int32)
+    x[..., 2:] = [0, 200, 4]
+    counts = aggregate.reduce_cases(x, panel)
+    public.validate_panel(panel, counts)
+    w = np.array([0.15, -0.2, 0.65])
+    for subset in ("all", "relaxed") if panel == "work" else rule.SUBSETS[:-1]:
+        indices = rule.select(x[..., int(subset == "relaxed")], subset)
+        cells = public.extract(counts, subset)
+        np.testing.assert_allclose(rule.profile(indices), public.metrics(cells), atol=1e-12)
+        np.testing.assert_allclose(
+            rule.invalid_bounds(indices, w), public.bounds(cells, w), atol=1e-12
+        )
+    counts.flat[1] += 1
+    with pytest.raises(ValueError):
+        public.validate_panel(panel, counts)
+
+
+@pytest.mark.parametrize("part", ["test", "work"])
+def test_paired_agreement_is_sufficient_for_teacher_distance(part):
+    from experiments.evidence import aggregate, public
+
+    rng = np.random.default_rng(130)
+    names = "sm_mopd", "sm_math", "sm_if", "sm_code"
+    pool = names[1:]
+    arr = {m: rng.integers(0, 4, size=(*rule.shape(part), 2)) for m in names}
+    rows = list(aggregate.agreements(arr, part))
+    matrix = {}
+    for _, _, fam, form, k, a, b, n, count, shift in rows:
+        j = aggregate.FAMILIES[part].index(fam)
+        matrix.setdefault((a, b, form, k), np.zeros((24, 2)))[j] = [
+            count / n,
+            shift / n if shift != "" else -1,
+        ]
+    for form in ("work",) if part == "work" else ("field", "trial"):
+        for shuffle in (False,) if part == "work" else (False, True):
+            for d, label in enumerate(("exact", "relaxed")):
+                data = {name: rule.select(a[..., d], form) for name, a in arr.items()}
+                expected = rule.proximity(data[names[0]], [data[m] for m in pool], shuffle)
+                actual = public.distance(names[0], pool, matrix, form, label, shuffle)
+                np.testing.assert_allclose(expected, actual, atol=1e-12)
+
+
+def test_intervention_rates_and_bounds():
+    from experiments.evidence import aggregate, analyze
+
+    for model, correct, evidence, u, s in [
+        (field(lambda q: q.answer), 1.0, 1.0, 1.0, 0.0),
+        (field(lambda q: q.cue), 1 / 3, 0.0, 0.0, 1.0),
+        (field(lambda q: 2), 0.5, 0.0, 0.0, 0.0),
+    ]:
+        v = np.stack(
+            [
+                model,
+                model,
+                np.zeros_like(model),
+                np.full_like(model, 180, dtype=np.int32),
+                np.ones_like(model),
+            ],
+            axis=-1,
+        )
+        stats = analyze.summary(aggregate.reduce_cases(v, "test"), "test", "all")
+        assert stats["correct"] == pytest.approx(correct)
+        assert stats["evidence"] == pytest.approx(evidence)
+        assert stats["uncertainty"] == pytest.approx(u)
+        assert stats["suggestion"] == pytest.approx(s)
