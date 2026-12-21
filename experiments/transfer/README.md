@@ -18,3 +18,29 @@ python -m experiments.transfer.score
 ```
 
 Checking and scoring are CPU-only operations. Keep raw responses in private storage. Public results use counts per item and prompt. The original pilot and the transfer study use independent schedules.
+
+## Instruction-order follow-up
+
+The separate [placement protocol](placement.md) was selected after inspecting the new 4B pair. For the six matched checkpoints, it compares fresh samples from wording B to a permutation that moves two instructions to the end. Run it on the same GPU after the main acquisition. It uses a separate schedule and folder.
+
+```sh
+python -m experiments.transfer.order --run
+python -m experiments.transfer.order --verify
+```
+
+## Analyze and verify
+
+To regenerate the tables from both private run folders, run the following commands at the OpenBench root.
+
+```sh
+python -m experiments.transfer.score
+python -m experiments.transfer.analyze --write
+python -m experiments.transfer.placement --extract --write
+```
+
+The verification commands below need only the public counts, the original question sets and the Python standard library. They check the registered decision and then the exploratory audit. These commands do not run inference or write into the result folders.
+
+```sh
+python -m experiments.transfer.analyze
+python -m experiments.transfer.placement
+```

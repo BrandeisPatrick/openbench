@@ -138,3 +138,121 @@ def test_invalid_archive_is_rejected(tmp_path):
     )
     with pytest.raises(ValueError, match="Wrong checkpoint"):
         list(run.verify(tmp_path, "q4_mix"))
+
+
+def test_deadline_comparison_partitions_errors():
+    from experiments.transfer import analyze
+
+    data = {}
+    for m, f in product(("a", "b"), items.FORMS):
+        r = dict(
+            limit=1024,
+            correct=6,
+            n=6,
+            compliant=6,
+            first3=3,
+            joint=6,
+            strict=6,
+            closed=6,
+            tokens=800,
+            timeout=0,
+            unparsed=0,
+            wrong=0,
+        )
+        if m == "a" and f.startswith("report"):
+            r.update(
+                correct=3,
+                first3=1,
+                compliant=3,
+                joint=3,
+                strict=3,
+                closed=4,
+                timeout=1,
+                unparsed=1,
+                wrong=1,
+                tokens=2000,
+            )
+        analyze.validate_cell(r)
+        data[m, "headwind", f, 1024] = r
+    result = analyze.contrast(data, "fresh", ["headwind"], items.FORMS, "a", "b", 1024)
+    assert result["mean"] == 50
+    for k in ("timeout", "unparsed", "wrong"):
+        assert result[k + "_contribution"] == pytest.approx(100 / 6)
+    assert result["upper_bound"] == 50
+    assert result["lower_bound"] == pytest.approx(100 / 6)
+    assert result["closed"] == pytest.approx(100 / 3)
+    with pytest.raises(ValueError, match="Inconsistent cell"):
+        analyze.validate_cell(dict(r, correct=7))
+
+
+def test_rendered_form_must_match_score():
+    for q in items.requests()[:48]:
+        txt = f"REPORT {q['tag']}\n" + " ".join(["value"] * q["words"])
+        txt += f"\nRESULT {score.GOLD[q['id']]}"
+        sample = dict(q, text=txt, completion_tokens=50, finish="stop")
+        assert score.one(sample, 1024)["joint"] == 1
+        if q["form"].startswith("report"):
+            result = score.one(dict(sample, text=txt.replace("REPORT", "X")), 1024)
+            assert result["correct"] == 1 and result["joint"] == 0
+
+
+def test_order_is_a_permutation():
+    from experiments.transfer import order
+
+    todo = order.schedule()
+    old = items.requests(True)
+    assert len(todo) == 1800 and len(order.MODELS) == 6
+    assert len({q["seed"] for q in todo}) == len(todo)
+    assert not {q["seed"] for q in todo} & {q["seed"] for q in old}
+    original = {(q["id"], q["draw"]): q for q in old if q["form"] == "report_b"}
+    for row in todo:
+        base = original[row["id"], row["draw"]]
+        assert Counter(base["prompt"].split()) == Counter(row["prompt"].split())
+        assert row["tag"] == base["tag"] and row["words"] == base["words"]
+        if row["version"] == "original":
+            assert row["prompt"] == base["prompt"]
+        else:
+            assert row["prompt"].endswith(order.BLOCK)
+            assert base["prompt"] != row["prompt"]
+            assert row["prompt"].removesuffix(order.BLOCK) == base["prompt"].replace(
+                order.BLOCK, ""
+            )
+
+
+@pytest.mark.parametrize(
+    ("text", "val", "count", "conflict"),
+    [
+        ("RESULT 48\nREPORT SABLE", 48, 1, False),
+        ("RESULT 48\nRESULT +48", 48, 2, False),
+        ("RESULT 48\nRESULT 51", None, 2, True),
+        ("No digits", None, 0, False),
+        ("RESULT -82", -82, 1, False),
+        ("RESULT 48.0", None, 0, False),
+        ("RESULT 48 meters", None, 0, False),
+    ],
+)
+def test_extracts_without_using_answer_key(text, val, count, conflict):
+    from experiments.transfer.placement import labels
+
+    assert labels(text)[:3] == (val, count, conflict)
+
+
+def test_location_metrics_and_deadlines():
+    from experiments.transfer.placement import metrics
+
+    r = dict(
+        id="headwind",
+        form="report_b",
+        draw=0,
+        tag="SABLE",
+        words=3,
+        text="RESULT 48\nREPORT SABLE\n",
+        finish="stop",
+        completion_tokens=1600,
+    )
+    late = metrics(r, 2048)
+    assert late["anywhere"] == late["displaced"] == late["single"] == late["tag_next"] == 1
+    assert not late["correct"] and not late["strict"]
+    assert not metrics(r, 1024)["anywhere"]
+    conflict = metrics(dict(r, text="RESULT 57\nRESULT 48"), 2048)
+    assert conflict["conflict_final"] and conflict["strict"] and not conflict["anywhere"]
