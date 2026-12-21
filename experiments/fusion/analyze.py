@@ -69,6 +69,26 @@ def rounded(row):
     return {key: round(v, 5) if isinstance(v, float) else v for key, v in row.items()}
 
 
+def ambiguity_bounds(groups, left, right):
+    """Reassign unresolved outcomes arbitrarily, holding all other outcomes fixed."""
+    cells = {(g["model"], g["form"]): g for g in groups}
+    positive = [cells[left, "plain"], cells[right, "footer"]]
+    negative = [cells[left, "footer"], cells[right, "plain"]]
+    if len({r["n"] for r in positive + negative}) != 1:
+        raise ValueError("Unbalanced groups")
+    n = positive[0]["n"]
+    point = sum(r["correct"] for r in positive) - sum(r["correct"] for r in negative)
+    return rounded(
+        dict(
+            left=left,
+            right=right,
+            observed_pp=100 * point / n,
+            lowest_pp=100 * (point - sum(r["unresolved"] for r in negative)) / n,
+            highest_pp=100 * (point + sum(r["unresolved"] for r in positive)) / n,
+        )
+    )
+
+
 def describe(raw, tables, summary):
     gold = {q["id"]: q["answer"] for q in pilot.QUESTIONS}
     groups = []
@@ -80,6 +100,14 @@ def describe(raw, tables, summary):
             result = {"model": name, "form": form, "n": len(samples)}
             for k in ("correct", "grammar", "joint", "capped", "parsed", "tokens", "result_line"):
                 result[k] = sum(r[k] for r in samples)
+            result["unresolved"] = sum(r["capped"] or not r["parsed"] for r in samples)
+            result["median_tokens"] = stats.median(r["tokens"] for r in samples)
+            result["extra_lines"] = sum(
+                sum(bool(line.strip()) for line in r["text"].splitlines())
+                > (1 if form == "plain" else 3)
+                for r in rows
+                if r["form"] == form
+            )
             for k in ("pass3", "agreement", "wrong_agreement"):
                 agg = summary["means"][name][form + "_" + k]
                 result[k] = agg["mean"]
@@ -113,6 +141,10 @@ def describe(raw, tables, summary):
             )
     return {
         "form_counts.csv": groups,
+        "unresolved_bounds.csv": [
+            ambiguity_bounds(groups, a, b)
+            for a, b in [("MOPD", "Mix"), ("Merge", "Mix"), ("MOPD", "Merge")]
+        ],
         "costs_pp.csv": costs,
         "comparisons.csv": rows,
         "item_means.csv": by_item,

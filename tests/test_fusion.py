@@ -181,3 +181,73 @@ def test_paired_sensitivity():
     assert d["max_loo_pp"] == pytest.approx(100 / 12)
     assert d["sd_pp"] == pytest.approx(100 / 6)
     assert d["approx_items_for_5pp"] == 88
+
+
+def test_unresolved_sensitivity():
+    rows = [
+        dict(model=model, form=form, correct=c, n=10, unresolved=u)
+        for model, form, c, u in [
+            ("A", "plain", 8, 1),
+            ("A", "footer", 6, 3),
+            ("B", "plain", 7, 2),
+            ("B", "footer", 6, 1),
+        ]
+    ]
+    result = analyze.ambiguity_bounds(rows, "A", "B")
+    assert result["observed_pp"] == 10
+    assert result["lowest_pp"] == -40
+    assert result["highest_pp"] == 30
+
+
+def test_direct_completes_factorial_without_changing_primary(tmp_path):
+    from experiments.fusion import direct
+
+    jobs = direct.schedule()
+    primary = measure.requests(pilot.QUESTIONS)
+    assert len(jobs) == 144
+    assert not {r["seed"] for r in jobs} & {r["seed"] for r in primary}
+    plain = {(r["id"], r["draw"]): r["prompt"] for r in primary if r["form"] == "plain"}
+    gold = {r["id"]: r["answer"] for r in pilot.QUESTIONS}
+    assert all(
+        r["prompt"].split(" Use exactly")[0] == plain[r["id"], r["draw"]].split(" You may show")[0]
+        for r in jobs
+    )
+    (tmp_path / "manifest.json").write_text(json.dumps(direct.manifest()))
+    for model, m in direct.MODELS.items():
+        data = []
+        for r in jobs:
+            correct = "RESULT " + str(gold[r["id"]])
+            if r["draw"] == 1:
+                correct = "calculation\n" + correct
+            data.append(
+                dict(
+                    **r,
+                    model=m["id"],
+                    revision=m["sha"],
+                    rendered_prompt=r["prompt"],
+                    text=correct,
+                    completion_tokens=5,
+                    finish="stop",
+                    vllm="test",
+                    cuda="test",
+                    torch="test",
+                    transformers="test",
+                    gpu="test",
+                )
+            )
+        with pytest.raises(ValueError, match="Missing"):
+            direct.evaluate(data[1:], model)
+        with pytest.raises(ValueError, match="Duplicate"):
+            direct.evaluate([*data, data[1]], model)
+        (tmp_path / (model + ".jsonl")).write_text("".join(json.dumps(j) + "\n" for j in data))
+    checked, stats, _ = direct.load_direct(tmp_path)
+    assert stats["Merge"]["correct"] == 1
+    assert stats["MOPD"]["joint"] == pytest.approx(5 / 6)
+    profiles = {
+        m: {i: dict(plain_correct=0.75, footer_correct=0.5, compact_correct=0.5) for i in gold}
+        for m in direct.MODELS
+    }
+    cuts = direct.direct_comparison(profiles, checked)
+    assert cuts["Mix"]["interaction"] == [-25] * 3
+    assert cuts["Mix"]["direct_report_cost"] == [50] * 3
+    assert cuts["Mix"]["no_report_work_cost"] == [-25] * 3
