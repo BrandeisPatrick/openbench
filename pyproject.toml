@@ -16,6 +16,7 @@ openbench = "openbench.cli:main"
 
 [dependency-groups]
 dev = [
+    "numpy>=2.3,<3",
     "pytest>=8.0",
     "ruff>=0.6",
 ]

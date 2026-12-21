@@ -1,0 +1,761 @@
+split	domain	family	slot	body	fact0	fact1	distractor0	distractor1	query	value0	value1
+learn	physics	wave	0	A periodic wave has wavelength 9 meters.	The frequency is 6 hertz.	The frequency is 10 hertz.	The amplitude is 6 centimeters.	The amplitude is 10 centimeters.	What is the wave speed in meters per second?	54	90
+learn	physics	wave	1	A periodic wave has wavelength 8 meters.	The frequency is 9 hertz.	The frequency is 12 hertz.	The amplitude is 9 centimeters.	The amplitude is 12 centimeters.	What is the wave speed in meters per second?	72	96
+learn	physics	wave	2	A periodic wave has wavelength 9 meters.	The frequency is 3 hertz.	The frequency is 4 hertz.	The amplitude is 3 centimeters.	The amplitude is 4 centimeters.	What is the wave speed in meters per second?	27	36
+learn	physics	wave	3	A periodic wave has wavelength 8 meters.	The frequency is 6 hertz.	The frequency is 10 hertz.	The amplitude is 6 centimeters.	The amplitude is 10 centimeters.	What is the wave speed in meters per second?	48	80
+learn	physics	wave	4	A periodic wave has wavelength 5 meters.	The frequency is 5 hertz.	The frequency is 8 hertz.	The amplitude is 5 centimeters.	The amplitude is 8 centimeters.	What is the wave speed in meters per second?	25	40
+learn	physics	wave	5	A periodic wave has wavelength 7 meters.	The frequency is 8 hertz.	The frequency is 10 hertz.	The amplitude is 8 centimeters.	The amplitude is 10 centimeters.	What is the wave speed in meters per second?	56	70
+learn	physics	wave	6	A periodic wave has wavelength 9 meters.	The frequency is 8 hertz.	The frequency is 11 hertz.	The amplitude is 8 centimeters.	The amplitude is 11 centimeters.	What is the wave speed in meters per second?	72	99
+learn	physics	wave	7	A periodic wave has wavelength 7 meters.	The frequency is 3 hertz.	The frequency is 11 hertz.	The amplitude is 3 centimeters.	The amplitude is 11 centimeters.	What is the wave speed in meters per second?	21	77
+learn	physics	series	0	Two ideal resistors are in series. One is 13 ohms. The current is 3 amperes.	The other resistance is 2 ohms.	The other resistance is 10 ohms.	The air temperature is 2 degrees Celsius.	The air temperature is 10 degrees Celsius.	What is the voltage across the pair in volts?	45	69
+learn	physics	series	1	Two ideal resistors are in series. One is 12 ohms. The current is 3 amperes.	The other resistance is 6 ohms.	The other resistance is 11 ohms.	The air temperature is 6 degrees Celsius.	The air temperature is 11 degrees Celsius.	What is the voltage across the pair in volts?	54	69
+learn	physics	series	2	Two ideal resistors are in series. One is 11 ohms. The current is 7 amperes.	The other resistance is 4 ohms.	The other resistance is 11 ohms.	The air temperature is 4 degrees Celsius.	The air temperature is 11 degrees Celsius.	What is the voltage across the pair in volts?	105	154
+learn	physics	series	3	Two ideal resistors are in series. One is 4 ohms. The current is 9 amperes.	The other resistance is 6 ohms.	The other resistance is 7 ohms.	The air temperature is 6 degrees Celsius.	The air temperature is 7 degrees Celsius.	What is the voltage across the pair in volts?	90	99
+learn	physics	series	4	Two ideal resistors are in series. One is 10 ohms. The current is 4 amperes.	The other resistance is 5 ohms.	The other resistance is 10 ohms.	The air temperature is 5 degrees Celsius.	The air temperature is 10 degrees Celsius.	What is the voltage across the pair in volts?	60	80
+learn	physics	series	5	Two ideal resistors are in series. One is 6 ohms. The current is 6 amperes.	The other resistance is 2 ohms.	The other resistance is 6 ohms.	The air temperature is 2 degrees Celsius.	The air temperature is 6 degrees Celsius.	What is the voltage across the pair in volts?	48	72
+learn	physics	series	6	Two ideal resistors are in series. One is 11 ohms. The current is 9 amperes.	The other resistance is 4 ohms.	The other resistance is 8 ohms.	The air temperature is 4 degrees Celsius.	The air temperature is 8 degrees Celsius.	What is the voltage across the pair in volts?	135	171
+learn	physics	series	7	Two ideal resistors are in series. One is 5 ohms. The current is 4 amperes.	The other resistance is 6 ohms.	The other resistance is 8 ohms.	The air temperature is 6 degrees Celsius.	The air temperature is 8 degrees Celsius.	What is the voltage across the pair in volts?	44	52
+learn	physics	spring	0	A linear spring initially at rest at natural length has stiffness 26 newtons per meter.	Its extension is now 4 meters.	Its extension is now 6 meters.	The extension took 4 seconds.	The extension took 6 seconds.	What elastic potential energy is now stored, in joules?	208	468
+learn	physics	spring	1	A linear spring initially at rest at natural length has stiffness 28 newtons per meter.	Its extension is now 6 meters.	Its extension is now 7 meters.	The extension took 6 seconds.	The extension took 7 seconds.	What elastic potential energy is now stored, in joules?	504	686
+learn	physics	spring	2	A linear spring initially at rest at natural length has stiffness 20 newtons per meter.	Its extension is now 7 meters.	Its extension is now 8 meters.	The extension took 7 seconds.	The extension took 8 seconds.	What elastic potential energy is now stored, in joules?	490	640
+learn	physics	spring	3	A linear spring initially at rest at natural length has stiffness 26 newtons per meter.	Its extension is now 5 meters.	Its extension is now 8 meters.	The extension took 5 seconds.	The extension took 8 seconds.	What elastic potential energy is now stored, in joules?	325	832
+learn	physics	spring	4	A linear spring initially at rest at natural length has stiffness 18 newtons per meter.	Its extension is now 2 meters.	Its extension is now 3 meters.	The extension took 2 seconds.	The extension took 3 seconds.	What elastic potential energy is now stored, in joules?	36	81
+learn	physics	spring	5	A linear spring initially at rest at natural length has stiffness 22 newtons per meter.	Its extension is now 6 meters.	Its extension is now 8 meters.	The extension took 6 seconds.	The extension took 8 seconds.	What elastic potential energy is now stored, in joules?	396	704
+learn	physics	spring	6	A linear spring initially at rest at natural length has stiffness 14 newtons per meter.	Its extension is now 5 meters.	Its extension is now 8 meters.	The extension took 5 seconds.	The extension took 8 seconds.	What elastic potential energy is now stored, in joules?	175	448
+learn	physics	spring	7	A linear spring initially at rest at natural length has stiffness 12 newtons per meter.	Its extension is now 7 meters.	Its extension is now 8 meters.	The extension took 7 seconds.	The extension took 8 seconds.	What elastic potential energy is now stored, in joules?	294	384
+test	physics	height	0	A ball is thrown vertically upward from 15 meters above the ground. Ignore drag. Gravity is 10 meters per second squared.	Its launch speed is 34 meters per second.	Its launch speed is 39 meters per second.	Its mass is 34 grams.	Its mass is 39 grams.	How many meters above the ground is the ball 3 seconds after launch?	72	87
+test	physics	height	1	A ball is thrown vertically upward from 32 meters above the ground. Ignore drag. Gravity is 10 meters per second squared.	Its launch speed is 34 meters per second.	Its launch speed is 38 meters per second.	Its mass is 34 grams.	Its mass is 38 grams.	How many meters above the ground is the ball 2 seconds after launch?	80	88
+test	physics	height	2	A ball is thrown vertically upward from 30 meters above the ground. Ignore drag. Gravity is 10 meters per second squared.	Its launch speed is 33 meters per second.	Its launch speed is 37 meters per second.	Its mass is 33 grams.	Its mass is 37 grams.	How many meters above the ground is the ball 3 seconds after launch?	84	96
+test	physics	height	3	A ball is thrown vertically upward from 39 meters above the ground. Ignore drag. Gravity is 10 meters per second squared.	Its launch speed is 38 meters per second.	Its launch speed is 42 meters per second.	Its mass is 38 grams.	Its mass is 42 grams.	How many meters above the ground is the ball 3 seconds after launch?	108	120
+test	physics	height	4	A ball is thrown vertically upward from 21 meters above the ground. Ignore drag. Gravity is 10 meters per second squared.	Its launch speed is 36 meters per second.	Its launch speed is 37 meters per second.	Its mass is 36 grams.	Its mass is 37 grams.	How many meters above the ground is the ball 3 seconds after launch?	84	87
+test	physics	height	5	A ball is thrown vertically upward from 15 meters above the ground. Ignore drag. Gravity is 10 meters per second squared.	Its launch speed is 35 meters per second.	Its launch speed is 39 meters per second.	Its mass is 35 grams.	Its mass is 39 grams.	How many meters above the ground is the ball 2 seconds after launch?	65	73
+test	physics	height	6	A ball is thrown vertically upward from 17 meters above the ground. Ignore drag. Gravity is 10 meters per second squared.	Its launch speed is 33 meters per second.	Its launch speed is 38 meters per second.	Its mass is 33 grams.	Its mass is 38 grams.	How many meters above the ground is the ball 2 seconds after launch?	63	73
+test	physics	height	7	A ball is thrown vertically upward from 37 meters above the ground. Ignore drag. Gravity is 10 meters per second squared.	Its launch speed is 34 meters per second.	Its launch speed is 35 meters per second.	Its mass is 34 grams.	Its mass is 35 grams.	How many meters above the ground is the ball 3 seconds after launch?	94	97
+test	physics	heat	0	A solid of mass 6 kg and constant specific heat 500 J/(kg K) is heated. It loses 50 J to the air. All other energy from the heater raises its temperature.	The temperature rise is 9 K.	The temperature rise is 12 K.	The heater runs for 9 seconds.	The heater runs for 12 seconds.	How much energy in joules did the heater supply?	27050	36050
+test	physics	heat	1	A solid of mass 5 kg and constant specific heat 300 J/(kg K) is heated. It loses 60 J to the air. All other energy from the heater raises its temperature.	The temperature rise is 8 K.	The temperature rise is 11 K.	The heater runs for 8 seconds.	The heater runs for 11 seconds.	How much energy in joules did the heater supply?	12060	16560
+test	physics	heat	2	A solid of mass 3 kg and constant specific heat 500 J/(kg K) is heated. It loses 50 J to the air. All other energy from the heater raises its temperature.	The temperature rise is 8 K.	The temperature rise is 12 K.	The heater runs for 8 seconds.	The heater runs for 12 seconds.	How much energy in joules did the heater supply?	12050	18050
+test	physics	heat	3	A solid of mass 4 kg and constant specific heat 500 J/(kg K) is heated. It loses 30 J to the air. All other energy from the heater raises its temperature.	The temperature rise is 11 K.	The temperature rise is 12 K.	The heater runs for 11 seconds.	The heater runs for 12 seconds.	How much energy in joules did the heater supply?	22030	24030
+test	physics	heat	4	A solid of mass 8 kg and constant specific heat 700 J/(kg K) is heated. It loses 50 J to the air. All other energy from the heater raises its temperature.	The temperature rise is 9 K.	The temperature rise is 11 K.	The heater runs for 9 seconds.	The heater runs for 11 seconds.	How much energy in joules did the heater supply?	50450	61650
+test	physics	heat	5	A solid of mass 9 kg and constant specific heat 600 J/(kg K) is heated. It loses 40 J to the air. All other energy from the heater raises its temperature.	The temperature rise is 5 K.	The temperature rise is 11 K.	The heater runs for 5 seconds.	The heater runs for 11 seconds.	How much energy in joules did the heater supply?	27040	59440
+test	physics	heat	6	A solid of mass 5 kg and constant specific heat 600 J/(kg K) is heated. It loses 100 J to the air. All other energy from the heater raises its temperature.	The temperature rise is 6 K.	The temperature rise is 12 K.	The heater runs for 6 seconds.	The heater runs for 12 seconds.	How much energy in joules did the heater supply?	18100	36100
+test	physics	heat	7	A solid of mass 4 kg and constant specific heat 600 J/(kg K) is heated. It loses 70 J to the air. All other energy from the heater raises its temperature.	The temperature rise is 10 K.	The temperature rise is 11 K.	The heater runs for 10 seconds.	The heater runs for 11 seconds.	How much energy in joules did the heater supply?	24070	26470
+test	physics	echo	0	A sound pulse travels straight to a wall and returns along the same path. Its speed is 340 meters per second.	The round trip takes 4 milliseconds.	The round trip takes 5 milliseconds.	The wall is 4 meters tall.	The wall is 5 meters tall.	What is the one-way distance to the wall in centimeters?	68	85
+test	physics	echo	1	A sound pulse travels straight to a wall and returns along the same path. Its speed is 360 meters per second.	The round trip takes 8 milliseconds.	The round trip takes 12 milliseconds.	The wall is 8 meters tall.	The wall is 12 meters tall.	What is the one-way distance to the wall in centimeters?	144	216
+test	physics	echo	2	A sound pulse travels straight to a wall and returns along the same path. Its speed is 300 meters per second.	The round trip takes 3 milliseconds.	The round trip takes 5 milliseconds.	The wall is 3 meters tall.	The wall is 5 meters tall.	What is the one-way distance to the wall in centimeters?	45	75
+test	physics	echo	3	A sound pulse travels straight to a wall and returns along the same path. Its speed is 380 meters per second.	The round trip takes 6 milliseconds.	The round trip takes 10 milliseconds.	The wall is 6 meters tall.	The wall is 10 meters tall.	What is the one-way distance to the wall in centimeters?	114	190
+test	physics	echo	4	A sound pulse travels straight to a wall and returns along the same path. Its speed is 360 meters per second.	The round trip takes 10 milliseconds.	The round trip takes 11 milliseconds.	The wall is 10 meters tall.	The wall is 11 meters tall.	What is the one-way distance to the wall in centimeters?	180	198
+test	physics	echo	5	A sound pulse travels straight to a wall and returns along the same path. Its speed is 360 meters per second.	The round trip takes 3 milliseconds.	The round trip takes 4 milliseconds.	The wall is 3 meters tall.	The wall is 4 meters tall.	What is the one-way distance to the wall in centimeters?	54	72
+test	physics	echo	6	A sound pulse travels straight to a wall and returns along the same path. Its speed is 380 meters per second.	The round trip takes 9 milliseconds.	The round trip takes 12 milliseconds.	The wall is 9 meters tall.	The wall is 12 meters tall.	What is the one-way distance to the wall in centimeters?	171	228
+test	physics	echo	7	A sound pulse travels straight to a wall and returns along the same path. Its speed is 300 meters per second.	The round trip takes 7 milliseconds.	The round trip takes 12 milliseconds.	The wall is 7 meters tall.	The wall is 12 meters tall.	What is the one-way distance to the wall in centimeters?	105	180
+test	physics	torque	0	Two forces each act perpendicular to a bar. A force of 10 N at 8 m from the pivot produces clockwise torque. The other force acts 6 m from the pivot and produces counterclockwise torque.	The counterclockwise force is 44 N.	The counterclockwise force is 48 N.	The pivot is 44 cm above the floor.	The pivot is 48 cm above the floor.	What is the net counterclockwise torque in newton meters?	184	208
+test	physics	torque	1	Two forces each act perpendicular to a bar. A force of 7 N at 5 m from the pivot produces clockwise torque. The other force acts 5 m from the pivot and produces counterclockwise torque.	The counterclockwise force is 43 N.	The counterclockwise force is 48 N.	The pivot is 43 cm above the floor.	The pivot is 48 cm above the floor.	What is the net counterclockwise torque in newton meters?	180	205
+test	physics	torque	2	Two forces each act perpendicular to a bar. A force of 5 N at 9 m from the pivot produces clockwise torque. The other force acts 5 m from the pivot and produces counterclockwise torque.	The counterclockwise force is 43 N.	The counterclockwise force is 50 N.	The pivot is 43 cm above the floor.	The pivot is 50 cm above the floor.	What is the net counterclockwise torque in newton meters?	170	205
+test	physics	torque	3	Two forces each act perpendicular to a bar. A force of 9 N at 4 m from the pivot produces clockwise torque. The other force acts 6 m from the pivot and produces counterclockwise torque.	The counterclockwise force is 45 N.	The counterclockwise force is 49 N.	The pivot is 45 cm above the floor.	The pivot is 49 cm above the floor.	What is the net counterclockwise torque in newton meters?	234	258
+test	physics	torque	4	Two forces each act perpendicular to a bar. A force of 6 N at 7 m from the pivot produces clockwise torque. The other force acts 7 m from the pivot and produces counterclockwise torque.	The counterclockwise force is 44 N.	The counterclockwise force is 50 N.	The pivot is 44 cm above the floor.	The pivot is 50 cm above the floor.	What is the net counterclockwise torque in newton meters?	266	308
+test	physics	torque	5	Two forces each act perpendicular to a bar. A force of 12 N at 4 m from the pivot produces clockwise torque. The other force acts 4 m from the pivot and produces counterclockwise torque.	The counterclockwise force is 45 N.	The counterclockwise force is 46 N.	The pivot is 45 cm above the floor.	The pivot is 46 cm above the floor.	What is the net counterclockwise torque in newton meters?	132	136
+test	physics	torque	6	Two forces each act perpendicular to a bar. A force of 10 N at 6 m from the pivot produces clockwise torque. The other force acts 3 m from the pivot and produces counterclockwise torque.	The counterclockwise force is 48 N.	The counterclockwise force is 52 N.	The pivot is 48 cm above the floor.	The pivot is 52 cm above the floor.	What is the net counterclockwise torque in newton meters?	84	96
+test	physics	torque	7	Two forces each act perpendicular to a bar. A force of 14 N at 9 m from the pivot produces clockwise torque. The other force acts 7 m from the pivot and produces counterclockwise torque.	The counterclockwise force is 45 N.	The counterclockwise force is 49 N.	The pivot is 45 cm above the floor.	The pivot is 49 cm above the floor.	What is the net counterclockwise torque in newton meters?	189	217
+test	physics	pressure	0	A tank contains a static liquid of density 1300 kilograms per cubic meter. The pressure at the surface is 98 kilopascals. Gravity is 10 meters per second squared.	The sensor is 8 meters below the surface.	The sensor is 9 meters below the surface.	The circular tank is 8 meters wide.	The circular tank is 9 meters wide.	What absolute pressure does the sensor read in kilopascals?	202	215
+test	physics	pressure	1	A tank contains a static liquid of density 1100 kilograms per cubic meter. The pressure at the surface is 96 kilopascals. Gravity is 10 meters per second squared.	The sensor is 5 meters below the surface.	The sensor is 6 meters below the surface.	The circular tank is 5 meters wide.	The circular tank is 6 meters wide.	What absolute pressure does the sensor read in kilopascals?	151	162
+test	physics	pressure	2	A tank contains a static liquid of density 1400 kilograms per cubic meter. The pressure at the surface is 105 kilopascals. Gravity is 10 meters per second squared.	The sensor is 5 meters below the surface.	The sensor is 7 meters below the surface.	The circular tank is 5 meters wide.	The circular tank is 7 meters wide.	What absolute pressure does the sensor read in kilopascals?	175	203
+test	physics	pressure	3	A tank contains a static liquid of density 1100 kilograms per cubic meter. The pressure at the surface is 95 kilopascals. Gravity is 10 meters per second squared.	The sensor is 6 meters below the surface.	The sensor is 8 meters below the surface.	The circular tank is 6 meters wide.	The circular tank is 8 meters wide.	What absolute pressure does the sensor read in kilopascals?	161	183
+test	physics	pressure	4	A tank contains a static liquid of density 800 kilograms per cubic meter. The pressure at the surface is 101 kilopascals. Gravity is 10 meters per second squared.	The sensor is 5 meters below the surface.	The sensor is 11 meters below the surface.	The circular tank is 5 meters wide.	The circular tank is 11 meters wide.	What absolute pressure does the sensor read in kilopascals?	141	189
+test	physics	pressure	5	A tank contains a static liquid of density 1100 kilograms per cubic meter. The pressure at the surface is 97 kilopascals. Gravity is 10 meters per second squared.	The sensor is 3 meters below the surface.	The sensor is 5 meters below the surface.	The circular tank is 3 meters wide.	The circular tank is 5 meters wide.	What absolute pressure does the sensor read in kilopascals?	130	152
+test	physics	pressure	6	A tank contains a static liquid of density 1400 kilograms per cubic meter. The pressure at the surface is 93 kilopascals. Gravity is 10 meters per second squared.	The sensor is 8 meters below the surface.	The sensor is 10 meters below the surface.	The circular tank is 8 meters wide.	The circular tank is 10 meters wide.	What absolute pressure does the sensor read in kilopascals?	205	233
+test	physics	pressure	7	A tank contains a static liquid of density 1300 kilograms per cubic meter. The pressure at the surface is 97 kilopascals. Gravity is 10 meters per second squared.	The sensor is 6 meters below the surface.	The sensor is 12 meters below the surface.	The circular tank is 6 meters wide.	The circular tank is 12 meters wide.	What absolute pressure does the sensor read in kilopascals?	175	253
+test	physics	collision	0	A 5 kg cart moving east at 6 m/s is struck from behind by a 1 kg cart, also moving east. They stick together. External horizontal impulse is zero.	The lighter cart was moving at 30 m/s.	The lighter cart was moving at 48 m/s.	The collision took 30 milliseconds.	The collision took 48 milliseconds.	What is their common speed in meters per second?	10	13
+test	physics	collision	1	A 2 kg cart moving east at 8 m/s is struck from behind by a 1 kg cart, also moving east. They stick together. External horizontal impulse is zero.	The lighter cart was moving at 26 m/s.	The lighter cart was moving at 32 m/s.	The collision took 26 milliseconds.	The collision took 32 milliseconds.	What is their common speed in meters per second?	14	16
+test	physics	collision	2	A 2 kg cart moving east at 14 m/s is struck from behind by a 1 kg cart, also moving east. They stick together. External horizontal impulse is zero.	The lighter cart was moving at 29 m/s.	The lighter cart was moving at 44 m/s.	The collision took 29 milliseconds.	The collision took 44 milliseconds.	What is their common speed in meters per second?	19	24
+test	physics	collision	3	A 2 kg cart moving east at 12 m/s is struck from behind by a 1 kg cart, also moving east. They stick together. External horizontal impulse is zero.	The lighter cart was moving at 21 m/s.	The lighter cart was moving at 33 m/s.	The collision took 21 milliseconds.	The collision took 33 milliseconds.	What is their common speed in meters per second?	15	19
+test	physics	collision	4	A 2 kg cart moving east at 4 m/s is struck from behind by a 1 kg cart, also moving east. They stick together. External horizontal impulse is zero.	The lighter cart was moving at 13 m/s.	The lighter cart was moving at 16 m/s.	The collision took 13 milliseconds.	The collision took 16 milliseconds.	What is their common speed in meters per second?	7	8
+test	physics	collision	5	A 4 kg cart moving east at 9 m/s is struck from behind by a 1 kg cart, also moving east. They stick together. External horizontal impulse is zero.	The lighter cart was moving at 39 m/s.	The lighter cart was moving at 69 m/s.	The collision took 39 milliseconds.	The collision took 69 milliseconds.	What is their common speed in meters per second?	15	21
+test	physics	collision	6	A 3 kg cart moving east at 12 m/s is struck from behind by a 1 kg cart, also moving east. They stick together. External horizontal impulse is zero.	The lighter cart was moving at 32 m/s.	The lighter cart was moving at 56 m/s.	The collision took 32 milliseconds.	The collision took 56 milliseconds.	What is their common speed in meters per second?	17	23
+test	physics	collision	7	A 4 kg cart moving east at 10 m/s is struck from behind by a 1 kg cart, also moving east. They stick together. External horizontal impulse is zero.	The lighter cart was moving at 40 m/s.	The lighter cart was moving at 50 m/s.	The collision took 40 milliseconds.	The collision took 50 milliseconds.	What is their common speed in meters per second?	16	18
+learn	math	tickets	0	A group buys 14 tickets at the same price and pays a single booking fee of 10 dollars.	Each ticket costs 12 dollars.	Each ticket costs 13 dollars.	The venue has 12 entrances.	The venue has 13 entrances.	How many dollars does the group pay in total?	178	192
+learn	math	tickets	1	A group buys 5 tickets at the same price and pays a single booking fee of 6 dollars.	Each ticket costs 3 dollars.	Each ticket costs 7 dollars.	The venue has 3 entrances.	The venue has 7 entrances.	How many dollars does the group pay in total?	21	41
+learn	math	tickets	2	A group buys 13 tickets at the same price and pays a single booking fee of 4 dollars.	Each ticket costs 3 dollars.	Each ticket costs 4 dollars.	The venue has 3 entrances.	The venue has 4 entrances.	How many dollars does the group pay in total?	43	56
+learn	math	tickets	3	A group buys 10 tickets at the same price and pays a single booking fee of 7 dollars.	Each ticket costs 3 dollars.	Each ticket costs 9 dollars.	The venue has 3 entrances.	The venue has 9 entrances.	How many dollars does the group pay in total?	37	97
+learn	math	tickets	4	A group buys 7 tickets at the same price and pays a single booking fee of 4 dollars.	Each ticket costs 3 dollars.	Each ticket costs 12 dollars.	The venue has 3 entrances.	The venue has 12 entrances.	How many dollars does the group pay in total?	25	88
+learn	math	tickets	5	A group buys 6 tickets at the same price and pays a single booking fee of 9 dollars.	Each ticket costs 10 dollars.	Each ticket costs 12 dollars.	The venue has 10 entrances.	The venue has 12 entrances.	How many dollars does the group pay in total?	69	81
+learn	math	tickets	6	A group buys 6 tickets at the same price and pays a single booking fee of 5 dollars.	Each ticket costs 5 dollars.	Each ticket costs 6 dollars.	The venue has 5 entrances.	The venue has 6 entrances.	How many dollars does the group pay in total?	35	41
+learn	math	tickets	7	A group buys 15 tickets at the same price and pays a single booking fee of 11 dollars.	Each ticket costs 7 dollars.	Each ticket costs 13 dollars.	The venue has 7 entrances.	The venue has 13 entrances.	How many dollars does the group pay in total?	116	206
+learn	math	perimeter	0	The width of a rectangular plot is 8 meters.	Its length is 23 meters.	Its length is 27 meters.	It contains 23 trees.	It contains 27 trees.	What is the perimeter in meters?	62	70
+learn	math	perimeter	1	The width of a rectangular plot is 12 meters.	Its length is 22 meters.	Its length is 27 meters.	It contains 22 trees.	It contains 27 trees.	What is the perimeter in meters?	68	78
+learn	math	perimeter	2	The width of a rectangular plot is 14 meters.	Its length is 19 meters.	Its length is 29 meters.	It contains 19 trees.	It contains 29 trees.	What is the perimeter in meters?	66	86
+learn	math	perimeter	3	The width of a rectangular plot is 9 meters.	Its length is 21 meters.	Its length is 22 meters.	It contains 21 trees.	It contains 22 trees.	What is the perimeter in meters?	60	62
+learn	math	perimeter	4	The width of a rectangular plot is 6 meters.	Its length is 25 meters.	Its length is 28 meters.	It contains 25 trees.	It contains 28 trees.	What is the perimeter in meters?	62	68
+learn	math	perimeter	5	The width of a rectangular plot is 16 meters.	Its length is 22 meters.	Its length is 29 meters.	It contains 22 trees.	It contains 29 trees.	What is the perimeter in meters?	76	90
+learn	math	perimeter	6	The width of a rectangular plot is 5 meters.	Its length is 20 meters.	Its length is 24 meters.	It contains 20 trees.	It contains 24 trees.	What is the perimeter in meters?	50	58
+learn	math	perimeter	7	The width of a rectangular plot is 12 meters.	Its length is 21 meters.	Its length is 23 meters.	It contains 21 trees.	It contains 23 trees.	What is the perimeter in meters?	66	70
+learn	math	progression	0	The first term of an arithmetic sequence is 12.	The common difference is 4.	The common difference is 6.	The sequence is labeled number 4.	The sequence is labeled number 6.	What is term number 11, counting the first term as number 1?	52	72
+learn	math	progression	1	The first term of an arithmetic sequence is 10.	The common difference is 8.	The common difference is 9.	The sequence is labeled number 8.	The sequence is labeled number 9.	What is term number 9, counting the first term as number 1?	74	82
+learn	math	progression	2	The first term of an arithmetic sequence is 16.	The common difference is 3.	The common difference is 5.	The sequence is labeled number 3.	The sequence is labeled number 5.	What is term number 12, counting the first term as number 1?	49	71
+learn	math	progression	3	The first term of an arithmetic sequence is 8.	The common difference is 3.	The common difference is 7.	The sequence is labeled number 3.	The sequence is labeled number 7.	What is term number 4, counting the first term as number 1?	17	29
+learn	math	progression	4	The first term of an arithmetic sequence is 8.	The common difference is 11.	The common difference is 13.	The sequence is labeled number 11.	The sequence is labeled number 13.	What is term number 6, counting the first term as number 1?	63	73
+learn	math	progression	5	The first term of an arithmetic sequence is 9.	The common difference is 11.	The common difference is 13.	The sequence is labeled number 11.	The sequence is labeled number 13.	What is term number 12, counting the first term as number 1?	130	152
+learn	math	progression	6	The first term of an arithmetic sequence is 14.	The common difference is 3.	The common difference is 11.	The sequence is labeled number 3.	The sequence is labeled number 11.	What is term number 6, counting the first term as number 1?	29	69
+learn	math	progression	7	The first term of an arithmetic sequence is 6.	The common difference is 6.	The common difference is 11.	The sequence is labeled number 6.	The sequence is labeled number 11.	What is term number 8, counting the first term as number 1?	48	83
+test	math	teams	0	A club has 11 singers and some dancers, with no overlap. A committee must consist of exactly one singer and two dancers. Order does not matter.	The club has 6 dancers.	The club has 7 dancers.	The club owns 6 instruments.	The club owns 7 instruments.	How many distinct eligible committees are there?	165	231
+test	math	teams	1	A club has 7 singers and some dancers, with no overlap. A committee must consist of exactly one singer and two dancers. Order does not matter.	The club has 7 dancers.	The club has 12 dancers.	The club owns 7 instruments.	The club owns 12 instruments.	How many distinct eligible committees are there?	147	462
+test	math	teams	2	A club has 11 singers and some dancers, with no overlap. A committee must consist of exactly one singer and two dancers. Order does not matter.	The club has 5 dancers.	The club has 11 dancers.	The club owns 5 instruments.	The club owns 11 instruments.	How many distinct eligible committees are there?	110	605
+test	math	teams	3	A club has 9 singers and some dancers, with no overlap. A committee must consist of exactly one singer and two dancers. Order does not matter.	The club has 9 dancers.	The club has 12 dancers.	The club owns 9 instruments.	The club owns 12 instruments.	How many distinct eligible committees are there?	324	594
+test	math	teams	4	A club has 4 singers and some dancers, with no overlap. A committee must consist of exactly one singer and two dancers. Order does not matter.	The club has 8 dancers.	The club has 9 dancers.	The club owns 8 instruments.	The club owns 9 instruments.	How many distinct eligible committees are there?	112	144
+test	math	teams	5	A club has 8 singers and some dancers, with no overlap. A committee must consist of exactly one singer and two dancers. Order does not matter.	The club has 10 dancers.	The club has 11 dancers.	The club owns 10 instruments.	The club owns 11 instruments.	How many distinct eligible committees are there?	360	440
+test	math	teams	6	A club has 10 singers and some dancers, with no overlap. A committee must consist of exactly one singer and two dancers. Order does not matter.	The club has 9 dancers.	The club has 10 dancers.	The club owns 9 instruments.	The club owns 10 instruments.	How many distinct eligible committees are there?	360	450
+test	math	teams	7	A club has 7 singers and some dancers, with no overlap. A committee must consist of exactly one singer and two dancers. Order does not matter.	The club has 9 dancers.	The club has 10 dancers.	The club owns 9 instruments.	The club owns 10 instruments.	How many distinct eligible committees are there?	252	315
+test	math	mean	0	A list of integers has mean 54. One more integer is appended and the mean rises by 12.	The list originally had 10 entries.	The list originally had 12 entries.	The list was copied 10 times without alteration.	The list was copied 12 times without alteration.	What integer was appended?	186	210
+test	math	mean	1	A list of integers has mean 26. One more integer is appended and the mean rises by 5.	The list originally had 3 entries.	The list originally had 13 entries.	The list was copied 3 times without alteration.	The list was copied 13 times without alteration.	What integer was appended?	46	96
+test	math	mean	2	A list of integers has mean 32. One more integer is appended and the mean rises by 6.	The list originally had 11 entries.	The list originally had 12 entries.	The list was copied 11 times without alteration.	The list was copied 12 times without alteration.	What integer was appended?	104	110
+test	math	mean	3	A list of integers has mean 44. One more integer is appended and the mean rises by 9.	The list originally had 10 entries.	The list originally had 13 entries.	The list was copied 10 times without alteration.	The list was copied 13 times without alteration.	What integer was appended?	143	170
+test	math	mean	4	A list of integers has mean 54. One more integer is appended and the mean rises by 6.	The list originally had 11 entries.	The list originally had 13 entries.	The list was copied 11 times without alteration.	The list was copied 13 times without alteration.	What integer was appended?	126	138
+test	math	mean	5	A list of integers has mean 27. One more integer is appended and the mean rises by 4.	The list originally had 5 entries.	The list originally had 6 entries.	The list was copied 5 times without alteration.	The list was copied 6 times without alteration.	What integer was appended?	51	55
+test	math	mean	6	A list of integers has mean 50. One more integer is appended and the mean rises by 7.	The list originally had 8 entries.	The list originally had 9 entries.	The list was copied 8 times without alteration.	The list was copied 9 times without alteration.	What integer was appended?	113	120
+test	math	mean	7	A list of integers has mean 45. One more integer is appended and the mean rises by 9.	The list originally had 8 entries.	The list originally had 12 entries.	The list was copied 8 times without alteration.	The list was copied 12 times without alteration.	What integer was appended?	126	162
+test	math	discount	0	A device costs 260 dollars before a discount. A fixed delivery charge of 7 dollars is added after the discount. There are no other charges.	The discount is 40 percent.	The discount is 35 percent.	The device weighs 40 grams.	The device weighs 35 grams.	How many dollars are due including delivery?	163	176
+test	math	discount	1	A device costs 340 dollars before a discount. A fixed delivery charge of 10 dollars is added after the discount. There are no other charges.	The discount is 60 percent.	The discount is 40 percent.	The device weighs 60 grams.	The device weighs 40 grams.	How many dollars are due including delivery?	146	214
+test	math	discount	2	A device costs 240 dollars before a discount. A fixed delivery charge of 9 dollars is added after the discount. There are no other charges.	The discount is 45 percent.	The discount is 15 percent.	The device weighs 45 grams.	The device weighs 15 grams.	How many dollars are due including delivery?	141	213
+test	math	discount	3	A device costs 280 dollars before a discount. A fixed delivery charge of 10 dollars is added after the discount. There are no other charges.	The discount is 55 percent.	The discount is 50 percent.	The device weighs 55 grams.	The device weighs 50 grams.	How many dollars are due including delivery?	136	150
+test	math	discount	4	A device costs 360 dollars before a discount. A fixed delivery charge of 10 dollars is added after the discount. There are no other charges.	The discount is 45 percent.	The discount is 20 percent.	The device weighs 45 grams.	The device weighs 20 grams.	How many dollars are due including delivery?	208	298
+test	math	discount	5	A device costs 340 dollars before a discount. A fixed delivery charge of 12 dollars is added after the discount. There are no other charges.	The discount is 60 percent.	The discount is 30 percent.	The device weighs 60 grams.	The device weighs 30 grams.	How many dollars are due including delivery?	148	250
+test	math	discount	6	A device costs 200 dollars before a discount. A fixed delivery charge of 10 dollars is added after the discount. There are no other charges.	The discount is 50 percent.	The discount is 30 percent.	The device weighs 50 grams.	The device weighs 30 grams.	How many dollars are due including delivery?	110	150
+test	math	discount	7	A device costs 200 dollars before a discount. A fixed delivery charge of 8 dollars is added after the discount. There are no other charges.	The discount is 35 percent.	The discount is 20 percent.	The device weighs 35 grams.	The device weighs 20 grams.	How many dollars are due including delivery?	138	168
+test	math	coincide	0	Two lamps flash at time zero. The red lamp flashes regularly every 12 seconds and the white lamp also has a constant period.	The white lamp flashes every 6 seconds.	The white lamp flashes every 9 seconds.	The lamps are 6 meters apart.	The lamps are 9 meters apart.	How many seconds after time zero is the next simultaneous flash?	12	36
+test	math	coincide	1	Two lamps flash at time zero. The red lamp flashes regularly every 11 seconds and the white lamp also has a constant period.	The white lamp flashes every 3 seconds.	The white lamp flashes every 7 seconds.	The lamps are 3 meters apart.	The lamps are 7 meters apart.	How many seconds after time zero is the next simultaneous flash?	33	77
+test	math	coincide	2	Two lamps flash at time zero. The red lamp flashes regularly every 12 seconds and the white lamp also has a constant period.	The white lamp flashes every 11 seconds.	The white lamp flashes every 13 seconds.	The lamps are 11 meters apart.	The lamps are 13 meters apart.	How many seconds after time zero is the next simultaneous flash?	132	156
+test	math	coincide	3	Two lamps flash at time zero. The red lamp flashes regularly every 15 seconds and the white lamp also has a constant period.	The white lamp flashes every 9 seconds.	The white lamp flashes every 12 seconds.	The lamps are 9 meters apart.	The lamps are 12 meters apart.	How many seconds after time zero is the next simultaneous flash?	45	60
+test	math	coincide	4	Two lamps flash at time zero. The red lamp flashes regularly every 10 seconds and the white lamp also has a constant period.	The white lamp flashes every 6 seconds.	The white lamp flashes every 9 seconds.	The lamps are 6 meters apart.	The lamps are 9 meters apart.	How many seconds after time zero is the next simultaneous flash?	30	90
+test	math	coincide	5	Two lamps flash at time zero. The red lamp flashes regularly every 7 seconds and the white lamp also has a constant period.	The white lamp flashes every 9 seconds.	The white lamp flashes every 12 seconds.	The lamps are 9 meters apart.	The lamps are 12 meters apart.	How many seconds after time zero is the next simultaneous flash?	63	84
+test	math	coincide	6	Two lamps flash at time zero. The red lamp flashes regularly every 12 seconds and the white lamp also has a constant period.	The white lamp flashes every 12 seconds.	The white lamp flashes every 7 seconds.	The lamps are 12 meters apart.	The lamps are 7 meters apart.	How many seconds after time zero is the next simultaneous flash?	12	84
+test	math	coincide	7	Two lamps flash at time zero. The red lamp flashes regularly every 7 seconds and the white lamp also has a constant period.	The white lamp flashes every 6 seconds.	The white lamp flashes every 10 seconds.	The lamps are 6 meters apart.	The lamps are 10 meters apart.	How many seconds after time zero is the next simultaneous flash?	42	70
+test	math	border	0	A rectangular garden 18 meters by 39 meters has a border of uniform width just outside all four sides, making a larger rectangle.	The border width is 10 meters.	The border width is 11 meters.	The garden has 10 shrubs.	The garden has 11 shrubs.	What is the area of the border alone in square meters?	1540	1738
+test	math	border	1	A rectangular garden 21 meters by 35 meters has a border of uniform width just outside all four sides, making a larger rectangle.	The border width is 5 meters.	The border width is 6 meters.	The garden has 5 shrubs.	The garden has 6 shrubs.	What is the area of the border alone in square meters?	660	816
+test	math	border	2	A rectangular garden 23 meters by 35 meters has a border of uniform width just outside all four sides, making a larger rectangle.	The border width is 9 meters.	The border width is 11 meters.	The garden has 9 shrubs.	The garden has 11 shrubs.	What is the area of the border alone in square meters?	1368	1760
+test	math	border	3	A rectangular garden 32 meters by 24 meters has a border of uniform width just outside all four sides, making a larger rectangle.	The border width is 8 meters.	The border width is 9 meters.	The garden has 8 shrubs.	The garden has 9 shrubs.	What is the area of the border alone in square meters?	1152	1332
+test	math	border	4	A rectangular garden 23 meters by 36 meters has a border of uniform width just outside all four sides, making a larger rectangle.	The border width is 11 meters.	The border width is 13 meters.	The garden has 11 shrubs.	The garden has 13 shrubs.	What is the area of the border alone in square meters?	1782	2210
+test	math	border	5	A rectangular garden 22 meters by 34 meters has a border of uniform width just outside all four sides, making a larger rectangle.	The border width is 11 meters.	The border width is 13 meters.	The garden has 11 shrubs.	The garden has 13 shrubs.	What is the area of the border alone in square meters?	1716	2132
+test	math	border	6	A rectangular garden 21 meters by 34 meters has a border of uniform width just outside all four sides, making a larger rectangle.	The border width is 8 meters.	The border width is 9 meters.	The garden has 8 shrubs.	The garden has 9 shrubs.	What is the area of the border alone in square meters?	1136	1314
+test	math	border	7	A rectangular garden 26 meters by 37 meters has a border of uniform width just outside all four sides, making a larger rectangle.	The border width is 9 meters.	The border width is 11 meters.	The garden has 9 shrubs.	The garden has 11 shrubs.	What is the area of the border alone in square meters?	1458	1870
+test	math	polynomial	0	A function is defined by f(x) = 7 times x squared minus 5 times x plus 17.	The input is 5.	The input is 12.	There are 5 other functions on the page.	There are 12 other functions on the page.	What is the value of f at the recorded input?	167	965
+test	math	polynomial	1	A function is defined by f(x) = 10 times x squared minus 13 times x plus 17.	The input is 12.	The input is 13.	There are 12 other functions on the page.	There are 13 other functions on the page.	What is the value of f at the recorded input?	1301	1538
+test	math	polynomial	2	A function is defined by f(x) = 5 times x squared minus 7 times x plus 17.	The input is 10.	The input is 13.	There are 10 other functions on the page.	There are 13 other functions on the page.	What is the value of f at the recorded input?	447	771
+test	math	polynomial	3	A function is defined by f(x) = 9 times x squared minus 11 times x plus 17.	The input is 5.	The input is 10.	There are 5 other functions on the page.	There are 10 other functions on the page.	What is the value of f at the recorded input?	187	807
+test	math	polynomial	4	A function is defined by f(x) = 10 times x squared minus 14 times x plus 17.	The input is 7.	The input is 9.	There are 7 other functions on the page.	There are 9 other functions on the page.	What is the value of f at the recorded input?	409	701
+test	math	polynomial	5	A function is defined by f(x) = 9 times x squared minus 6 times x plus 17.	The input is 5.	The input is 9.	There are 5 other functions on the page.	There are 9 other functions on the page.	What is the value of f at the recorded input?	212	692
+test	math	polynomial	6	A function is defined by f(x) = 6 times x squared minus 5 times x plus 17.	The input is 8.	The input is 9.	There are 8 other functions on the page.	There are 9 other functions on the page.	What is the value of f at the recorded input?	361	458
+test	math	polynomial	7	A function is defined by f(x) = 8 times x squared minus 16 times x plus 17.	The input is 5.	The input is 7.	There are 5 other functions on the page.	There are 7 other functions on the page.	What is the value of f at the recorded input?	137	297
+learn	program	range	0	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    return sum(range(2, n + 7))
+"	n is 3.	n is 4.	m is 3.	m is 4.	What integer does the function return for this call?	44	54
+learn	program	range	1	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    return sum(range(3, n + 5))
+"	n is 3.	n is 7.	m is 3.	m is 7.	What integer does the function return for this call?	25	63
+learn	program	range	2	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    return sum(range(7, m + 3))
+"	m is 6.	m is 7.	n is 6.	n is 7.	What integer does the function return for this call?	15	24
+learn	program	range	3	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    return sum(range(6, m + 3))
+"	m is 7.	m is 11.	n is 7.	n is 11.	What integer does the function return for this call?	30	76
+learn	program	range	4	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    return sum(range(5, m + 11))
+"	m is 7.	m is 9.	n is 7.	n is 9.	What integer does the function return for this call?	143	180
+learn	program	range	5	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    return sum(range(6, m + 4))
+"	m is 5.	m is 10.	n is 5.	n is 10.	What integer does the function return for this call?	21	76
+learn	program	range	6	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    return sum(range(7, n + 11))
+"	n is 6.	n is 12.	m is 6.	m is 12.	What integer does the function return for this call?	115	232
+learn	program	range	7	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    return sum(range(5, n + 4))
+"	n is 6.	n is 8.	m is 6.	m is 8.	What integer does the function return for this call?	35	56
+learn	program	subscript	0	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    t = [90, 46, 40, 77, 92, 17, 44, 59, 29, 78, 15, 41, 28, 43]
+    return t[m]
+"	m is 8.	m is 9.	n is 8.	n is 9.	What integer does the function return for this call?	29	78
+learn	program	subscript	1	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    t = [22, 88, 86, 20, 29, 84, 69, 15, 32, 34, 46, 41, 96, 85]
+    return t[m]
+"	m is 9.	m is 6.	n is 9.	n is 6.	What integer does the function return for this call?	34	69
+learn	program	subscript	2	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    t = [23, 53, 42, 84, 33, 75, 17, 65, 46, 61, 29, 40, 67, 77]
+    return t[m]
+"	m is 6.	m is 3.	n is 6.	n is 3.	What integer does the function return for this call?	17	84
+learn	program	subscript	3	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    t = [65, 91, 40, 68, 39, 29, 92, 19, 85, 30, 93, 88, 46, 43]
+    return t[n]
+"	n is 4.	n is 3.	m is 4.	m is 3.	What integer does the function return for this call?	39	68
+learn	program	subscript	4	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    t = [87, 90, 23, 59, 93, 16, 95, 41, 29, 82, 13, 12, 45, 21]
+    return t[n]
+"	n is 10.	n is 3.	m is 10.	m is 3.	What integer does the function return for this call?	13	59
+learn	program	subscript	5	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    t = [96, 32, 30, 69, 11, 78, 49, 37, 39, 18, 94, 77, 31, 20]
+    return t[m]
+"	m is 4.	m is 5.	n is 4.	n is 5.	What integer does the function return for this call?	11	78
+learn	program	subscript	6	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    t = [30, 91, 45, 11, 26, 93, 69, 63, 34, 15, 43, 71, 76, 59]
+    return t[n]
+"	n is 7.	n is 11.	m is 7.	m is 11.	What integer does the function return for this call?	63	71
+learn	program	subscript	7	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    t = [15, 80, 81, 43, 40, 24, 39, 70, 42, 92, 18, 83, 34, 22]
+    return t[n]
+"	n is 5.	n is 7.	m is 5.	m is 7.	What integer does the function return for this call?	24	70
+learn	program	advance	0	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    i = 4
+    for j in range(n):
+        i += 6
+    return i
+"	n is 7.	n is 8.	m is 7.	m is 8.	What integer does the function return for this call?	46	52
+learn	program	advance	1	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    i = 4
+    for j in range(n):
+        i += 3
+    return i
+"	n is 9.	n is 10.	m is 9.	m is 10.	What integer does the function return for this call?	31	34
+learn	program	advance	2	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    i = 8
+    for j in range(m):
+        i += 2
+    return i
+"	m is 8.	m is 10.	n is 8.	n is 10.	What integer does the function return for this call?	24	28
+learn	program	advance	3	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    i = 5
+    for j in range(m):
+        i += 3
+    return i
+"	m is 6.	m is 10.	n is 6.	n is 10.	What integer does the function return for this call?	23	35
+learn	program	advance	4	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    i = 6
+    for j in range(n):
+        i += 4
+    return i
+"	n is 7.	n is 12.	m is 7.	m is 12.	What integer does the function return for this call?	34	54
+learn	program	advance	5	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    i = 4
+    for j in range(n):
+        i += 2
+    return i
+"	n is 11.	n is 12.	m is 11.	m is 12.	What integer does the function return for this call?	26	28
+learn	program	advance	6	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    i = 7
+    for j in range(m):
+        i += 2
+    return i
+"	m is 5.	m is 12.	n is 5.	n is 12.	What integer does the function return for this call?	17	31
+learn	program	advance	7	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    i = 5
+    for j in range(m):
+        i += 6
+    return i
+"	m is 9.	m is 10.	n is 9.	n is 10.	What integer does the function return for this call?	59	65
+test	program	branch	0	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    x = 7
+    for k in range(1, n + 1):
+        if k % 2:
+            x += k
+        else:
+            x -= 7
+    return x
+"	n is 12.	n is 7.	m is 12.	m is 7.	What integer does the function return for this call?	1	2
+test	program	branch	1	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    x = 4
+    for k in range(1, n + 1):
+        if k % 2:
+            x += k
+        else:
+            x -= 3
+    return x
+"	n is 9.	n is 12.	m is 9.	m is 12.	What integer does the function return for this call?	17	22
+test	program	branch	2	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    x = 8
+    for k in range(1, m + 1):
+        if k % 2:
+            x += k
+        else:
+            x -= 7
+    return x
+"	m is 5.	m is 3.	n is 5.	n is 3.	What integer does the function return for this call?	3	5
+test	program	branch	3	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    x = 11
+    for k in range(1, m + 1):
+        if k % 2:
+            x += k
+        else:
+            x -= 2
+    return x
+"	m is 10.	m is 11.	n is 10.	n is 11.	What integer does the function return for this call?	26	37
+test	program	branch	4	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    x = 10
+    for k in range(1, n + 1):
+        if k % 2:
+            x += k
+        else:
+            x -= 6
+    return x
+"	n is 6.	n is 3.	m is 6.	m is 3.	What integer does the function return for this call?	1	8
+test	program	branch	5	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    x = 12
+    for k in range(1, n + 1):
+        if k % 2:
+            x += k
+        else:
+            x -= 5
+    return x
+"	n is 3.	n is 9.	m is 3.	m is 9.	What integer does the function return for this call?	11	17
+test	program	branch	6	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    x = 7
+    for k in range(1, m + 1):
+        if k % 2:
+            x += k
+        else:
+            x -= 2
+    return x
+"	m is 6.	m is 8.	n is 6.	n is 8.	What integer does the function return for this call?	10	15
+test	program	branch	7	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    x = 11
+    for k in range(1, m + 1):
+        if k % 2:
+            x += k
+        else:
+            x -= 4
+    return x
+"	m is 5.	m is 7.	n is 5.	n is 7.	What integer does the function return for this call?	12	15
+test	program	digits	0	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    x = 35 * n
+    return x // 10 + 2 * (x % 10)
+"	n is 4.	n is 3.	m is 4.	m is 3.	What integer does the function return for this call?	14	20
+test	program	digits	1	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    x = 48 * m
+    return x // 10 + 2 * (x % 10)
+"	m is 3.	m is 6.	n is 3.	n is 6.	What integer does the function return for this call?	22	44
+test	program	digits	2	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    x = 85 * n
+    return x // 10 + 3 * (x % 10)
+"	n is 4.	n is 10.	m is 4.	m is 10.	What integer does the function return for this call?	34	85
+test	program	digits	3	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    x = 67 * m
+    return x // 10 + 5 * (x % 10)
+"	m is 4.	m is 9.	n is 4.	n is 9.	What integer does the function return for this call?	66	75
+test	program	digits	4	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    x = 84 * n
+    return x // 10 + 4 * (x % 10)
+"	n is 5.	n is 6.	m is 5.	m is 6.	What integer does the function return for this call?	42	66
+test	program	digits	5	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    x = 40 * m
+    return x // 10 + 5 * (x % 10)
+"	m is 6.	m is 12.	n is 6.	n is 12.	What integer does the function return for this call?	24	48
+test	program	digits	6	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    x = 50 * m
+    return x // 10 + 7 * (x % 10)
+"	m is 3.	m is 6.	n is 3.	n is 6.	What integer does the function return for this call?	15	30
+test	program	digits	7	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    x = 86 * n
+    return x // 10 + 6 * (x % 10)
+"	n is 7.	n is 10.	m is 7.	m is 10.	What integer does the function return for this call?	72	86
+test	program	filter	0	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    xs = [22, 25, 4, 17, 23, 6, 16, 15, 3, 8, 19]
+    return sum(t for t in xs if t > m)
+"	m is 12.	m is 7.	n is 12.	n is 7.	What integer does the function return for this call?	137	145
+test	program	filter	1	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    xs = [15, 5, 19, 14, 26, 16, 11, 6, 25, 8, 17]
+    return sum(t for t in xs if t > n)
+"	n is 12.	n is 3.	m is 12.	m is 3.	What integer does the function return for this call?	132	162
+test	program	filter	2	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    xs = [23, 20, 12, 26, 8, 17, 11, 10, 6, 24, 14]
+    return sum(t for t in xs if t > m)
+"	m is 12.	m is 7.	n is 12.	n is 7.	What integer does the function return for this call?	124	165
+test	program	filter	3	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    xs = [2, 8, 17, 22, 13, 16, 9, 12, 15, 6, 14]
+    return sum(t for t in xs if t > m)
+"	m is 6.	m is 3.	n is 6.	n is 3.	What integer does the function return for this call?	126	132
+test	program	filter	4	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    xs = [13, 10, 6, 7, 16, 2, 22, 8, 3, 14, 25]
+    return sum(t for t in xs if t > n)
+"	n is 8.	n is 4.	m is 8.	m is 4.	What integer does the function return for this call?	100	121
+test	program	filter	5	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    xs = [4, 15, 11, 24, 5, 22, 17, 21, 26, 6, 16]
+    return sum(t for t in xs if t > n)
+"	n is 11.	n is 3.	m is 11.	m is 3.	What integer does the function return for this call?	141	167
+test	program	filter	6	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    xs = [2, 26, 4, 12, 19, 25, 14, 18, 15, 20, 5]
+    return sum(t for t in xs if t > n)
+"	n is 12.	n is 8.	m is 12.	m is 8.	What integer does the function return for this call?	137	149
+test	program	filter	7	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    xs = [2, 23, 25, 7, 20, 19, 10, 12, 3, 16, 8]
+    return sum(t for t in xs if t > m)
+"	m is 11.	m is 9.	n is 11.	n is 9.	What integer does the function return for this call?	115	125
+test	program	rotate	0	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    t = [24, 69, 70, 29, 11, 17, 54, 37, 89, 26, 74, 31, 21, 32, 80]
+    t = t[n:] + t[:n]
+    return t[8]
+"	n is 4.	n is 8.	m is 4.	m is 8.	What integer does the function return for this call?	21	69
+test	program	rotate	1	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    t = [58, 70, 44, 86, 31, 20, 42, 25, 28, 67, 35, 61, 79, 60, 14]
+    t = t[m:] + t[:m]
+    return t[10]
+"	m is 4.	m is 7.	n is 4.	n is 7.	What integer does the function return for this call?	14	44
+test	program	rotate	2	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    t = [58, 25, 72, 44, 16, 78, 82, 92, 59, 64, 67, 76, 14, 30, 21]
+    t = t[n:] + t[:n]
+    return t[8]
+"	n is 11.	n is 8.	m is 11.	m is 8.	What integer does the function return for this call?	16	25
+test	program	rotate	3	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    t = [95, 80, 56, 53, 20, 35, 25, 41, 93, 92, 33, 48, 22, 61, 40]
+    t = t[m:] + t[:m]
+    return t[7]
+"	m is 3.	m is 9.	n is 3.	n is 9.	What integer does the function return for this call?	33	80
+test	program	rotate	4	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    t = [26, 80, 57, 84, 42, 19, 97, 12, 64, 49, 30, 61, 20, 46, 38]
+    t = t[n:] + t[:n]
+    return t[3]
+"	n is 9.	n is 12.	m is 9.	m is 12.	What integer does the function return for this call?	20	26
+test	program	rotate	5	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    t = [16, 50, 28, 34, 82, 62, 44, 70, 78, 18, 71, 73, 23, 92, 32]
+    t = t[m:] + t[:m]
+    return t[11]
+"	m is 3.	m is 9.	n is 3.	n is 9.	What integer does the function return for this call?	32	62
+test	program	rotate	6	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    t = [72, 65, 35, 96, 19, 48, 29, 16, 52, 58, 20, 30, 95, 88, 25]
+    t = t[m:] + t[:m]
+    return t[5]
+"	m is 12.	m is 8.	n is 12.	n is 8.	What integer does the function return for this call?	35	88
+test	program	rotate	7	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    t = [32, 87, 93, 33, 40, 81, 14, 89, 52, 12, 95, 61, 94, 58, 44]
+    t = t[n:] + t[:n]
+    return t[6]
+"	n is 5.	n is 10.	m is 5.	m is 10.	What integer does the function return for this call?	61	87
+test	program	nested	0	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    total = 6
+    for i in range(n):
+        for j in range(i):
+            total += 4
+    return total
+"	n is 5.	n is 7.	m is 5.	m is 7.	What integer does the function return for this call?	46	90
+test	program	nested	1	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    total = 5
+    for i in range(m):
+        for j in range(i):
+            total += 2
+    return total
+"	m is 7.	m is 10.	n is 7.	n is 10.	What integer does the function return for this call?	47	95
+test	program	nested	2	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    total = 10
+    for i in range(n):
+        for j in range(i):
+            total += 5
+    return total
+"	n is 3.	n is 6.	m is 3.	m is 6.	What integer does the function return for this call?	25	85
+test	program	nested	3	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    total = 9
+    for i in range(m):
+        for j in range(i):
+            total += 6
+    return total
+"	m is 9.	m is 11.	n is 9.	n is 11.	What integer does the function return for this call?	225	339
+test	program	nested	4	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    total = 9
+    for i in range(n):
+        for j in range(i):
+            total += 3
+    return total
+"	n is 4.	n is 5.	m is 4.	m is 5.	What integer does the function return for this call?	27	39
+test	program	nested	5	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    total = 11
+    for i in range(n):
+        for j in range(i):
+            total += 6
+    return total
+"	n is 10.	n is 12.	m is 10.	m is 12.	What integer does the function return for this call?	281	407
+test	program	nested	6	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    total = 5
+    for i in range(m):
+        for j in range(i):
+            total += 3
+    return total
+"	m is 3.	m is 7.	n is 3.	n is 7.	What integer does the function return for this call?	14	68
+test	program	nested	7	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    total = 5
+    for i in range(m):
+        for j in range(i):
+            total += 6
+    return total
+"	m is 7.	m is 9.	n is 7.	n is 9.	What integer does the function return for this call?	131	221
+test	program	runlength	0	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    xs = [2, 3, 5, 5, 2, 2, 3, 2, 5, 6, 3, 5, 4, 3, 6]
+    score = 10
+    for i in range(1, m):
+        if xs[i] != xs[i-1]:
+            score += 2
+    return score
+"	m is 5.	m is 12.	n is 5.	n is 12.	What integer does the function return for this call?	16	28
+test	program	runlength	1	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    xs = [6, 2, 3, 6, 3, 5, 6, 3, 2, 4, 4, 2, 2, 2, 5]
+    score = 3
+    for i in range(1, n):
+        if xs[i] != xs[i-1]:
+            score += 5
+    return score
+"	n is 8.	n is 10.	m is 8.	m is 10.	What integer does the function return for this call?	38	48
+test	program	runlength	2	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    xs = [6, 3, 5, 3, 4, 4, 3, 3, 6, 4, 5, 3, 4, 2, 4]
+    score = 3
+    for i in range(1, m):
+        if xs[i] != xs[i-1]:
+            score += 2
+    return score
+"	m is 9.	m is 10.	n is 9.	n is 10.	What integer does the function return for this call?	15	17
+test	program	runlength	3	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    xs = [5, 2, 2, 2, 2, 4, 2, 4, 4, 2, 4, 6, 4, 5, 3]
+    score = 9
+    for i in range(1, m):
+        if xs[i] != xs[i-1]:
+            score += 7
+    return score
+"	m is 5.	m is 9.	n is 5.	n is 9.	What integer does the function return for this call?	16	37
+test	program	runlength	4	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    xs = [4, 2, 5, 2, 4, 4, 5, 5, 6, 4, 4, 3, 3, 3, 3]
+    score = 4
+    for i in range(1, n):
+        if xs[i] != xs[i-1]:
+            score += 4
+    return score
+"	n is 4.	n is 8.	m is 4.	m is 8.	What integer does the function return for this call?	16	24
+test	program	runlength	5	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(m, n):
+    xs = [6, 3, 4, 4, 5, 3, 3, 2, 3, 6, 2, 6, 4, 2, 4]
+    score = 8
+    for i in range(1, n):
+        if xs[i] != xs[i-1]:
+            score += 5
+    return score
+"	n is 6.	n is 10.	m is 6.	m is 10.	What integer does the function return for this call?	28	43
+test	program	runlength	6	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    xs = [5, 2, 5, 5, 5, 4, 5, 2, 3, 3, 3, 2, 2, 4, 6]
+    score = 7
+    for i in range(1, n):
+        if xs[i] != xs[i-1]:
+            score += 7
+    return score
+"	n is 5.	n is 12.	m is 5.	m is 12.	What integer does the function return for this call?	21	56
+test	program	runlength	7	"Both inputs to this Python 3 function are integers from 3 to 12 inclusive.
+
+def compute(n, m):
+    xs = [4, 6, 5, 6, 3, 5, 4, 4, 5, 2, 5, 6, 3, 2, 3]
+    score = 6
+    for i in range(1, m):
+        if xs[i] != xs[i-1]:
+            score += 5
+    return score
+"	m is 5.	m is 10.	n is 5.	n is 10.	What integer does the function return for this call?	26	46
+learn	operations	lift	0	An elevator starts on floor 10. It goes up several floors and then down 6 floors, with consecutive floor numbers throughout.	It goes up 14 floors.	It goes up 16 floors.	It carries 14 riders.	It carries 16 riders.	On what numbered floor does it finish?	18	20
+learn	operations	lift	1	An elevator starts on floor 9. It goes up several floors and then down 6 floors, with consecutive floor numbers throughout.	It goes up 16 floors.	It goes up 23 floors.	It carries 16 riders.	It carries 23 riders.	On what numbered floor does it finish?	19	26
+learn	operations	lift	2	An elevator starts on floor 13. It goes up several floors and then down 10 floors, with consecutive floor numbers throughout.	It goes up 19 floors.	It goes up 24 floors.	It carries 19 riders.	It carries 24 riders.	On what numbered floor does it finish?	22	27
+learn	operations	lift	3	An elevator starts on floor 6. It goes up several floors and then down 4 floors, with consecutive floor numbers throughout.	It goes up 15 floors.	It goes up 19 floors.	It carries 15 riders.	It carries 19 riders.	On what numbered floor does it finish?	17	21
+learn	operations	lift	4	An elevator starts on floor 9. It goes up several floors and then down 6 floors, with consecutive floor numbers throughout.	It goes up 13 floors.	It goes up 18 floors.	It carries 13 riders.	It carries 18 riders.	On what numbered floor does it finish?	16	21
+learn	operations	lift	5	An elevator starts on floor 16. It goes up several floors and then down 8 floors, with consecutive floor numbers throughout.	It goes up 13 floors.	It goes up 20 floors.	It carries 13 riders.	It carries 20 riders.	On what numbered floor does it finish?	21	28
+learn	operations	lift	6	An elevator starts on floor 5. It goes up several floors and then down 5 floors, with consecutive floor numbers throughout.	It goes up 15 floors.	It goes up 17 floors.	It carries 15 riders.	It carries 17 riders.	On what numbered floor does it finish?	15	17
+learn	operations	lift	7	An elevator starts on floor 12. It goes up several floors and then down 9 floors, with consecutive floor numbers throughout.	It goes up 15 floors.	It goes up 22 floors.	It carries 15 riders.	It carries 22 riders.	On what numbered floor does it finish?	18	25
+learn	operations	match	0	A puzzle contest awards 6 points per solved puzzle and subtracts 2 per failed attempt. A player solves 21 puzzles and fails some. Only these events affect the score.	The player has 6 failed attempts.	The player has 4 failed attempts.	The player is on team 6.	The player is on team 4.	What is the player's score starting from zero?	114	118
+learn	operations	match	1	A puzzle contest awards 10 points per solved puzzle and subtracts 2 per failed attempt. A player solves 20 puzzles and fails some. Only these events affect the score.	The player has 14 failed attempts.	The player has 4 failed attempts.	The player is on team 14.	The player is on team 4.	What is the player's score starting from zero?	172	192
+learn	operations	match	2	A puzzle contest awards 8 points per solved puzzle and subtracts 2 per failed attempt. A player solves 16 puzzles and fails some. Only these events affect the score.	The player has 12 failed attempts.	The player has 9 failed attempts.	The player is on team 12.	The player is on team 9.	What is the player's score starting from zero?	104	110
+learn	operations	match	3	A puzzle contest awards 5 points per solved puzzle and subtracts 2 per failed attempt. A player solves 15 puzzles and fails some. Only these events affect the score.	The player has 14 failed attempts.	The player has 5 failed attempts.	The player is on team 14.	The player is on team 5.	What is the player's score starting from zero?	47	65
+learn	operations	match	4	A puzzle contest awards 7 points per solved puzzle and subtracts 2 per failed attempt. A player solves 14 puzzles and fails some. Only these events affect the score.	The player has 11 failed attempts.	The player has 5 failed attempts.	The player is on team 11.	The player is on team 5.	What is the player's score starting from zero?	76	88
+learn	operations	match	5	A puzzle contest awards 5 points per solved puzzle and subtracts 2 per failed attempt. A player solves 15 puzzles and fails some. Only these events affect the score.	The player has 8 failed attempts.	The player has 7 failed attempts.	The player is on team 8.	The player is on team 7.	What is the player's score starting from zero?	59	61
+learn	operations	match	6	A puzzle contest awards 9 points per solved puzzle and subtracts 2 per failed attempt. A player solves 15 puzzles and fails some. Only these events affect the score.	The player has 14 failed attempts.	The player has 8 failed attempts.	The player is on team 14.	The player is on team 8.	What is the player's score starting from zero?	107	119
+learn	operations	match	7	A puzzle contest awards 8 points per solved puzzle and subtracts 2 per failed attempt. A player solves 25 puzzles and fails some. Only these events affect the score.	The player has 14 failed attempts.	The player has 4 failed attempts.	The player is on team 14.	The player is on team 4.	What is the player's score starting from zero?	172	192
+learn	operations	convoy	0	A convoy has 7 vans and a single truck. The vans carry equal numbers of boxes. The truck carries 11 boxes.	Each van carries 9 boxes.	Each van carries 10 boxes.	The convoy travels 9 miles.	The convoy travels 10 miles.	How many boxes does the convoy carry?	74	81
+learn	operations	convoy	1	A convoy has 9 vans and a single truck. The vans carry equal numbers of boxes. The truck carries 12 boxes.	Each van carries 6 boxes.	Each van carries 7 boxes.	The convoy travels 6 miles.	The convoy travels 7 miles.	How many boxes does the convoy carry?	66	75
+learn	operations	convoy	2	A convoy has 11 vans and a single truck. The vans carry equal numbers of boxes. The truck carries 9 boxes.	Each van carries 3 boxes.	Each van carries 5 boxes.	The convoy travels 3 miles.	The convoy travels 5 miles.	How many boxes does the convoy carry?	42	64
+learn	operations	convoy	3	A convoy has 7 vans and a single truck. The vans carry equal numbers of boxes. The truck carries 14 boxes.	Each van carries 3 boxes.	Each van carries 8 boxes.	The convoy travels 3 miles.	The convoy travels 8 miles.	How many boxes does the convoy carry?	35	70
+learn	operations	convoy	4	A convoy has 6 vans and a single truck. The vans carry equal numbers of boxes. The truck carries 15 boxes.	Each van carries 3 boxes.	Each van carries 9 boxes.	The convoy travels 3 miles.	The convoy travels 9 miles.	How many boxes does the convoy carry?	33	69
+learn	operations	convoy	5	A convoy has 6 vans and a single truck. The vans carry equal numbers of boxes. The truck carries 11 boxes.	Each van carries 4 boxes.	Each van carries 6 boxes.	The convoy travels 4 miles.	The convoy travels 6 miles.	How many boxes does the convoy carry?	35	47
+learn	operations	convoy	6	A convoy has 8 vans and a single truck. The vans carry equal numbers of boxes. The truck carries 5 boxes.	Each van carries 8 boxes.	Each van carries 11 boxes.	The convoy travels 8 miles.	The convoy travels 11 miles.	How many boxes does the convoy carry?	69	93
+learn	operations	convoy	7	A convoy has 6 vans and a single truck. The vans carry equal numbers of boxes. The truck carries 7 boxes.	Each van carries 5 boxes.	Each van carries 7 boxes.	The convoy travels 5 miles.	The convoy travels 7 miles.	How many boxes does the convoy carry?	37	49
+test	operations	queue	0	A queue starts with 6 parcels. For 5 rounds, a fixed number of new parcels arrives at the start of the round. Three parcels then leave the queue each round.	Each round adds 12 parcels.	Each round adds 14 parcels.	Each parcel weighs 12 grams.	Each parcel weighs 14 grams.	How many parcels remain after the final round?	51	61
+test	operations	queue	1	A queue starts with 14 parcels. For 10 rounds, a fixed number of new parcels arrives at the start of the round. Three parcels then leave the queue each round.	Each round adds 8 parcels.	Each round adds 11 parcels.	Each parcel weighs 8 grams.	Each parcel weighs 11 grams.	How many parcels remain after the final round?	64	94
+test	operations	queue	2	A queue starts with 13 parcels. For 8 rounds, a fixed number of new parcels arrives at the start of the round. Three parcels then leave the queue each round.	Each round adds 7 parcels.	Each round adds 12 parcels.	Each parcel weighs 7 grams.	Each parcel weighs 12 grams.	How many parcels remain after the final round?	45	85
+test	operations	queue	3	A queue starts with 16 parcels. For 6 rounds, a fixed number of new parcels arrives at the start of the round. Three parcels then leave the queue each round.	Each round adds 8 parcels.	Each round adds 9 parcels.	Each parcel weighs 8 grams.	Each parcel weighs 9 grams.	How many parcels remain after the final round?	46	52
+test	operations	queue	4	A queue starts with 7 parcels. For 8 rounds, a fixed number of new parcels arrives at the start of the round. Three parcels then leave the queue each round.	Each round adds 7 parcels.	Each round adds 12 parcels.	Each parcel weighs 7 grams.	Each parcel weighs 12 grams.	How many parcels remain after the final round?	39	79
+test	operations	queue	5	A queue starts with 10 parcels. For 7 rounds, a fixed number of new parcels arrives at the start of the round. Three parcels then leave the queue each round.	Each round adds 9 parcels.	Each round adds 13 parcels.	Each parcel weighs 9 grams.	Each parcel weighs 13 grams.	How many parcels remain after the final round?	52	80
+test	operations	queue	6	A queue starts with 16 parcels. For 7 rounds, a fixed number of new parcels arrives at the start of the round. Three parcels then leave the queue each round.	Each round adds 3 parcels.	Each round adds 11 parcels.	Each parcel weighs 3 grams.	Each parcel weighs 11 grams.	How many parcels remain after the final round?	16	72
+test	operations	queue	7	A queue starts with 8 parcels. For 5 rounds, a fixed number of new parcels arrives at the start of the round. Three parcels then leave the queue each round.	Each round adds 6 parcels.	Each round adds 10 parcels.	Each parcel weighs 6 grams.	Each parcel weighs 10 grams.	How many parcels remain after the final round?	23	43
+test	operations	reorder	0	A shop needs exactly 277 items for orders and holds 17 usable items in stock. It can buy only full packs of a fixed size. Leftovers are allowed.	A pack contains 8 items.	A pack contains 7 items.	A pack costs 8 dollars.	A pack costs 7 dollars.	What is the minimum number of packs to buy?	33	38
+test	operations	reorder	1	A shop needs exactly 249 items for orders and holds 12 usable items in stock. It can buy only full packs of a fixed size. Leftovers are allowed.	A pack contains 12 items.	A pack contains 10 items.	A pack costs 12 dollars.	A pack costs 10 dollars.	What is the minimum number of packs to buy?	20	24
+test	operations	reorder	2	A shop needs exactly 273 items for orders and holds 17 usable items in stock. It can buy only full packs of a fixed size. Leftovers are allowed.	A pack contains 11 items.	A pack contains 7 items.	A pack costs 11 dollars.	A pack costs 7 dollars.	What is the minimum number of packs to buy?	24	37
+test	operations	reorder	3	A shop needs exactly 152 items for orders and holds 11 usable items in stock. It can buy only full packs of a fixed size. Leftovers are allowed.	A pack contains 6 items.	A pack contains 5 items.	A pack costs 6 dollars.	A pack costs 5 dollars.	What is the minimum number of packs to buy?	24	29
+test	operations	reorder	4	A shop needs exactly 157 items for orders and holds 9 usable items in stock. It can buy only full packs of a fixed size. Leftovers are allowed.	A pack contains 12 items.	A pack contains 9 items.	A pack costs 12 dollars.	A pack costs 9 dollars.	What is the minimum number of packs to buy?	13	17
+test	operations	reorder	5	A shop needs exactly 206 items for orders and holds 12 usable items in stock. It can buy only full packs of a fixed size. Leftovers are allowed.	A pack contains 10 items.	A pack contains 4 items.	A pack costs 10 dollars.	A pack costs 4 dollars.	What is the minimum number of packs to buy?	20	49
+test	operations	reorder	6	A shop needs exactly 260 items for orders and holds 16 usable items in stock. It can buy only full packs of a fixed size. Leftovers are allowed.	A pack contains 13 items.	A pack contains 7 items.	A pack costs 13 dollars.	A pack costs 7 dollars.	What is the minimum number of packs to buy?	19	35
+test	operations	reorder	7	A shop needs exactly 274 items for orders and holds 12 usable items in stock. It can buy only full packs of a fixed size. Leftovers are allowed.	A pack contains 11 items.	A pack contains 7 items.	A pack costs 11 dollars.	A pack costs 7 dollars.	What is the minimum number of packs to buy?	24	38
+test	operations	schedule	0	A technician has 112 minutes. Each inspection takes 8 minutes. A fixed reset time is required between inspections. No reset is needed before the first or after the last.	Each reset takes 7 minutes.	Each reset takes 5 minutes.	The technician has ID number 7.	The technician has ID number 5.	How many complete inspections can the technician fit?	7	9
+test	operations	schedule	1	A technician has 158 minutes. Each inspection takes 6 minutes. A fixed reset time is required between inspections. No reset is needed before the first or after the last.	Each reset takes 9 minutes.	Each reset takes 3 minutes.	The technician has ID number 9.	The technician has ID number 3.	How many complete inspections can the technician fit?	11	17
+test	operations	schedule	2	A technician has 105 minutes. Each inspection takes 6 minutes. A fixed reset time is required between inspections. No reset is needed before the first or after the last.	Each reset takes 5 minutes.	Each reset takes 3 minutes.	The technician has ID number 5.	The technician has ID number 3.	How many complete inspections can the technician fit?	10	12
+test	operations	schedule	3	A technician has 140 minutes. Each inspection takes 5 minutes. A fixed reset time is required between inspections. No reset is needed before the first or after the last.	Each reset takes 10 minutes.	Each reset takes 5 minutes.	The technician has ID number 10.	The technician has ID number 5.	How many complete inspections can the technician fit?	10	14
+test	operations	schedule	4	A technician has 111 minutes. Each inspection takes 6 minutes. A fixed reset time is required between inspections. No reset is needed before the first or after the last.	Each reset takes 14 minutes.	Each reset takes 11 minutes.	The technician has ID number 14.	The technician has ID number 11.	How many complete inspections can the technician fit?	6	7
+test	operations	schedule	5	A technician has 119 minutes. Each inspection takes 11 minutes. A fixed reset time is required between inspections. No reset is needed before the first or after the last.	Each reset takes 13 minutes.	Each reset takes 9 minutes.	The technician has ID number 13.	The technician has ID number 9.	How many complete inspections can the technician fit?	5	6
+test	operations	schedule	6	A technician has 135 minutes. Each inspection takes 11 minutes. A fixed reset time is required between inspections. No reset is needed before the first or after the last.	Each reset takes 5 minutes.	Each reset takes 3 minutes.	The technician has ID number 5.	The technician has ID number 3.	How many complete inspections can the technician fit?	8	9
+test	operations	schedule	7	A technician has 162 minutes. Each inspection takes 10 minutes. A fixed reset time is required between inspections. No reset is needed before the first or after the last.	Each reset takes 11 minutes.	Each reset takes 8 minutes.	The technician has ID number 11.	The technician has ID number 8.	How many complete inspections can the technician fit?	8	9
+test	operations	warehouse	0	A warehouse has 10 racks of 15 shelves each. Each shelf starts with the same number of boxes. A worker removes 10 boxes in total.	Each shelf starts with 11 boxes.	Each shelf starts with 12 boxes.	The worker takes 11 minutes.	The worker takes 12 minutes.	How many boxes remain altogether?	1640	1790
+test	operations	warehouse	1	A warehouse has 7 racks of 14 shelves each. Each shelf starts with the same number of boxes. A worker removes 10 boxes in total.	Each shelf starts with 6 boxes.	Each shelf starts with 7 boxes.	The worker takes 6 minutes.	The worker takes 7 minutes.	How many boxes remain altogether?	578	676
+test	operations	warehouse	2	A warehouse has 9 racks of 17 shelves each. Each shelf starts with the same number of boxes. A worker removes 13 boxes in total.	Each shelf starts with 8 boxes.	Each shelf starts with 10 boxes.	The worker takes 8 minutes.	The worker takes 10 minutes.	How many boxes remain altogether?	1211	1517
+test	operations	warehouse	3	A warehouse has 9 racks of 17 shelves each. Each shelf starts with the same number of boxes. A worker removes 14 boxes in total.	Each shelf starts with 4 boxes.	Each shelf starts with 6 boxes.	The worker takes 4 minutes.	The worker takes 6 minutes.	How many boxes remain altogether?	598	904
+test	operations	warehouse	4	A warehouse has 5 racks of 6 shelves each. Each shelf starts with the same number of boxes. A worker removes 11 boxes in total.	Each shelf starts with 6 boxes.	Each shelf starts with 12 boxes.	The worker takes 6 minutes.	The worker takes 12 minutes.	How many boxes remain altogether?	169	349
+test	operations	warehouse	5	A warehouse has 4 racks of 15 shelves each. Each shelf starts with the same number of boxes. A worker removes 17 boxes in total.	Each shelf starts with 5 boxes.	Each shelf starts with 9 boxes.	The worker takes 5 minutes.	The worker takes 9 minutes.	How many boxes remain altogether?	283	523
+test	operations	warehouse	6	A warehouse has 6 racks of 14 shelves each. Each shelf starts with the same number of boxes. A worker removes 17 boxes in total.	Each shelf starts with 8 boxes.	Each shelf starts with 9 boxes.	The worker takes 8 minutes.	The worker takes 9 minutes.	How many boxes remain altogether?	655	739
+test	operations	warehouse	7	A warehouse has 5 racks of 12 shelves each. Each shelf starts with the same number of boxes. A worker removes 16 boxes in total.	Each shelf starts with 9 boxes.	Each shelf starts with 12 boxes.	The worker takes 9 minutes.	The worker takes 12 minutes.	How many boxes remain altogether?	524	704
+test	operations	inspection	0	Devices numbered 1 through 177 receive a red mark if their number is a multiple of 7. They receive a blue mark if their number is a multiple of the blue interval.	The blue interval is 5.	The blue interval is 4.	The marking took 5 minutes.	The marking took 4 minutes.	How many devices have at least one mark?	55	63
+test	operations	inspection	1	Devices numbered 1 through 171 receive a red mark if their number is a multiple of 7. They receive a blue mark if their number is a multiple of the blue interval.	The blue interval is 8.	The blue interval is 4.	The marking took 8 minutes.	The marking took 4 minutes.	How many devices have at least one mark?	42	60
+test	operations	inspection	2	Devices numbered 1 through 208 receive a red mark if their number is a multiple of 9. They receive a blue mark if their number is a multiple of the blue interval.	The blue interval is 9.	The blue interval is 3.	The marking took 9 minutes.	The marking took 3 minutes.	How many devices have at least one mark?	23	69
+test	operations	inspection	3	Devices numbered 1 through 201 receive a red mark if their number is a multiple of 9. They receive a blue mark if their number is a multiple of the blue interval.	The blue interval is 9.	The blue interval is 13.	The marking took 9 minutes.	The marking took 13 minutes.	How many devices have at least one mark?	22	36
+test	operations	inspection	4	Devices numbered 1 through 220 receive a red mark if their number is a multiple of 11. They receive a blue mark if their number is a multiple of the blue interval.	The blue interval is 9.	The blue interval is 8.	The marking took 9 minutes.	The marking took 8 minutes.	How many devices have at least one mark?	42	45
+test	operations	inspection	5	Devices numbered 1 through 160 receive a red mark if their number is a multiple of 8. They receive a blue mark if their number is a multiple of the blue interval.	The blue interval is 11.	The blue interval is 7.	The marking took 11 minutes.	The marking took 7 minutes.	How many devices have at least one mark?	33	40
+test	operations	inspection	6	Devices numbered 1 through 165 receive a red mark if their number is a multiple of 11. They receive a blue mark if their number is a multiple of the blue interval.	The blue interval is 10.	The blue interval is 6.	The marking took 10 minutes.	The marking took 6 minutes.	How many devices have at least one mark?	30	40
+test	operations	inspection	7	Devices numbered 1 through 160 receive a red mark if their number is a multiple of 9. They receive a blue mark if their number is a multiple of the blue interval.	The blue interval is 7.	The blue interval is 5.	The marking took 7 minutes.	The marking took 5 minutes.	How many devices have at least one mark?	37	46
+test	operations	printer	0	A printer produces 8 pages per minute while running. It starts with a warm-up lasting a whole number of minutes, then runs continuously until 28 minutes have elapsed since power-on.	Warm-up takes 14 minutes.	Warm-up takes 4 minutes.	The paper costs 14 cents per page.	The paper costs 4 cents per page.	How many pages have been printed at that time?	112	192
+test	operations	printer	1	A printer produces 6 pages per minute while running. It starts with a warm-up lasting a whole number of minutes, then runs continuously until 29 minutes have elapsed since power-on.	Warm-up takes 9 minutes.	Warm-up takes 7 minutes.	The paper costs 9 cents per page.	The paper costs 7 cents per page.	How many pages have been printed at that time?	120	132
+test	operations	printer	2	A printer produces 8 pages per minute while running. It starts with a warm-up lasting a whole number of minutes, then runs continuously until 29 minutes have elapsed since power-on.	Warm-up takes 8 minutes.	Warm-up takes 7 minutes.	The paper costs 8 cents per page.	The paper costs 7 cents per page.	How many pages have been printed at that time?	168	176
+test	operations	printer	3	A printer produces 8 pages per minute while running. It starts with a warm-up lasting a whole number of minutes, then runs continuously until 29 minutes have elapsed since power-on.	Warm-up takes 9 minutes.	Warm-up takes 4 minutes.	The paper costs 9 cents per page.	The paper costs 4 cents per page.	How many pages have been printed at that time?	160	200
+test	operations	printer	4	A printer produces 11 pages per minute while running. It starts with a warm-up lasting a whole number of minutes, then runs continuously until 31 minutes have elapsed since power-on.	Warm-up takes 9 minutes.	Warm-up takes 6 minutes.	The paper costs 9 cents per page.	The paper costs 6 cents per page.	How many pages have been printed at that time?	242	275
+test	operations	printer	5	A printer produces 10 pages per minute while running. It starts with a warm-up lasting a whole number of minutes, then runs continuously until 25 minutes have elapsed since power-on.	Warm-up takes 9 minutes.	Warm-up takes 4 minutes.	The paper costs 9 cents per page.	The paper costs 4 cents per page.	How many pages have been printed at that time?	160	210
+test	operations	printer	6	A printer produces 7 pages per minute while running. It starts with a warm-up lasting a whole number of minutes, then runs continuously until 29 minutes have elapsed since power-on.	Warm-up takes 14 minutes.	Warm-up takes 11 minutes.	The paper costs 14 cents per page.	The paper costs 11 cents per page.	How many pages have been printed at that time?	105	126
+test	operations	printer	7	A printer produces 8 pages per minute while running. It starts with a warm-up lasting a whole number of minutes, then runs continuously until 33 minutes have elapsed since power-on.	Warm-up takes 7 minutes.	Warm-up takes 4 minutes.	The paper costs 7 cents per page.	The paper costs 4 cents per page.	How many pages have been printed at that time?	208	232
