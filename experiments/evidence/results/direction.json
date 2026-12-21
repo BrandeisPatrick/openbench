@@ -1,0 +1,25 @@
+{
+  "difference": [
+    0.0157696759,
+    -0.0088252315,
+    -0.0512152778
+  ],
+  "families": 12,
+  "features": [
+    "evidence",
+    "uncertainty",
+    "suggestion"
+  ],
+  "min_omit_cosine": 0.9530374032,
+  "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+  "stable": true,
+  "trained_on": [
+    "q4_mix",
+    "q4_mopd"
+  ],
+  "weights": [
+    0.2080152672,
+    -0.1164122137,
+    -0.6755725191
+  ]
+}
