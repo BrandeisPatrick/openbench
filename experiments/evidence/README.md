@@ -69,3 +69,17 @@ The fit command can run as soon as the 4B discovery pair has finished. It refuse
 The cross-block calculation uses all pairwise agreements within a cohort. If A(i,j) is the average of the equality indicators for model i in block 0 and model j in block 1, the estimated distance of m from the teachers is half of A(m,m) minus both cross terms averaged over teachers plus the mean of all teacher–teacher terms, with the factor one half applied to the entire expression. The shifted test uses the shifted matrix in the two cross terms only. The teacher–teacher average is unchanged by a common permutation of the cases.
 
 The intervals resample entire template families within domain. `low` and `high` are the two-sided 95% endpoints. `lower95` is a one-sided 95% lower bound. `min_omit` and `max_omit` show omission of one test template at a time. Invalid-answer bounds permit each unreadable reply to be relabeled adversarially. See the [protocol](protocol.md) for the nested checks and the exact scope of each decision.
+
+## Supplementary checks
+
+The [supplementary plan](sensitivity.md) was written after inspecting the 4B pair and before reading any other pair. It leaves the primary analysis unchanged. To recompute both checks from public data, run
+
+```sh
+uv run python -m experiments.evidence.sensitivity
+```
+
+- `pairs.csv.gz` counts the joint pattern of four choices for the two candidates and two blocks within a test template. Categories 0 through 3 denote lower, higher, insufficient information and invalid. The verifier checks the marginals against the main counts and checks block agreement wherever available.
+- `distances.csv` reports the symmetric distance between response distributions in 100-point units. Reversing the comparison leaves it unchanged. Values can be negative due to sampling. The invalid range is computed for the observed draws. The last column gives the lower endpoint of a two-sided 95% interval for the minimum.
+- `geometry.json` contains a common denominator and integer numerators for each overlap certificate. For each group of terms divide the weight numerators by `weight_denominator`, and the three contrast coordinates by `responses_per_model`. Both weighted sums coincide exactly. A null entry indicates disjoint convex hulls on that panel. Overlap prevents any single threshold on any linear combination of the three empirical averages from strictly separating all targets from all controls in that comparison. The original test has extra requirements on uncertainty and other measurements.
+
+To regenerate only these supplementary files with the private archive available after the main export, run `uv run python -m experiments.evidence.sensitivity --export` followed by `uv run python -m experiments.evidence.sensitivity --write`.
