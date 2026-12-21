@@ -10,7 +10,7 @@ The original plan and file names use `rlvr` for the last checkpoint. It denotes 
 
 ## Run
 
-The [crossed-calculation follow-up](drafts/) reuses a subset of the main questions. It separates writing a solution from reading a supplied solution. Its 116,352 new responses and 19,584 reused decisions have separate accounting. The combined command runs the two acquisitions in order and shares the same weights cache. From the OpenBench root, print both plans without downloads.
+The [crossed-calculation follow-up](drafts/) reuses a subset of the main questions. It separates writing a solution from reading a supplied solution. Its 116,352 new responses and 19,584 reused decisions have separate accounting. The [interface check](choices/) then repeats 161,280 prompts on eight checkpoints with a restricted one-token output. The combined command runs the studies in order with the same weights cache. From the OpenBench root, print all three plans without downloads.
 
 ```sh
 python -m experiments.evidence
@@ -22,7 +22,7 @@ Run all checkpoints in sequence on a prepared GPU.
 python -m experiments.evidence --run
 ```
 
-Use Python 3.12, vLLM 0.22.0, Transformers 5.9.0 and one BF16 accelerator with sufficient memory. Reserve approximately 510 GB of free disk for the pinned weights, merge and outputs. We use native chat templates and check rendered text and token IDs within each group. Only public checkpoints are downloaded. No rental or upload is initiated. Raw records stay under the ignored `runs/evidence-v1/` and `runs/evidence-drafts-v1/` directories. Repeating the command validates completed records and resumes an interrupted acquisition. Use a separate fresh `--out` root for a new replication.
+Use Python 3.12, vLLM 0.22.0, Transformers 5.9.0 and one BF16 accelerator with sufficient memory. Reserve approximately 510 GB of free disk for the pinned weights, merge and outputs. We use native chat templates and check rendered text and token IDs within each group. Only public checkpoints are downloaded. No rental or upload is initiated. Raw records stay under the ignored `runs/evidence-v1/`, `runs/evidence-drafts-v1/` and `runs/evidence-choices-v1/` directories. Repeating the command validates completed records and resumes an interrupted acquisition. Use a separate fresh `--out` root for a new replication.
 
 ```sh
 python -m experiments.evidence --verify
@@ -41,7 +41,7 @@ uv sync
 uv run python -m experiments.evidence --check
 ```
 
-The command runs the original analysis, its supplementary checks and the crossed calculations. No model files or API credentials are required. The verifier checks the directions learned from the discovery counts, input hashes and model identities, then recomputes each derived comparison. `uv run python -m experiments.evidence.analyze` verifies the original results alone. All estimands in the CSV files use 100-point units. Counts and token totals are unscaled. In the score table positive values favor the first model. In the teacher tables lower distances indicate closer agreement, and a positive advantage means that the student is closer to the specialists.
+The command runs the original analysis, its supplementary checks, the crossed calculations and the response-space comparison. No model files or API credentials are required. The verifier checks the directions learned from the discovery counts, input hashes and model identities, then recomputes each derived comparison. `uv run python -m experiments.evidence.analyze` verifies the original results alone. All estimands in the CSV files use 100-point units. Counts and token totals are unscaled. In the score table positive values favor the first model. In the teacher tables lower distances indicate closer agreement, and a positive advantage means that the student is closer to the specialists.
 
 For authorized local analysts with both the original records and model metadata under `runs/evidence-v1/`, the export sequence is
 
