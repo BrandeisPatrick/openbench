@@ -1,0 +1,73 @@
+topic	scenario
+counts	A bakery has 415 pastries. It keeps 19 for the counter and puts the rest into boxes of 12. How many full boxes can it fill?
+counts	A museum sells 84 adult tickets at 13 dollars each and 59 child tickets at 6 dollars each. What is the total revenue?
+counts	Red, blue and green beads repeat in that order along a string. The first bead is red. What color is bead number 287?
+counts	A garden has 11 rows. The first row has 7 plants and each later row has 3 more plants than the previous row. How many plants are there?
+counts	A lift may carry at most 610 kg. Its operator weighs 76 kg. How many identical 24 kg crates can accompany the operator?
+counts	A book uses consecutive page numbers from 1 through 234. How many decimal digits are printed in those page numbers?
+counts	A shop discounts every third item in a row of 29 identical 8 dollar notebooks by half. What is the total bill before tax?
+counts	At a reunion each of the 23 guests shakes hands once with each other guest. How many handshakes occur?
+counts	A bus leaves a stop every 14 minutes and a tram every 21 minutes. Both leave now. In how many minutes will they next leave together?
+counts	A store sells light bulbs only in packs of 7. A building needs 89 bulbs. How many packs must it buy?
+counts	A camp divides 117 children into full groups of 8 and one group for the children left over. How many children are in the smaller group?
+counts	A light starts off. It toggles once at every positive integer second divisible by 3 or 5, including just once when both divide it. Is the light on immediately after second 94?
+counts	A hat contains 8 black, 6 yellow and 9 white tiles. Without looking, how many tiles guarantee at least 4 of one color?
+counts	A three-digit door label can use digits 1 through 6 without repetition. How many labels are possible if the first digit is even?
+counts	A theatre has 20 seats in its front row. Each subsequent row gains 2 seats. Which row, starting from row 1, first has at least 47 seats?
+counts	A scoreboard shows the integer 5. Each round doubles it and subtracts 3. What does it show after 9 rounds?
+counts	A train with 12 cars has 44 seats in each. Cars 1 and 12 each have 8 seats reserved for crew. How many passenger seats remain?
+counts	A raffle sells tickets numbered 1 through 500. A ticket gets a prize if the digit 7 occurs at least once. How many prize tickets are there?
+rates	A tap fills a tank at 18 litres per minute and a drain removes 5 litres per minute. The tank starts with 30 litres. How many minutes until it holds 225 litres?
+rates	A commuter cycles 18 km at 12 km per hour and 18 km back at 18 km per hour. What is the average speed for the round trip?
+rates	A 720 gram mixture contains 30 percent sugar by mass. How much pure water in grams must be added to reach 24 percent sugar?
+rates	A lathe makes 84 parts in 35 minutes at a constant rate. How many parts will it complete in 4 hours?
+rates	An investment earns 4 percent interest annually, compounded each year. Starting at 2500 dollars, what is its balance after five years, to the nearest cent?
+rates	A taxi charges 4 dollars for the first mile and 1.80 dollars for each additional mile. What does a 13 mile ride cost?
+rates	A print shop has two printers producing 24 and 36 pages per minute. If both run continuously, how long will 2580 pages take in minutes?
+rates	A reservoir loses 8 percent of its water each day. It starts with 5000 litres. How many whole days until it first holds less than 3000 litres?
+rates	A tablet drops from 91 percent charge to 63 percent in 70 minutes at a constant rate. How many more minutes until it reaches 15 percent?
+rates	A runner starts 340 metres behind a cyclist riding at 3 metres per second. If the runner moves at 5 metres per second in the same direction, after how many seconds will the runner catch up?
+rates	A 125 dollar item goes up by 20 percent, then down by 20 percent. How many dollars does it cost now?
+rates	A boat travels 30 km downstream in 2 hours and 30 km upstream in 3 hours. Its speed in still water and the current are constant. How fast is the current in km per hour?
+rates	A room costs 112 dollars per night for the first three nights and 85 dollars for every further night. What is the total price of an eight-night stay?
+rates	Two factories make bolts at constant rates. One makes 300 in 12 hours and the other 540 in 18 hours. How many hours for them together to make 1210 bolts?
+rates	A cargo van consumes 8 litres per 100 km on roads and 12 litres per 100 km on tracks. A trip covers 180 km of road and 75 km of track. How many litres does it use?
+rates	A team must process 450 forms in 6 hours. It handles 120 in the first 2 hours. What average hourly rate does it need for the remaining time?
+rates	An account charges a monthly fee of 3 dollars plus 2 percent of that month's sales. For 750 dollars in sales, what fraction of sales goes to fees?
+rates	A shop mixes 9 kg of coffee at 14 dollars per kg with 6 kg at 19 dollars per kg. What is the average cost per kg?
+geometry	A rectangular field measures 24 by 37 metres. A path 2 metres wide runs along all four edges inside the field. What is the area of the path?
+geometry	A circular pond has circumference 34 pi metres. What is its area in square metres, expressed in terms of pi?
+geometry	A cube has volume 729 cubic centimetres. What is its surface area in square centimetres?
+geometry	A ladder 17 metres long rests against a vertical wall. Its foot is 8 metres from the wall on level ground. How high does it reach?
+geometry	A map uses a scale of 1 to 50000. Two towns are 8.4 cm apart on the map. How many kilometres separate them?
+geometry	A rectangular frame has perimeter 74 cm and length 23 cm. What is its width?
+geometry	A floor is 360 cm long and 252 cm wide. It is tiled with the largest identical square tiles that fit exactly without cutting. How many tiles are required?
+geometry	A rectangular prism has side lengths 4, 7 and 11 cm. Using one piece of wire for each edge, what total length of wire in cm is needed to cover every edge exactly once?
+geometry	Two points on a coordinate plane are at (-7, 2) and (5, -3). What is the straight-line distance between them?
+geometry	An upright cylindrical tank with radius 4 m is filled to a depth of 2.5 m. How much water does it contain in cubic metres, in terms of pi?
+geometry	A triangular sail has area 91 square metres and base length 14 metres. What is its perpendicular height?
+geometry	A 12 by 9 metre patio is enlarged by increasing both dimensions by the same amount. The new area is 180 square metres. How much was added to each dimension?
+geometry	An equilateral triangle is cut out of a sheet. Its perimeter is 54 cm. What is its area to the nearest square centimetre?
+geometry	A square courtyard has diagonal 18 metres. What is its area in square metres?
+geometry	A closed box with square base has volume 960 cubic centimetres and height 15 cm. What is the length of a base edge?
+geometry	A regular polygon has an exterior angle of 24 degrees. How many sides does it have?
+geometry	A wheel with radius 35 cm makes 42 complete turns without slipping. How far does it travel in metres, to the nearest centimetre?
+geometry	A solid rectangular block 12 by 18 by 24 cm is divided into identical cubes of edge 3 cm. How many cubes result?
+records	A weather station reports 12, 9, 17, 14, 14, 10 and 21 degrees on successive days. What is the median reading?
+records	The daily order counts are 17, 12, 17, 9, 12, 12 and 4. Which count occurs most often?
+records	A player gains 6 points for a win and loses 1 for a loss. The results are W, L, W, W, L, L, W. Starting from zero, what is the final score?
+records	Three quizzes carry weights of 20, 30 and 50 percent. The scores in that order are 70, 85 and 94. What is the weighted mean?
+records	Four distinct tickets numbered 2, 4, 7 and 9 are in a bag. Two are drawn uniformly at random without replacement. What is the probability their sum is odd?
+records	A total of 81 calls arrived over three hours. The first two hours had 21 and 35 calls. How many arrived in the last hour?
+records	Seven books contain 130, 275, 96, 111, 250, 198 and 162 pages. What is the difference in pages between the longest and shortest?
+records	From a group of 40 students, 24 play chess, 18 play tennis and 9 play both. How many play neither?
+records	Temperatures over eight days were 3, 6, 9, 7, 8, 9, 11 and 10 degrees. What is the longest run of consecutive days with strictly rising temperatures, counting days?
+records	A store starts with 20 units. The day's stock changes in order are -6, +12, -17, +9, -8 and +2. What was the lowest stock level, including the start?
+records	A race has finishing times of 19, 23, 18, 31, 20 and 25 minutes. What is the mean after removing the fastest and slowest times?
+records	A fair spinner shows red, red, blue, green, green, green, blue or yellow in eight equal sections. If spun twice independently, what is the probability of two green results?
+records	A server processed 32, 24, 41, 18 and 36 tasks on five shifts. How many shifts processed more than the average?
+records	A journey starts at minute 0. Stops occur at minutes 18, 42, 56, 91 and 109. What is the longest gap between consecutive stops?
+records	Three classes contain 22, 35 and 28 students. Their respective mean scores are 70, 80 and 75. What is the overall mean score?
+records	A fair six-sided die is rolled twice. What is the probability that the maximum of the two rolls equals 4?
+records	A queue starts empty. Reading from left to right, A adds one person and S serves one. The events are A A S A A S S A S A. How many people are left?
+records	Five teams have 16, 21, 13, 9 and 25 points. If the leader scores no more, what is the minimum number of whole points the current third-place team needs to overtake it?
