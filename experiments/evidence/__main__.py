@@ -1,6 +1,7 @@
 """Run the frozen acquisitions in sequence on the same prepared GPU."""
 
 import argparse
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -35,7 +36,12 @@ def main():
     if args.out is not None:
         extra.extend(["--out", str(args.out.resolve())])
     for module in ("run", "drafts.run", "choices.run"):
-        subprocess.run([*cmd, "experiments.evidence." + module, *extra], check=True)
+        # The CPU merge starts Torch threads before vLLM initializes its worker.
+        # Forking at that point stalled before the first request on our A100.
+        env = None
+        if args.run and module == "run":
+            env = {**os.environ, "VLLM_WORKER_MULTIPROC_METHOD": "spawn"}
+        subprocess.run([*cmd, "experiments.evidence." + module, *extra], check=True, env=env)
 
 
 if __name__ == "__main__":

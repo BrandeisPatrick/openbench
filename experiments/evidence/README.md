@@ -28,7 +28,7 @@ Use Python 3.12, vLLM 0.22.0, Transformers 5.9.0 and one BF16 accelerator with s
 python -m experiments.evidence --verify
 ```
 
-For the original panel alone use `python -m experiments.evidence.run --run`. The [follow-up guide](drafts/README.md) gives its own acquisition and export commands.
+The combined command launches the original panel with `VLLM_WORKER_MULTIPROC_METHOD=spawn`. The first attempt to load the SmolLM3 merge stalled after multithreaded CPU arithmetic and before any response. We restarted that checkpoint with `spawn` and an unchanged inference plan. For the original panel alone use `VLLM_WORKER_MULTIPROC_METHOD=spawn python -m experiments.evidence.run --run`. The [follow-up guide](drafts/README.md) gives its own acquisition and export commands.
 
 The numerical decision functions and tests use NumPy, available with `uv sync`. The model sources are recorded in [pins.json](pins.json) and [the previous pin file](../transfer/pins.json).
 

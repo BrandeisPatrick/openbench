@@ -281,3 +281,34 @@ def test_intervention_rates_and_bounds():
         assert stats["evidence"] == pytest.approx(evidence)
         assert stats["uncertainty"] == pytest.approx(u)
         assert stats["suggestion"] == pytest.approx(s)
+
+
+@pytest.mark.parametrize("action", ["--run", "--verify", None])
+def test_panel_order_and_process_isolation(monkeypatch, tmp_path, action):
+    import os
+    import sys
+
+    from experiments.evidence import __main__ as launch
+
+    calls = []
+    flag = "VLLM_WORKER_MULTIPROC_METHOD"
+
+    def capture(args, *, check, env):
+        assert check
+        calls.append((args, None if env is None else env[flag]))
+
+    monkeypatch.setenv(flag, "fork")
+    extra = ([action] if action else []) + ["--out", str(tmp_path.resolve())]
+    monkeypatch.setattr(sys, "argv", ["evidence", *extra])
+    monkeypatch.setattr(launch.subprocess, "run", capture)
+    launch.main()
+    expected = [
+        ([sys.executable, "-m", "experiments.evidence." + module, *extra], mode)
+        for module, mode in (
+            ("run", "spawn" if action == "--run" else None),
+            ("drafts.run", None),
+            ("choices.run", None),
+        )
+    ]
+    assert calls == expected
+    assert os.environ[flag] == "fork"
