@@ -253,6 +253,54 @@ def test_location_metrics_and_deadlines():
     late = metrics(r, 2048)
     assert late["anywhere"] == late["displaced"] == late["single"] == late["tag_next"] == 1
     assert not late["correct"] and not late["strict"]
+    assert late["label_only"] and not metrics(r, 1024)["label_only"]
     assert not metrics(r, 1024)["anywhere"]
     conflict = metrics(dict(r, text="RESULT 57\nRESULT 48"), 2048)
     assert conflict["conflict_final"] and conflict["strict"] and not conflict["anywhere"]
+    assert not conflict["label_only"]
+    both = metrics(dict(r, text="RESULT 48\n48"), 2048)
+    assert both["correct"] and both["displaced"] and not both["label_only"]
+    wrong = metrics(dict(r, text="RESULT 48\n47"), 2048)
+    assert wrong["wrong"] and wrong["label_only"]
+
+
+def test_two_stage_dry_run_has_no_inference(tmp_path):
+    import subprocess
+    import sys
+
+    target = tmp_path / "new"
+    res = subprocess.run(
+        [sys.executable, "-m", "experiments.transfer", "--out", str(target)],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert "62,352" in res.stdout and "10800" in res.stdout
+    assert not target.exists()
+
+
+def test_parent_comparisons_are_outside_the_transfer_rule():
+    from experiments.transfer import analyze
+
+    assert not set(analyze.PARENT_COMPARISONS).intersection(analyze.PAIRS)
+    ids = analyze.IDS
+    pair = ("q9_parent", "q9_mopd")
+    data = {
+        (m, i, f, 1024): dict(correct=6, wrong=0, unparsed=0, timeout=0, strict=6, closed=6)
+        for m, i, f in product((*pair, "q9_mix"), ids, items.FORMS)
+    }
+    data["q9_parent", ids[0], "report_b", 1024].update(correct=3, wrong=3, strict=3, closed=3)
+    extra = analyze.contrast(data, "fresh", ids, items.FORMS, *pair, 1024)
+    assert extra["posthoc"] and extra["mean"] == pytest.approx(100 * 3 / 1800)
+    primary = analyze.contrast(data, "fresh", ids, items.FORMS, "q9_mopd", "q9_mix", 1024)
+    assert not primary["posthoc"]
+
+
+def test_power_is_descriptive():
+    from experiments.transfer import analyze
+
+    data, ids = sample_counts()
+    data["q4_mix", ids[0], "report", 1024]["correct"] = 5
+    result = analyze.planning(data)
+    assert len(result) == 3 and result[0]["approx_mde_pp"] > 0
+    assert result[0]["approx_n_2pp"] >= result[0]["approx_n_5pp"]

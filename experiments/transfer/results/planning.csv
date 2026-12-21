@@ -1,0 +1,4 @@
+left,right,problems,sd_pp,approx_mde_pp,approx_n_2pp,approx_n_5pp
+q4_mopd,q4_mix,150,18.274769,4.17796,655,105
+q8_mopd,q8_mix,150,23.559941,5.386251,1088,175
+q9_mopd,q9_mix,150,11.562199,2.643339,263,42

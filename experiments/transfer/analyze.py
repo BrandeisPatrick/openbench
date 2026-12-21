@@ -3,6 +3,8 @@
 import argparse
 import csv
 import json
+import math
+import statistics
 import tempfile
 from pathlib import Path
 
@@ -18,6 +20,8 @@ PILOT = sorted(set(DOMAINS) - set(IDS))
 FRESH = ("fresh", IDS, FORMS, MODELS)
 REPEAT = ("pilot", PILOT, ANCHOR_FORMS, tuple(m for m in MODELS if m.startswith("q4_")))
 PAIRS = PRIMARY + CONTROLS + SECONDARY
+# Direct comparisons added after seeing the 9B control. They cannot enter decide().
+PARENT_COMPARISONS = tuple((m + "_parent", m + "_mopd") for m in ("q4", "q8", "q9"))
 
 
 def validate_cell(r):
@@ -119,6 +123,7 @@ def contrast(data, series, ids, forms, left, right, limit):
     high = 100 * (sum(vals) + unresolved(left, forms[::2]) + unresolved(right, forms[1::2])) / n
     out = dict(
         series=series,
+        posthoc=(left, right) in PARENT_COMPARISONS,
         left=left,
         right=right,
         limit=limit,
@@ -149,6 +154,26 @@ def contrast(data, series, ids, forms, left, right, limit):
     return out
 
 
+def planning(data):
+    """Post hoc precision scenarios for one paired mean, outside the frozen decision rule."""
+    rows = []
+    for left, right in PRIMARY:
+        deltas = differences(data, IDS, left, right, 1024)
+        sd = statistics.stdev([100 * v / (2 * DRAWS) for v in deltas])
+        rows.append(
+            dict(
+                left=left,
+                right=right,
+                problems=len(IDS),
+                sd_pp=sd,
+                approx_mde_pp=2.8 * sd / math.sqrt(len(IDS)),
+                approx_n_2pp=math.ceil((2.8 * sd / 2) ** 2),
+                approx_n_5pp=math.ceil((2.8 * sd / 5) ** 2),
+            )
+        )
+    return rows
+
+
 def derive(data):
     checks, advance = decide(data, IDS)
     levels = []
@@ -156,12 +181,18 @@ def derive(data):
     for series, ids, forms, models in (FRESH, REPEAT):
         for h in LIMITS:
             levels.extend(level(data, series, ids, forms, m, h) for m in models)
+            pairs = PAIRS + PARENT_COMPARISONS if series == "fresh" else PAIRS
             comparisons.extend(
                 contrast(data, series, ids, forms, a, b, h)
-                for a, b in PAIRS
+                for a, b in pairs
                 if a in models and b in models
             )
-    output = {"levels.csv": levels, "contrasts.csv": comparisons, "screen.csv": checks}
+    output = {
+        "levels.csv": levels,
+        "contrasts.csv": comparisons,
+        "screen.csv": checks,
+        "planning.csv": planning(data),
+    }
     return {k: [rounded(v) for v in values] for k, values in output.items()}, advance
 
 

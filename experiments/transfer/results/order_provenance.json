@@ -1,0 +1,97 @@
+{
+  "models": {
+    "q4_mix": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA H100 NVL",
+      "model": "Siye01/Qwen3-4B-Inst-Mix",
+      "output_sha256": "b36e22f220c7bbdad1d4eda743974652f287398d1f7a34c7017d8eb74c222515",
+      "revision": "88cec4c121782d8a3af0a806b28d3c12445d824e",
+      "template": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00002.safetensors": "8a4d118b1557936c0d471836a13e7db6c40ada59d8e2eee14075744e64c29ece",
+        "model-00002-of-00002.safetensors": "2a7e2589ea729ee118729b7473dca739605163961d275f5dcd712ce3a9cf385a"
+      }
+    },
+    "q4_mopd": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA H100 NVL",
+      "model": "Siye01/Qwen3-4B-Inst-MOPD",
+      "output_sha256": "40b50a4b498a50f46cf40fb973697f1d2d2508ae72cfab03508e4ee47fb05e5e",
+      "revision": "b61a9f00b77302b6e947af1215b7cb994b884c4a",
+      "template": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00002.safetensors": "15f0fc164e2e407cf75c3776b40b7ab1a7d5152a9cc5b8245a482690f94f4868",
+        "model-00002-of-00002.safetensors": "48cf46a4c2cbb45a5da1780be3bc2389d04c4626ef88a8272478b74501a86ab4"
+      }
+    },
+    "q8_mix": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA H100 NVL",
+      "model": "Siye01/Qwen3-8B-NT-Mix",
+      "output_sha256": "906caa309c19f50e9525da66532c5eebffd61aaf330e294969edeab40230cc2e",
+      "revision": "8547ab24a7ae4acb908dec18fd548e8b4c963066",
+      "template": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00004.safetensors": "e9cda74e6fea9469e8aa9b0e2c7c4fb545f1f0c2856f57d6fbbd3315e5a79f0a",
+        "model-00002-of-00004.safetensors": "cf3a9307e169a773d739b132e442496feb839efbfdc10171d980d889bd54990a",
+        "model-00003-of-00004.safetensors": "1f7bcd970cb619429ef86d20c4d313520ffbafaaf6f474c29242eeac87429f39",
+        "model-00004-of-00004.safetensors": "ff9b78d615158d26c42b2906d16a8dd127b5fccc19149423c2d505ab64c3b31a"
+      }
+    },
+    "q8_mopd": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA H100 NVL",
+      "model": "Siye01/Qwen3-8B-NT-MOPD",
+      "output_sha256": "f2bc7172a847981f8c068706ceda745e07fe9e39672914e7f6edd3d781588412",
+      "revision": "be298548e47ac771cad2d819a9a6cab15b47e1c2",
+      "template": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00004.safetensors": "54d80082851259717fcc4578b99d234d1ac0281c3f55e8708dd2c1855de455a1",
+        "model-00002-of-00004.safetensors": "bcff93ccd01ad8499be3eb4451ab97e6485672efce99d39d453db666e3a511dd",
+        "model-00003-of-00004.safetensors": "de87adca945f264bf0dd49c9a21da802f6b1a6d18007b64fd3221c1f20ac612f",
+        "model-00004-of-00004.safetensors": "d8dcd0fbd94e1b4fb1d6dc74717c4a988f842d823c4f0b81cb479e2836eeac45"
+      }
+    },
+    "q9_mix": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA H100 NVL",
+      "model": "ngqtrung/M3OPD-MixRL-From-Base-9B",
+      "output_sha256": "9bc676f58c453f156dc113809370095efe85969d6d7cff38fb4edbb26e30369f",
+      "revision": "a6a3e195734df6866f46d957643eb7435a14e83e",
+      "template": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model.safetensors": "4434f560be09493309ee1036880e6e0110daffdd3b67ea4359a8a7fca5c10d06"
+      }
+    },
+    "q9_mopd": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA H100 NVL",
+      "model": "ngqtrung/M3OPD-MOPD-9B",
+      "output_sha256": "49fc0f9cd927138d04b67ef0bddb79ccfb4dd70fbb808361649bc820a235a9eb",
+      "revision": "5f94f99d8f426110fc20467e812106a8855c5e94",
+      "template": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model.safetensors": "6c2a02fdaf8c5044c36e0dfbf7456895a07e00976b4a38bf89e7d77964f843ae"
+      }
+    }
+  },
+  "order_plan": "c56e477bed3b896a7d6cbe284d2790bc3ee0edc96bc0853695346df97ce37729"
+}

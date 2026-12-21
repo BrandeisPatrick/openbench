@@ -1,0 +1,9 @@
+group,left,right,mean,low,high,a,b,long_a,long_b,first,last,split_left,split_right,magnitude,stable,above_split,meets_rule
+target,q4_mopd,q4_mix,-3.0,-6.0,-0.055556,3.666667,-9.666667,3.555556,-9.0,-0.888889,-5.111111,1.0,-3.222222,False,False,False,False
+target,q8_mopd,q8_mix,20.333333,16.555556,24.0,4.444444,36.222222,4.0,36.111111,20.555556,20.111111,-0.333333,-0.777778,True,True,True,True
+target,q9_mopd,q9_mix,3.055556,1.277778,4.944444,1.0,5.111111,1.111111,5.0,2.0,4.111111,-0.666667,1.444444,False,True,True,False
+control,q4_parent,q4_mix,-5.0,-7.611111,-2.5,2.333333,-12.333333,1.111111,-12.222222,-3.888889,-6.111111,-1.0,-3.222222,False,False,False,False
+control,q8_parent,q8_mix,-11.222222,-16.166667,-6.277778,-9.666667,-12.777778,-10.333333,-13.0,-11.111111,-11.333333,-0.555556,-0.777778,False,False,False,False
+control,q9_parent,q9_mix,5.722222,3.833333,7.555556,4.0,7.444444,4.222222,7.333333,5.0,6.444444,0.0,1.444444,True,True,True,True
+control,q4_merge,q4_mix,-4.388889,-6.5,-2.277778,-1.0,-7.777778,-0.555556,-6.666667,-3.555556,-5.222222,-1.555556,-3.222222,False,False,False,False
+control,q8_merge,q8_mix,-1.722222,-4.555556,1.166667,1.111111,-4.555556,1.0,-4.777778,-0.888889,-2.555556,0.888889,-0.777778,False,False,False,False

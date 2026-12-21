@@ -19,6 +19,7 @@ MEASURES = (
     "strict",
     "anywhere",
     "single",
+    "label_only",
     "displaced",
     "conflict",
     "conflict_final",
@@ -66,6 +67,7 @@ def metrics(r, limit):
     mark.update(
         anywhere=correct,
         single=int(correct and count == 1),
+        label_only=int(correct and not mark["correct"]),
         displaced=int(correct and not mark["strict"]),
         conflict=int(conflict),
         conflict_final=int(conflict and mark["strict"]),
@@ -137,6 +139,9 @@ def read(root):
                 != values["anywhere"]
                 or values["conflict_final"] > values["conflict"]
                 or values["single"] > values["anywhere"]
+                or values["label_only"]
+                > min(values["displaced"], values["unparsed"] + values["wrong"])
+                or values["anywhere"] - values["label_only"] > values["correct"]
                 or values["anywhere"] + values["timeout"] + values["missing"] + values["conflict"]
                 > DRAWS
                 or values["joint"] > min(values["compliant"], values["strict"])
