@@ -104,3 +104,17 @@ def test_distance_uses_the_same_prompt_and_keeps_negative_values():
         sensitivity.paired_counts(a, b + 4)
     with pytest.raises(ValueError, match="Invalid"):
         sensitivity.paired_counts(a[:4], b)
+
+
+def test_subject_references_ignore_global_advantage():
+    from experiments.evidence import subjects
+
+    m = np.ones((3, 3, 6)) * 0.12
+    parts = subjects.partition(m)
+    assert np.allclose(parts["assigned"], 0.12) and np.allclose(parts["excess"], 0)
+    for i in range(3):
+        m[i, i] += i * 0.05
+    parts = subjects.partition(m)
+    assert np.isclose(parts["assigned"].mean(), 0.17)
+    check = subjects.subject_means(parts["excess"])
+    assert all(np.isclose(stat, 0.05) for stat in check.values())
