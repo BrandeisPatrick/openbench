@@ -4,6 +4,10 @@
 
 We vary which fact is true, whether it applies to the question and which answer a reader suggests. This test is separate from the three-line report experiment. The primary comparison asks whether the behavioral difference learned at 4B distinguishes a distilled student from mixed RL at 8B. Secondary tests compare each model with its published teachers and contrast two consecutive stages in Tülu 3 and Olmo 3.
 
+### Interpreting the stage labels
+
+The original plan and file names use `rlvr` for the last checkpoint. It denotes the final RL stage in each release. [Tülu 3, §6](https://arxiv.org/html/2411.15124v5#S6) uses verifiers for mathematics and instruction following. [Olmo 3 Instruct, §§4.4 and 5.4](https://arxiv.org/html/2512.13961v2#S5.SS4) includes general chat alongside tasks with verifiers, and its preference stage includes length control. The stage comparison cannot isolate the effect of verifiability. This clarification preserves the checkpoints and decisions in the original protocol.
+
 ## Run
 
 From the OpenBench root, print the frozen acquisition plan without downloads.
