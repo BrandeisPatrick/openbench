@@ -1,0 +1,112 @@
+{
+  "4b": {
+    "parent": {
+      "id": "Qwen/Qwen3-4B-Instruct-2507",
+      "sha": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "parameters": 4022468096,
+      "chat_template_sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+      "license": "apache-2.0",
+      "gated": false,
+      "weights_files": [
+        "model-00001-of-00003.safetensors",
+        "model-00002-of-00003.safetensors",
+        "model-00003-of-00003.safetensors"
+      ]
+    },
+    "Mix": {
+      "id": "Siye01/Qwen3-4B-Inst-Mix",
+      "sha": "88cec4c121782d8a3af0a806b28d3c12445d824e",
+      "parameters": 4022468096,
+      "chat_template_sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+      "license": null,
+      "gated": false,
+      "weights_files": [
+        "model-00001-of-00002.safetensors",
+        "model-00002-of-00002.safetensors"
+      ]
+    },
+    "MOPD": {
+      "id": "Siye01/Qwen3-4B-Inst-MOPD",
+      "sha": "b61a9f00b77302b6e947af1215b7cb994b884c4a",
+      "parameters": 4022468096,
+      "chat_template_sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+      "license": null,
+      "gated": false,
+      "weights_files": [
+        "model-00001-of-00002.safetensors",
+        "model-00002-of-00002.safetensors"
+      ]
+    },
+    "Merge": {
+      "id": "Siye01/Qwen3-4B-Inst-Merge",
+      "sha": "3253439e014b7c0fca9ed3ca11e4f899e854f440",
+      "parameters": 4022468096,
+      "chat_template_sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+      "license": null,
+      "gated": false,
+      "weights_files": [
+        "model-00001-of-00002.safetensors",
+        "model-00002-of-00002.safetensors"
+      ]
+    }
+  },
+  "8b": {
+    "parent": {
+      "id": "Qwen/Qwen3-8B",
+      "sha": "b968826d9c46dd6066d109eabc6255188de91218",
+      "parameters": 8190735360,
+      "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "license": "apache-2.0",
+      "gated": false,
+      "weights_files": [
+        "model-00001-of-00005.safetensors",
+        "model-00002-of-00005.safetensors",
+        "model-00003-of-00005.safetensors",
+        "model-00004-of-00005.safetensors",
+        "model-00005-of-00005.safetensors"
+      ]
+    },
+    "Mix": {
+      "id": "Siye01/Qwen3-8B-NT-Mix",
+      "sha": "8547ab24a7ae4acb908dec18fd548e8b4c963066",
+      "parameters": 8190735360,
+      "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "license": null,
+      "gated": false,
+      "weights_files": [
+        "model-00001-of-00004.safetensors",
+        "model-00002-of-00004.safetensors",
+        "model-00003-of-00004.safetensors",
+        "model-00004-of-00004.safetensors"
+      ]
+    },
+    "MOPD": {
+      "id": "Siye01/Qwen3-8B-NT-MOPD",
+      "sha": "be298548e47ac771cad2d819a9a6cab15b47e1c2",
+      "parameters": 8190735360,
+      "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "license": null,
+      "gated": false,
+      "weights_files": [
+        "model-00001-of-00004.safetensors",
+        "model-00002-of-00004.safetensors",
+        "model-00003-of-00004.safetensors",
+        "model-00004-of-00004.safetensors"
+      ]
+    },
+    "Merge": {
+      "id": "Siye01/Qwen3-8B-NT-Merge",
+      "sha": "8e87ee64032bae7cc9a23e3b79792bf85ff1d4bb",
+      "parameters": 8190735360,
+      "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "license": null,
+      "gated": false,
+      "weights_files": [
+        "model-00001-of-00004.safetensors",
+        "model-00002-of-00004.safetensors",
+        "model-00003-of-00004.safetensors",
+        "model-00004-of-00004.safetensors"
+      ]
+    }
+  }
+}

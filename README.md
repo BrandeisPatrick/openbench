@@ -1,64 +1,38 @@
-# openbench
+# OpenBench
 
-Black-box model diffing of post-training: what changes in how a model reasons after a training stage, measured from its answers alone.
+Can black-box evaluations distinguish how language models combine specialist skills? We compare mixed reinforcement learning, multi-teacher on-policy distillation and weight merging on open checkpoints. Calibration on these models comes before any comparison of Claude Opus releases.
 
-We test behavioral signatures on open-weight models whose training recipes are published (Tülu 3, Olmo 3 and others), then apply the ones that hold to six generations of Claude Opus.
+The current study lives in [experiments/fusion](experiments/fusion/). The [manuscript collection](https://github.com/BrandeisPatrick/manuscripts) holds the paper. Raw model outputs stay in private storage.
 
-**Status (December 2026):** fresh start. The plan is written, the pilot runner and 12 practice problems exist, and no model has been run yet.
+## Reproduce the published-score analysis
 
-## Two studies
+From the repository root, with Python 3.12 or later, run
 
-- **Does post-training change when a model asks for evidence?** Science problems with one critical fact removed. We measure whether a checkpoint asks for the fact, and whether it uses the answer correctly, before and after RL on verifiable rewards.
-- **Four signatures of post-training.** RL on verifiable rewards, rubric rewards, reasoning-length shaping and anti-reward-hacking training should each leave a different trace. Validate on open models, then read the traces across Claude Opus 4.5 to 5.5.
+```sh
+python -m experiments.fusion.profiles --check
+```
 
-The full design, budget and calendar are in [docs/plan.md](docs/plan.md).
+This checks the stored contrasts against [published benchmark scores](experiments/fusion/published/scores.csv). It runs offline. The [study notes](experiments/fusion/README.md) give the sources, the benchmark ordering and the interpretation of each column.
 
-## Layout
+## Run the paired science pilot
 
-| Path | What |
-|---|---|
-| `docs/plan.md` | Research plan, budget, dates, open decisions |
-| `docs/related-work.md` | Prior work and venue facts |
-| `docs/models.md`, `configs/models.yaml` | The open-model checkpoints and what is known about each pair |
-| `probes/` | Problems, one JSON object per line; format in `probes/README.md` |
-| `src/openbench/` | The harness: validate probes, estimate cost, run, summarize, sync data |
-| `configs/` | Run configurations; `configs/data.yaml` names the data repository |
-| `runs/` | Raw outputs (not committed; stored in the data repository) |
-| `manifests/` | One small file per data folder: the data-repository revision it was pushed at and a checksum for every file |
+```sh
+python -m experiments.fusion.pilot                    # show the plan
+python -m experiments.fusion.pilot --size 4b --run    # one prepared GPU
+python -m experiments.fusion.pilot --size 4b --score-only
+```
 
-## Quick start
+Each checkpoint answers the same 24 development problems under three presentation rules. Only `--run` loads weights. The pilot estimates measurement noise and checks the design. The released problems are unsuitable as a confidential evaluation set.
 
-```bash
+## Development and data
+
+```sh
 uv sync
-uv run openbench validate probes/pilot.jsonl
-uv run openbench estimate --config configs/pilot.yaml
-uv run openbench run --config configs/pilot.yaml --run-id pilot-mock
-uv run openbench summarize runs/pilot-mock
-```
-
-As written, `configs/pilot.yaml` runs the 12 practice problems on mock models and needs no API key or GPU. To run real checkpoints, replace the mock entries with the commented block in that file.
-
-```bash
-uv run pytest -q
+uv run python -m pytest -q
 uv run ruff check .
+uv run openbench data status
 ```
 
-## Data
+Use the data commands in [the study notes](experiments/fusion/README.md) to archive a completed run and verify its manifest. The shared evaluation library in `src/openbench` is separate from the current protocol.
 
-Code lives here; raw run data lives in a separate dataset repository on Hugging Face, private until the paper is out. A manifest committed here ties each data folder to an exact revision there.
-
-```bash
-uv run openbench data status                    # which run folders have a manifest, which are pushed
-uv run openbench data push runs/<run-id>        # upload, pin the revision, check the remote
-uv run openbench data verify <run-id> --remote  # does the remote hold every file, byte for byte
-uv run openbench data pull <run-id>             # download a run at its pinned revision
-```
-
-- **The repository id** comes from `--repo`, then `OPENBENCH_DATA_REPO`, then `configs/data.yaml`.
-- **Login** is the Hugging Face library's own saved login or `HF_TOKEN`. No command takes a token.
-- **`push` refuses a public repository** unless `--allow-public` is given, and refuses folders holding `.env` files or keys.
-- **Before deleting a local run,** `uv run openbench data status --remote` must exit 0. Then commit the manifest.
-
-## License
-
-MIT
+[MIT license](LICENSE) covers the project code. Model weights and benchmark resources retain their own terms.

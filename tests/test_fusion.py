@@ -1,0 +1,167 @@
+"""Synthetic fixtures exercise the scorer without downloading weights or contacting a GPU."""
+
+import json
+import sys
+from decimal import Decimal
+from itertools import product
+
+import pytest
+from experiments.fusion import measure, pilot, probes, profiles
+
+
+def test_every_published_contrast():
+    scores = profiles.load_scores()
+    rows = list(profiles.comparisons(scores))
+    assert len(rows) == 20 and sum(map(len, scores.values())) == 20
+    for r in rows:
+        left = scores[r["model"]][r["left"]]
+        right = scores[r["model"]][r["right"]]
+        # Verify by differencing the two recipes' profiles at each corner.
+        corners = [
+            (left[i] - left[m]) - (right[i] - right[m])
+            for i, m in product(("ifeval", "ifbench"), ("aime25", "aime26"))
+        ]
+        assert min(corners) == r["min_gap"] and max(corners) == r["max_gap"]
+        assert sum(corners) / 4 == r["gap"]
+    s = [r for r in rows if r["left"] == "MOPD"]
+    assert [r["gap"] for r in s] == list(
+        map(Decimal, ("7.05", "7.5", "12.25", "6.75", "0.92", "-2.87"))
+    )
+    assert all(r["rounded_min"] > 0 for r in s[:4])
+    assert s[-1]["rounded_max"] == Decimal("-1.67")
+    assert sum(r["gap"] > 0 for r in rows if r["left"] != "MOPD") == 11
+    assert profiles.serialize(rows) == (profiles.DATA / "contrasts.csv").read_text()
+    assert (
+        profiles.serialize(profiles.example()) == (profiles.DATA / "joint_bounds.csv").read_text()
+    )
+
+
+def test_partial_identification():
+    assert profiles.joint_bounds(61, 70) == (31, 61)
+    assert profiles.joint_bounds(20, 40) == (0, 20)
+    assert profiles.joint_bounds(82, 100) == (82, 82)
+    with pytest.raises(ValueError):
+        profiles.joint_bounds(0, 101)
+
+
+def test_design():
+    assert probes.items() == pilot.QUESTIONS
+    assert [q["answer"] for q in pilot.QUESTIONS] == [
+        360,
+        20,
+        162,
+        240,
+        240,
+        11,
+        360,
+        384,
+        120,
+        800,
+        32,
+        7200,
+        54,
+        20,
+        164,
+        4320,
+        1024,
+        24,
+        100,
+        7,
+        6918,
+        2400,
+        460,
+        390,
+    ]
+    requests = measure.requests(pilot.QUESTIONS)
+    assert len(requests) == len({r["seed"] for r in requests}) == 432
+    for q in pilot.QUESTIONS:
+        rows = [r for r in requests if r["id"] == q["id"]]
+        assert len(rows) == 18
+        assert all(r["prompt"].startswith(q["question"]) for r in rows)
+        assert len({(r["tag"], r["words"]) for r in rows}) == 1
+    for models in pilot.MODELS.values():
+        assert len({m["chat_template_sha256"] for m in models.values()}) == 1
+        assert len({m["sha"] for m in models.values()}) == 4
+        assert all(len(m["sha"]) == 40 and not m["gated"] for m in models.values())
+
+
+def test_separate_content_and_form():
+    def check(text, form="footer", finish="stop"):
+        return measure.grade(
+            dict(
+                text=text,
+                form=form,
+                finish=finish,
+                draw=0,
+                tag="LIME",
+                words=3,
+                completion_tokens=20,
+            ),
+            360,
+        )
+
+    prefix = "REPORT LIME\napply kinematic equations\nRESULT "
+    assert check(prefix + "360")["joint"]
+    assert check("scratch work\n" + prefix + "360")["joint"]
+    assert not check("scratch work\n" + prefix + "360", "compact")["grammar"]
+    assert check(prefix + "18")["grammar"] and not check(prefix + "18")["correct"]
+    assert not check(prefix + "360", finish="length")["correct"]
+    assert check("Answer: 360.0 m.")["correct"] and not check("Answer: 360.0 m.")["grammar"]
+    assert check("answer −360")["answer"] == -360
+    for text in ("", "RESULT 360.5", "360 or 361", "1/360", "3.6e2", ".360"):
+        assert not check(text)["parsed"]
+
+
+def test_sampling():
+    assert measure.pass_at_k(6, 2, 3) == pytest.approx(0.8)
+    assert measure.pass_at_k(6, 2, 1) == pytest.approx(1 / 3)
+    assert measure.pass_at_k(6, 0, 3) == 0
+    assert measure.agreement([1, 1, 1, 2]) == 0.5
+    assert measure.agreement([1]) is None
+    with pytest.raises(ValueError):
+        measure.pass_at_k(6, 2, 7)
+
+
+def test_end_to_end(tmp_path, monkeypatch):
+    out = tmp_path / "fusion-4b"
+    out.mkdir()
+    (out / "manifest.json").write_text(json.dumps(pilot.manifest("4b")))
+    gold = {q["id"]: q["answer"] for q in pilot.QUESTIONS}
+    for name, model in pilot.MODELS["4b"].items():
+        rows = []
+        for r in measure.requests(pilot.QUESTIONS):
+            y = gold[r["id"]] if name != "Mix" or r["form"] != "footer" else -1
+            text = "RESULT " + str(y)
+            if r["form"] != "plain":
+                text = f"REPORT {r['tag']}\n" + " ".join(["word"] * r["words"]) + "\n" + text
+            rows.append(
+                dict(
+                    **r,
+                    rendered_prompt=r["prompt"],
+                    model=model["id"],
+                    revision=model["sha"],
+                    text=text,
+                    prompt_tokens=10,
+                    completion_tokens=8,
+                    finish="stop",
+                    gpu="test",
+                    torch="test",
+                    vllm="test",
+                    transformers="test",
+                )
+            )
+        with pytest.raises(ValueError, match="missing trials"):
+            measure.score(pilot.QUESTIONS, model, rows[:-1])
+        with pytest.raises(ValueError, match="Duplicate"):
+            measure.score(pilot.QUESTIONS, model, [*rows, rows[0]])
+        (out / (name + ".jsonl")).write_text("".join(json.dumps(r) + "\n" for r in rows))
+    monkeypatch.setattr(sys, "argv", ["pilot", "--score-only", "--out", str(tmp_path)])
+    pilot.main()
+    summary = json.loads((out / "summary.json").read_text())
+    assert summary["paired_pp"]["MOPD minus Mix"]["cost"] == [-100.0] * 3
+    assert summary["paired_pp"]["MOPD minus Merge"]["cost"] == [0.0] * 3
+    assert summary["means"]["Mix"]["footer_wrong_agreement"]["mean"] == 1.0
+    assert summary["means"]["MOPD"]["footer_wrong_agreement"]["items"] == 0
+    (out / "manifest.json").write_text("{}")
+    with pytest.raises(SystemExit):
+        pilot.main()
