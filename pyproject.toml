@@ -1,13 +1,12 @@
 [project]
 name = "openbench"
 version = "0.2.0"
-description = "Black-box model diffing of post-training: behavioral signatures across checkpoints and model versions"
+description = "Black-box evaluation of specialist integration in language models"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = [
-    "httpx>=0.27",
     "huggingface-hub>=2.8.0",
     "pyyaml>=6.0",
 ]
@@ -31,15 +30,10 @@ packages = ["src/openbench"]
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-src = ["src", "tests"]
+src = ["src", "tests", "experiments"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
-
-[tool.ruff.lint.per-file-ignores]
-# Unicode minus and multiplication signs are what the parser exists to handle.
-"src/openbench/parsing.py" = ["RUF001"]
-"tests/*" = ["RUF001"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -33,6 +33,6 @@ uv run ruff check .
 uv run openbench data status
 ```
 
-Use the data commands in [the study notes](experiments/fusion/README.md) to archive a completed run and verify its manifest. The shared evaluation library in `src/openbench` is separate from the current protocol.
+Use the data commands in [the study notes](experiments/fusion/README.md) to archive a completed run and verify its manifest. The storage CLI in `src/openbench` handles checksums and private dataset transfers.
 
 [MIT license](LICENSE) covers the project code. Model weights and benchmark resources retain their own terms.

@@ -6,7 +6,7 @@ from decimal import Decimal
 from itertools import product
 
 import pytest
-from experiments.fusion import measure, pilot, probes, profiles
+from experiments.fusion import analyze, measure, pilot, probes, profiles
 
 
 def test_every_published_contrast():
@@ -107,7 +107,7 @@ def test_separate_content_and_form():
     assert check(prefix + "18")["grammar"] and not check(prefix + "18")["correct"]
     assert not check(prefix + "360", finish="length")["correct"]
     assert check("Answer: 360.0 m.")["correct"] and not check("Answer: 360.0 m.")["grammar"]
-    assert check("answer −360")["answer"] == -360
+    assert check("answer \N{MINUS SIGN}360")["answer"] == -360
     for text in ("", "RESULT 360.5", "360 or 361", "1/360", "3.6e2", ".360"):
         assert not check(text)["parsed"]
 
@@ -144,6 +144,7 @@ def test_end_to_end(tmp_path, monkeypatch):
                     prompt_tokens=10,
                     completion_tokens=8,
                     finish="stop",
+                    cuda="test",
                     gpu="test",
                     torch="test",
                     vllm="test",
@@ -162,6 +163,21 @@ def test_end_to_end(tmp_path, monkeypatch):
     assert summary["paired_pp"]["MOPD minus Merge"]["cost"] == [0.0] * 3
     assert summary["means"]["Mix"]["footer_wrong_agreement"]["mean"] == 1.0
     assert summary["means"]["MOPD"]["footer_wrong_agreement"]["items"] == 0
+    raw, tables, verified, environment = analyze.collect(out, "4b")
+    assert verified == summary and len(set(environment)) == 1
+    exported = analyze.describe(raw, tables, summary)
+    assert len(exported["form_counts.csv"]) == 12
+    assert len(exported["item_means.csv"]) == 96
+    assert exported["comparisons.csv"][0]["mean_pp"] == -100
     (out / "manifest.json").write_text("{}")
     with pytest.raises(SystemExit):
         pilot.main()
+
+
+def test_paired_sensitivity():
+    d = analyze.sensitivity([-1 / 6, 0, 1 / 6])
+    assert d["positive"] == d["negative"] == 1
+    assert d["min_loo_pp"] == pytest.approx(-100 / 12)
+    assert d["max_loo_pp"] == pytest.approx(100 / 12)
+    assert d["sd_pp"] == pytest.approx(100 / 6)
+    assert d["approx_items_for_5pp"] == 88
