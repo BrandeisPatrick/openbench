@@ -251,3 +251,52 @@ def test_direct_completes_factorial_without_changing_primary(tmp_path):
     assert cuts["Mix"]["interaction"] == [-25] * 3
     assert cuts["Mix"]["direct_report_cost"] == [50] * 3
     assert cuts["Mix"]["no_report_work_cost"] == [-25] * 3
+
+
+def test_audit_preserves_failures_and_closing_fences():
+    from experiments.fusion import audit
+
+    r = dict(
+        id="motion",
+        text="RESULT 360\n\n```",
+        draw=0,
+        form="plain",
+        finish="stop",
+        completion_tokens=4,
+    )
+    assert audit.variants(r)["primary"] == 0 and audit.variants(r)["closed"] == 1
+    assert audit.variants(dict(r, finish="length"))["closed"] == 0
+    assert audit.variants(dict(r, text="Maybe 360 or 180\n---"))["closed"] == 0
+    assert audit.variants(dict(r, text="360"))["exact_result"] == 0
+    assert audit.variants(dict(r, text="360"))["primary"] == 1
+    assert audit.variants(dict(r, text="RESULT 180"))["wrong"] == 1
+
+
+def test_wording_variant():
+    from experiments.fusion import direct, wording
+
+    seen = {r["seed"] for r in [*direct.schedule(), *measure.requests(pilot.QUESTIONS)]}
+    model = direct.MODELS["MOPD"]
+    rows = []
+    for req, previous in zip(wording.schedule(), direct.schedule(), strict=True):
+        assert req["prompt"].replace(wording.NEW, wording.OLD) == previous["prompt"]
+        assert req["seed"] not in seen
+        seen.add(req["seed"])
+        rows.append(
+            dict(
+                **req,
+                model=model["id"],
+                revision=model["sha"],
+                text="RESULT 360",
+                finish="stop",
+                completion_tokens=5,
+                rendered_prompt=req["prompt"],
+            )
+        )
+    t = wording.score(rows, "MOPD")
+    assert t["motion"]["joint"] == 1
+    assert t["optics"]["joint"] == 0
+    assert t["optics"]["compliance"] == 1
+    rows[5]["prompt"] = "a different prompt"
+    with pytest.raises(ValueError):
+        wording.score(rows, "MOPD")
