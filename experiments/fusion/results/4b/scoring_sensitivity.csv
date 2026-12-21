@@ -1,0 +1,10 @@
+metric,left,right,mean_pp,lo_pp,hi_pp
+primary,MOPD,Mix,11.1111,1.3889,21.5278
+primary,MOPD,Merge,19.4444,6.9444,34.0278
+primary,Merge,Mix,-8.3333,-17.3611,-0.6944
+closed,MOPD,Mix,11.1111,1.3889,21.5278
+closed,MOPD,Merge,19.4444,6.9444,34.0278
+closed,Merge,Mix,-8.3333,-17.3611,-0.6944
+exact_result,MOPD,Mix,10.4167,1.3889,20.8333
+exact_result,MOPD,Merge,18.75,6.9444,33.3333
+exact_result,Merge,Mix,-8.3333,-17.3611,-0.6944

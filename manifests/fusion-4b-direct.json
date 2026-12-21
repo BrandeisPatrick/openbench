@@ -1,0 +1,53 @@
+{
+  "manifest_version": 1,
+  "name": "fusion-4b-direct",
+  "local_path": "runs/fusion-4b-direct",
+  "path_in_repo": "runs/fusion-4b-direct",
+  "data_repo": "BrandeisPatrick/openbench-data",
+  "revision": "3f102f363bc4773f41ef3cc550357bc6d0510bc5",
+  "pushed_at": "2026-12-21T03:29:18+00:00",
+  "files": [
+    {
+      "path": "MOPD.jsonl",
+      "bytes": 191879,
+      "sha256": "b2fdcc4ef826ae4df837026a9bbd28947ece0d2386e55ab074b61ff9e9a3157a",
+      "git_blob_sha1": "a6448d0dc9b333bb663d2d8a49ba7c738c421770"
+    },
+    {
+      "path": "Merge.jsonl",
+      "bytes": 320084,
+      "sha256": "f6c1415bdf18fa17b2824d6ec815ee0906ba760200a784bed3e33c1b97a1a63d",
+      "git_blob_sha1": "a118aa235c80784eb022a185dfed7e9ba0ba4648"
+    },
+    {
+      "path": "Mix.jsonl",
+      "bytes": 333138,
+      "sha256": "a17ac3e0c633d3e86e3416335f1dbd093c22ef76b190817eb2b727ae8167c357",
+      "git_blob_sha1": "9a219c45287bb4d5fc1301a6834a18e2294e6cf5"
+    },
+    {
+      "path": "item_scores.json",
+      "bytes": 18814,
+      "sha256": "ecc0383d164e474f54b8138b9decadb60c48d224f7299322ba9dc277d7059554",
+      "git_blob_sha1": "fb07ff12b4c693b4b1afec5f1fd15e78c7ce3b1d"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 2738,
+      "sha256": "4c233f366ad55ebe3ebcd3f953d71d22f8491f18a1bb921f2eb37a3bb413157f",
+      "git_blob_sha1": "70b0ebb58a96cb13d57001def2ef274b1ed3d806"
+    },
+    {
+      "path": "parent.jsonl",
+      "bytes": 349598,
+      "sha256": "0ed98c20b2dd975e00c81d13561bd57a56b4b9de4e62c9c359baba507fe4e6a3",
+      "git_blob_sha1": "d6ebf6bb3613a5552a39f7bf5bbab80457a8b692"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 890,
+      "sha256": "8b347df0ce09a5b1e563b88fdff9482a07f337307436b50130512b59b5c2237c",
+      "git_blob_sha1": "7456d2528d29a500b64ce442889b4566f8c6b628"
+    }
+  ]
+}

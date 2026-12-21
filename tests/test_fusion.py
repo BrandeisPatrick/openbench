@@ -300,3 +300,9 @@ def test_wording_variant():
     rows[5]["prompt"] = "a different prompt"
     with pytest.raises(ValueError):
         wording.score(rows, "MOPD")
+
+
+def test_released_counts_reproduce_without_private_runs():
+    from experiments.fusion import reproduce
+
+    reproduce.main()

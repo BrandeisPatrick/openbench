@@ -1,0 +1,13 @@
+model,contrast,mean_pp,lo_pp,hi_pp
+parent,no_report_work_cost,-0.0,-3.4722,4.1667
+parent,direct_report_cost,75.0,61.1111,87.5
+parent,interaction,-72.2222,-88.1944,-53.4722
+Mix,no_report_work_cost,11.8056,2.7778,24.3056
+Mix,direct_report_cost,68.75,51.3889,84.0278
+Mix,interaction,-58.3333,-77.7778,-36.8056
+MOPD,no_report_work_cost,62.5,46.5278,77.7778
+MOPD,direct_report_cost,14.5833,2.0833,29.1667
+MOPD,interaction,6.9444,-13.1944,27.7778
+Merge,no_report_work_cost,9.7222,-0.6944,23.6111
+Merge,direct_report_cost,68.0556,50.6944,84.0278
+Merge,interaction,-65.9722,-82.6389,-47.9167

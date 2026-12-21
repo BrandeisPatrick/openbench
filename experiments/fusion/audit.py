@@ -6,7 +6,7 @@ from collections import Counter
 from pathlib import Path
 from statistics import fmean, median
 
-from . import analyze, direct, pilot
+from . import analyze, direct, pilot, wording
 from .measure import DRAWS, FORMS, grade, paired_interval
 
 MODELS = pilot.MODELS["4b"]
@@ -126,6 +126,67 @@ def recalculate(items):
     return out
 
 
+def wording_checks(folder, extra, reference):
+    new, stats, env = wording.collect(folder)
+    if env != reference:
+        raise ValueError("Different environments")
+    for name, data in (("summary", stats), ("item_scores", new)):
+        if data != json.loads((folder / (name + ".json")).read_text()):
+            raise ValueError("Recomputed wording summary differs")
+    rows = []
+    pairs = []
+    for model in MODELS:
+        for i in sorted(GOLD):
+            for variant, table in [("direct", extra), ("explicit", new)]:
+                rows.append(
+                    dict(
+                        model=model,
+                        id=i,
+                        variant=variant,
+                        n=DRAWS,
+                        **{key: round(n * DRAWS) for key, n in table[model][i].items()},
+                    )
+                )
+        for k in ["correct", "compliance", "joint", "extra_lines"]:
+            a = round(DRAWS * sum(r[k] for r in extra[model].values()))
+            b = stats[model][k]
+            point, lo, hi = paired_interval(
+                [new[model][i][k] - extra[model][i][k] for i in sorted(GOLD)]
+            )
+            pairs.append(
+                dict(
+                    model=model,
+                    metric=k,
+                    n=len(GOLD) * DRAWS,
+                    direct=a,
+                    explicit=b,
+                    mean_pp=point,
+                    lo_pp=lo,
+                    hi_pp=hi,
+                )
+            )
+    gaps = []
+    for metric in ("correct", "compliance", "joint"):
+        for a, b in [("MOPD", "Mix"), ("MOPD", "Merge"), ("Merge", "Mix")]:
+            before = [extra[a][i][metric] - extra[b][i][metric] for i in sorted(GOLD)]
+            after = [new[a][i][metric] - new[b][i][metric] for i in sorted(GOLD)]
+            change = [y - x for x, y in zip(before, after, strict=True)]
+            for variant, vals in [("direct", before), ("explicit", after), ("change", change)]:
+                point, lo, hi = paired_interval(vals)
+                gaps.append(
+                    dict(
+                        metric=metric,
+                        left=a,
+                        right=b,
+                        variant=variant,
+                        mean_pp=point,
+                        lo_pp=lo,
+                        hi_pp=hi,
+                    )
+                )
+    return rows, pairs, gaps
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, default=analyze.ROOT / "runs")
@@ -158,6 +219,17 @@ def main():
     print("Requests", sum(r["n"] for r in cells), "completion tokens", total)
     print(analyze.csv_text(sensitivity))
     print(analyze.csv_text(direct_diffs))
+    wording_items, wording_pairs, wording_gaps = wording_checks(args.out / wording.NAME, extra, env)
+    files["wording_counts.csv"] = wording_items
+    files["wording_effects.csv"] = wording_pairs
+    files["wording_gaps.csv"] = wording_gaps
+    print(
+        "Including wording check",
+        sum(r["n"] for r in cells)
+        + sum(r["n"] for r in wording_items if r["variant"] == "explicit"),
+        "responses",
+    )
+    print(analyze.csv_text(wording_pairs))
     if args.export:
         args.export.mkdir(exist_ok=True, parents=True)
         for name, rows in files.items():
