@@ -1,0 +1,9 @@
+# Why do the selectors disagree?
+
+This post hoc diagnostic follows the [reader replay](readers.md). The sign of the 4.8-to-5 difference changed under the last-pair selector on the assigned matched replies. The hypotheses are exploratory. We will not change the earlier tests.
+
+Keep all four release endpoints on the same three standard 512-token panels. Use all 3,456 replies. Compare taking the first or the last eligible closed Python block with the existing rule that accepts any qualifying closed block. All three use the same block list, Python label set and full-block syntax criterion. Count eligible closed blocks, whether a later incomplete fence exists and whether the text the final backtick-line pair selects equals the content of an eligible closed block. Compare each selected text without executing it or releasing it.
+
+For each panel, compute the 4.8-to-5 loss under all six rules. Use the existing function, strict, CommonMark and last-pair rules plus first and last eligible block. Also compute all 15 pairwise differences between these losses, on the same responses. For these 63 post hoc estimates, report 95% pointwise intervals, plus a separate sensitivity analysis using tail probability 0.025/63. Use 200,000 bootstrap draws from the same whole-problem scheme, seed 22122026 in each panel. This wider family describes sensitivity to multiple looks after observing the original outputs. It does not make the analysis confirmatory.
+
+The most relevant comparison for block selection alone is first versus last eligible closed block. The last-pair rule can select a different span when multiple blocks or unmatched delimiters appear. The difference between last eligible block and last pair captures this distinction without relying on a semantic diagnosis. No conditioning on whether a reply happened to include a closed block is used in estimating a loss.

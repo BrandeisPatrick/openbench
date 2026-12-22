@@ -1,0 +1,13 @@
+{
+  "files": {
+    "reader_flags.csv": "82a7aaf18eee516d33fa82e222cb74ef05ee8c44fd8d381522ccf6198edf4fc7",
+    "reader_inputs.json": "37a706f7742a652c042c369561ba7d073218ba0e3a8573ed3762ce296a369c6b",
+    "selection_flags.csv": "4ec2c52367911d96f980a98254bb4087abd3f33b9633b2142b8ac46fc08291b3"
+  },
+  "sources": {
+    "../delivery/parse.py": "84b346e3f535e674969e7702fe6bb7a3b939908bded8274bedb4affdc8ac1d07",
+    "readers.py": "abfdb8df49ab4dd0ba6fbed44f66efa78ba6a300c45477649209e04f8762c83d",
+    "selection.md": "b700e9544cbe9e11ab49f1581099b4d0408dfcbd9d03e7b40365a9ca9cdb9592",
+    "selection.py": "0e641f3c16c21164773f27462611c55502f66b876dcb0b484086dd6e1eeaa977"
+  }
+}

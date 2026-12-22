@@ -1,0 +1,18 @@
+{
+  "code": {
+    "../delivery/parse.py": "84b346e3f535e674969e7702fe6bb7a3b939908bded8274bedb4affdc8ac1d07",
+    "../delivery/steps.py": "bdcfb90ff8adab9906112a38251eb9862e198770299e3313675e81990e810cb8",
+    "../shift/measure.py": "4222d66e8b18dffbec5b3589ba92c30360d2470c22cfd0b32a3d8c38f73d1080",
+    "readers.md": "389010c3f629bc806d581b5191b8d7eb5cc60bffe414f5ac39f972ba5b41ab84",
+    "readers.py": "abfdb8df49ab4dd0ba6fbed44f66efa78ba6a300c45477649209e04f8762c83d"
+  },
+  "data": {
+    "../delivery/results/discovery_items.csv": "8c8ffa9f3bb07ec1697f3c991a3be16fc65bd1b19953b8653ffcedce010c0bfa",
+    "../delivery/results/heldout_items.csv": "4d560496870b968df57131cee86e23a594e98c8cb478e4ec8a691c271fd622fa",
+    "results/inputs.json": "ba659fb5e4105b58fcc20c5f16fc9c7b100f956ee1c7b525edd43deae42cf0d9",
+    "results/replies.csv": "851c9a506e3dcbc995b84357379c69ec217cb17c02fa742d1e222db6af0ec093"
+  },
+  "markdown_it": "4.4.0",
+  "records": "82a7aaf18eee516d33fa82e222cb74ef05ee8c44fd8d381522ccf6198edf4fc7",
+  "selector": "28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24"
+}
