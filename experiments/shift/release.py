@@ -15,7 +15,7 @@ from experiments.evidence.routing import aggregate as old
 from experiments.replication import aggregate as ag
 from experiments.replication import design as bank
 
-from . import batch, calibrate, markers
+from . import baseline, batch, calibrate, markers
 from . import design as d
 from . import measure as m
 
@@ -28,7 +28,7 @@ TRANSITIONS = (("45", "46"), ("46", "47"), ("47", "48"), ("48", "5"), ("5", "55"
 CONTROLS = (("48d", "5d"), ("48", "48d"), ("5", "5d"))
 TESTS = ("vs_left", "vs_right", "vs_earlier", "persistence")
 SENSITIVE = ("e_spec1", "e_spec2", "e_no_prefix")
-ADDITIONAL = ("prefix", "trigrams", "shape", "uncentered", "next128", "plain")
+ADDITIONAL = ("prefix", "trigrams", "shape", "uncentered", "next128", "plain", *baseline.FIELDS)
 STOPS = ("end_turn", "max_tokens", "refusal", "stop_sequence")
 SCHEMA = ("model", "case", "task", "spec", "draw", "stop", "input", "output", *markers.FIELDS)
 NUMERIC = ("input", "output", *markers.FIELDS)
@@ -93,7 +93,13 @@ def additional(q, tail, plain, texts, a, b):
     for view in q.views:
         difference = (view[b] - view[a]).mean(axis=2)
         j.append(float((50 / 3) * (difference[:, 0] * difference[:, 1]).sum()))
-    return [*j, uncentered(texts, a, b), tail.edge(a, b)[0], plain.edge(a, b)[0]]
+    return [
+        *j,
+        uncentered(texts, a, b),
+        tail.edge(a, b)[0],
+        plain.edge(a, b)[0],
+        *baseline.distance(texts[a], texts[b]),
+    ]
 
 
 def per_case(texts):
@@ -174,6 +180,8 @@ def provenance(out):
                 "design.py",
                 "measure.py",
                 "markers.py",
+                "baseline.md",
+                "baseline.py",
                 "batch.py",
                 "release.py",
                 "../replication/situations.tsv",
@@ -228,6 +236,7 @@ def validate(q, matched):
     for p in TRANSITIONS + CONTROLS if matched else TRANSITIONS:
         suffix = "_" + codes(p)
         same(q["j" + suffix], sum(q["part_" + t + suffix] for t in d.TASKS))
+        same(q["mmd" + suffix], sum(q[k + suffix] for k in baseline.FIELDS[1:]) / 3)
         same(q["j" + suffix], sum(q[k + suffix] for k in ADDITIONAL[:3]) / 3)
         same(q["no_prefix" + suffix], (q["trigrams" + suffix] + q["shape" + suffix]) / 2)
     for k in EDGE_FIELDS:

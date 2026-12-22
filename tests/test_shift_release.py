@@ -200,3 +200,16 @@ def test_public_pipeline(tmp_path):
     p.write_text(json.dumps(meta))
     with pytest.raises(ValueError):
         release.run_analysis(out)
+
+
+def test_mmd_uses_only_disjoint_within_draws():
+    from experiments.shift import baseline
+
+    x = ["yes", "yes"]
+    y = ["no", "no"]
+    assert baseline.mmd(x, x) == pytest.approx(0)
+    assert baseline.mmd(x, y) == pytest.approx(100 * (1 - baseline.k("yes", "no")))
+    assert baseline.mmd(x, y) == baseline.mmd(y, x)
+    assert baseline.mmd(["yes", "no"], ["no", "yes"]) < 0
+    with pytest.raises(ValueError):
+        baseline.mmd(x, ["no"])
