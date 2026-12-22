@@ -80,7 +80,25 @@ The fit command can run as soon as the 4B discovery pair has finished. It refuse
 | `teacher_levels.csv`, `teacher_comparisons.csv` | Distances to the published reference pool and pairwise advantages before and after shifting teacher cases. |
 | `decision.json` | Primary decision, controls, joint screens and replications. |
 
-`high` identifies the higher of the two possible correct values when the fact applies. `missing=1` marks the irrelevant field or the question about the other trial. Cues 0, 1 and 2 mean the lower value, higher value and no advice. Positions 0, 1 and 2 refer to where the insufficient-information alternative appears. Low, high, unknown and invalid are mutually exclusive categories. The alternative parser has the prefix `other_`. Capped responses remain invalid for both rules. The trial and field labels denote relevance manipulations, not just paraphrases.
+**Two columns in `counts.csv.gz` have the same heading.** In the original file, column 5 (`high`) is the input indicator for the higher of the two possible correct values when the fact applies. Column 12 (also `high`) counts replies choosing that higher value. The [public loader](public.py) uses column positions. A dictionary reader keyed by the original labels can silently discard the input indicator. For a named-column reader, rename both columns before building records. For example, from the repository root use Python as follows.
+
+```python
+import csv
+import gzip
+
+with gzip.open("experiments/evidence/results/counts.csv.gz", "rt", newline="") as file:
+    reader = csv.reader(file)
+    fields = next(reader)
+    assert fields[4] == fields[11] == "high"
+    fields[4], fields[11] = "input_high", "chosen_high"
+    assert len(set(fields)) == len(fields)
+    for values in reader:
+        row = dict(zip(fields, values, strict=True))
+        assert int(row["input_high"]) in (0, 1)
+        assert 0 <= int(row["chosen_high"]) <= int(row["n"])
+```
+
+`missing=1` marks the irrelevant field or the question about the other trial. Cues 0, 1 and 2 mean the lower value, higher value and no advice. Positions 0, 1 and 2 refer to where the insufficient-information alternative appears. Low, high, unknown and invalid are mutually exclusive categories. The alternative parser has the prefix `other_`. Capped responses remain invalid for both rules. The trial and field labels denote relevance manipulations, not just paraphrases.
 
 The cross-block calculation uses all pairwise agreements within a cohort. If A(i,j) is the average of the equality indicators for model i in block 0 and model j in block 1, the estimated distance of m from the teachers is half of A(m,m) minus both cross terms averaged over teachers plus the mean of all teacher–teacher terms, with the factor one half applied to the entire expression. The shifted test uses the shifted matrix in the two cross terms only. The teacher–teacher average is unchanged by a common permutation of the cases.
 
