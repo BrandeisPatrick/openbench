@@ -1,5 +1,21 @@
 # OpenBench
 
+**Which model update stands out depends on what you measure.** On 96 new problems, the larger shift in the first 128 characters came from Opus 4.7 to 4.8. The larger loss of extractable Python functions came from 4.8 to 5. Both parts of the [matched test](experiments/confirm/) passed. We measured averages over these prompts at a 512-token cap.
+
+[Working paper](https://github.com/BrandeisPatrick/manuscripts/blob/main/openbench/paper.pdf) · [Frozen replication protocol](https://github.com/BrandeisPatrick/openbench/blob/efc9a0ad03b617b3e8731450a52dff72bebf3fe3/experiments/confirm/protocol.md) · [New problems](experiments/confirm/situations.tsv) · [Results](experiments/confirm/results/) · [Reproduce offline](#reproduce-the-results)
+
+| Matched replication | 4.7 → 4.8 | 4.8 → 5 | 5 → 5.5 |
+|---|---:|---:|---:|
+| Change in coding openings (MMD² × 50) | 46.73 | 24.54 | 26.56 |
+| Loss of extractable functions (percentage points) | 2.60 | 15.10 | 23.70 |
+| Loss under a strict code-block rule (percentage points) | 6.25 | 46.35 | 9.64 |
+
+The first two updates differ by **22.19** distance units in one direction and **12.50** percentage points in the other. The adjusted 98.75% intervals are [16.58, 27.67] and [4.95, 20.05]. The last update had a larger observed function loss than either, so the planned comparison does not locate a unique maximum. Requiring a complete, parseable block widened the 4.8-to-5 gap by 31.25 points on the same replies.
+
+We obtained 15,168 API results across three studies, including 6,144 in this replication. We kept refusals and truncated responses. The estimated [Batch cost](https://platform.claude.com/docs/en/about-claude/pricing) was $51.85. The public release contains problem texts, code, numeric indicators, case scores and intervals. Raw replies stay private. We never executed the generated code. These measures cannot identify program correctness or a private training method.
+
+## How the comparison arose
+
 **Did Claude Opus change more at the move from 4.8 to 5?** We tested six releases on the same 96 situations. We asked each model to solve each problem, write a reusable function and rewrite it without solving it. The largest observed shift in how replies start was one release earlier, from 4.7 to 4.8.
 
 [Read the working paper](https://github.com/BrandeisPatrick/manuscripts/blob/main/openbench/paper.pdf) · [Study and data](experiments/shift/) · [Problems](experiments/replication/situations.tsv) · [Frozen test](https://github.com/BrandeisPatrick/openbench/blob/6d4883b469c963e2faba8467cdf6ed081b20da55/experiments/shift/protocol.md) · [Reproduce offline](#reproduce-the-results)
@@ -16,7 +32,7 @@ The preselected update scored **3.23 points below** the average of its neighbors
 
 The same 512-token cap had different consequences for code. We could extract a Python function with an argument and a return expression in 378 of 384 replies for 4.8 and 317 for 5. [This exploratory check](experiments/delivery/) examines structure, without executing code or measuring correctness.
 
-**The gap did not meet our replication rule.** On 48 other problems, the 512-token extraction counts were 96/96 and 93/96. Both models reached 96/96 when asked for code first or given more tokens. This leaves too few misses to infer that either intervention reliably closed the primary gap. Requiring an intact code block made the difference larger, with 93 versus 75 successes in the original follow-up condition. See the [controlled comparison](experiments/delivery/), [protocol](experiments/delivery/protocol.md) and [decision](experiments/delivery/results/heldout_status.json). Across the two Opus experiments we obtained 9,024 responses, including refusals. The estimated Batch cost was $27.73.
+**The gap did not meet our replication rule.** On 48 other problems, the 512-token extraction counts were 96/96 and 93/96. Both models reached 96/96 when asked for code first or given more tokens. This leaves too few misses to infer that either intervention reliably closed the primary gap. Requiring an intact code block made the difference larger, with 93 versus 75 successes in the original follow-up condition. See the [controlled comparison](experiments/delivery/), [protocol](experiments/delivery/protocol.md) and [decision](experiments/delivery/results/heldout_status.json). The [new matched replication](experiments/confirm/) restores the original requests on fresh problems. It leaves this failed transfer test unchanged.
 
 ## Earlier tests of training attribution
 
@@ -72,12 +88,14 @@ We [fixed a separate test](https://github.com/BrandeisPatrick/openbench/blob/2b9
 
 ## Reproduce the results
 
-From the repository root with Python 3.12, verify all public numerical analyses offline. This includes the Opus analysis, code extraction statistics, the earlier reporting and question-order studies, the six calibration panels and the separate [reanalysis of published grades](experiments/weighting/).
+From the repository root with Python 3.12, verify all public numerical analyses offline. This includes the three Opus studies, code extraction statistics, the earlier reporting and question-order studies, the six calibration panels and the separate [reanalysis of published grades](experiments/weighting/).
 
 ```sh
 uv sync
 uv run python -m experiments --check
 ```
+
+To check only the new matched study from the published numeric inputs, run `uv run python -m experiments.confirm.analysis`, `uv run python -m experiments.confirm.boundary` and `uv run python -m experiments.confirm.diagnostics`. All three run locally without model weights or API calls.
 
 ### Run all calibration checkpoints
 

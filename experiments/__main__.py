@@ -30,6 +30,9 @@ CHECKS = (
     ("shift.windows",),
     ("shift.placement",),
     ("delivery.steps",),
+    ("confirm.analysis",),
+    ("confirm.boundary",),
+    ("confirm.diagnostics",),
 )
 
 
