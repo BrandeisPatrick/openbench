@@ -1,0 +1,15 @@
+{
+  "code": {
+    "../delivery/parse.py": "84b346e3f535e674969e7702fe6bb7a3b939908bded8274bedb4affdc8ac1d07",
+    "readers.py": "abfdb8df49ab4dd0ba6fbed44f66efa78ba6a300c45477649209e04f8762c83d",
+    "scope.md": "20db6fb644b7ce06df5733f533f26e38abb2eabeffb0aad61495ab60c61a0771",
+    "scope.py": "8a2402c368a949bfc0e1b59c045a9a70dd82c45dc764cc5ff26db43f2f36a477"
+  },
+  "data": {
+    "replies.csv": "851c9a506e3dcbc995b84357379c69ec217cb17c02fa742d1e222db6af0ec093",
+    "scope_flags.csv": "6d9e850cb1c0ec80719cabf9ed7bc3c703e9d04f1b890fe2b7d76b7965de8699",
+    "selection_inputs.json": "653d03021ffc88256a84152c44058b96feb5659dd277a1ade8094cff2bf98a68",
+    "stress_inputs.json": "77b7aeb8a8a680d0e3dbc94146e5ecf5f057d7dd70e8e58af688ebb9527e0eb3"
+  },
+  "first_rule": "33304cf771fc5639144b1df9611e347251052cf8"
+}

@@ -55,6 +55,16 @@ The [three decisions](results/stress_decision.json) all passed. This is a within
 - [Reader flags](results/reader_flags.csv) and [selection flags](results/selection_flags.csv) cover 4,608 and 3,456 existing replies. The latter are a subset of the former. The [additional flags](results/stress_flags.csv) cover 1,536 replies including transfer interventions, some already scored by other rules. Across the three audits 5,568 distinct replies were used. No new requests were made.
 - The [unsigned distance comparisons](results/reader_order.csv) use a separate 36-comparison adjustment. The [additional checks](results/stress_counts.csv) report first-only, last-only and multiple-block counts for the assigned, alternate, thinking-control and transfer settings. Keep each set of intervals with its own analysis.
 
+### Wording and labels
+
+The [post hoc audit](scope.md) rescored 2,496 existing standard replies. On opposite placements the first and last 4.8-minus-5 gaps were +35.94 and −25.00 points for Code 1 and +64.06 and +1.56 points for Code 2. The difference between the two gaps was positive on 90 of the 96 problems. Only 36 showed both individual directions.
+
+Of 275 disagreements on these replies, 163 rejected blocks could not be parsed as Python. All were unlabeled. In 95 other cases the rejected block contained a direct call by name to a function in the accepted one. We made no claims about whether the call would run. Keeping only blocks tagged for Python changed the pooled last gap to +15.36 points. The first gap remained +50.00. The label requirement removes the reversal at this aggregation level while leaving a substantial difference between rules.
+
+- [Counts](results/scope_counts.csv) and [flags](results/scope_flags.csv) give both selection rules, first-only and last-only counts, and eligibility by number of blocks.
+- [Intervals](results/scope_intervals.csv) use convolution of the empirical topic-stratified bootstrap distribution. See [the methods](scope.md) for the difference between this sensitivity check and the primary seeded intervals. The field `k` divides the 0.025 tail probability.
+- [Code](scope.py) applies the same function test after selecting a block, including with two published selectors. Neither original benchmark was run. The neutral examples in [the tests](../../tests/test_confirm_scope.py) are synthetic.
+
 ## Reproduce
 
 From the repository root with Python 3.12 and the development dependencies installed, run
@@ -67,6 +77,7 @@ python -m experiments.confirm.components
 python -m experiments.confirm.readers
 python -m experiments.confirm.selection
 python -m experiments.confirm.stress
+python -m experiments.confirm.scope
 ```
 
 Only private reconstruction of CommonMark flags needs `markdown-it-py==4.4.0`. All public checks use the existing development environment.

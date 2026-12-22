@@ -1,6 +1,6 @@
 # OpenBench
 
-**Which code block counts?** On the same sets of coding replies, selecting the first complete Python block made Opus 5 look worse than 4.8 at delivering a function. Selecting the last made it look better. The [alternate-position check](experiments/confirm/stress.md) measured a **61.72 percentage point change** between those two comparisons.
+**Which code block counts?** Selecting the first complete Python or unlabeled block favored Opus 4.8 over 5. Selecting the last favored Opus 5 on the same sets of replies. This pooled reversal depends on which blocks and prompts qualify. The [alternate-position check](experiments/confirm/stress.md) measured a **61.72 percentage point change** between those two comparisons.
 
 [Working paper](https://github.com/BrandeisPatrick/manuscripts/blob/main/openbench/paper.pdf) · [Block selection](experiments/confirm/#when-does-block-choice-matter) · [Checked outcomes](experiments/confirm/results/stress_decision.json) · [Reproduce offline](#reproduce-the-results)
 
@@ -11,6 +11,8 @@
 | At least two eligible blocks | 256 | 21 | |
 
 Each rule picks a complete Python-labeled or unlabeled block, then applies the same static syntax check. Empty, refused and capped replies still count. We used the opposite instruction positions on the same 96 matched problems. The [plan](https://github.com/BrandeisPatrick/openbench/blob/34190dce320cde8171fb9feaed706b1c1bf3941b/experiments/confirm/stress.md) specified the comparisons before we scored first and last on these replies. Other indicators were already known. The [98.33% intervals](experiments/confirm/results/stress_intervals.csv) cover three tests including the difference of the two gaps [54.43, 69.01]. This is an exploratory check within one study. It measures what a parser can extract. Code quality and the underlying training recipe remain unresolved.
+
+**The limit on that claim matters.** One of the two instructions showed a reversal on its own. Among 275 replies on which the two selectors disagreed, 163 rejected blocks failed to parse as Python. All 163 were unlabeled. [Requiring explicit Python labels](experiments/confirm/scope.md) put 4.8 ahead on both rules, by 50.00 points for first and 15.36 for last. The measured advantage still shifted by 34.64 points.
 
 ## The matched replication
 
@@ -109,7 +111,7 @@ uv sync
 uv run python -m experiments --check
 ```
 
-To check only the new matched study from the published numeric inputs, run `uv run python -m experiments.confirm.analysis`, `uv run python -m experiments.confirm.boundary`, `uv run python -m experiments.confirm.diagnostics` and `uv run python -m experiments.confirm.components`. To check the reader comparisons, run `uv run python -m experiments.confirm.readers`, `uv run python -m experiments.confirm.selection` and `uv run python -m experiments.confirm.stress`. All checks run locally without model weights or API calls.
+To check only the new matched study from the published numeric inputs, run `uv run python -m experiments.confirm.analysis`, `uv run python -m experiments.confirm.boundary`, `uv run python -m experiments.confirm.diagnostics` and `uv run python -m experiments.confirm.components`. To check the reader comparisons, run `uv run python -m experiments.confirm.readers`, `uv run python -m experiments.confirm.selection` and `uv run python -m experiments.confirm.stress`. Run `uv run python -m experiments.confirm.scope` to check the label and wording analyses. All checks run locally without model weights or API calls.
 
 ### Run all calibration checkpoints
 

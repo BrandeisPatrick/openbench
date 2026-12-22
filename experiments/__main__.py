@@ -37,6 +37,7 @@ CHECKS = (
     ("confirm.readers",),
     ("confirm.selection",),
     ("confirm.stress",),
+    ("confirm.scope",),
 )
 
 
