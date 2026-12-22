@@ -25,6 +25,10 @@ The adjusted intervals cover four pooled comparisons. They use 20,000 paired res
 
 **On the 48 repeated situations**, the [score built from other projects](results/transfer.csv) flagged none of six student comparisons and none of three controls. All three [intervals for rerunning the identical 9B parent](results/rerun.csv) included zero. One rerun cannot estimate a false-positive rate. The release has no matched mixed-RL checkpoint, so that part of the earlier experiment remains unreplicated.
 
+### Correction to the supplemental transfer intervals
+
+The [original plan](transfer.md) names nine comparisons, but the specified order statistics, ranks 83 and 19,917 out of 20,000, correspond to six two-sided comparisons at a 5% family level. We caught this discrepancy after viewing the results. We retain the [original calculations](results/transfer.csv) and [report both sets of endpoints](results/transfer_correction.csv). For the intended nine comparisons we use ranks 55 and 19,945, rounding the tail probabilities outwards. All nine flags are unchanged. The pooled upper endpoints for Label and DN against Sum are still below zero. The primary replication uses a separate calculation with four comparisons.
+
 ## Reproduce the numbers
 
 With Python 3.12 run these commands at the repository root. All three checks use the public numerical data offline. They require neither a GPU nor the model replies.
@@ -32,11 +36,11 @@ With Python 3.12 run these commands at the repository root. All three checks use
 ```sh
 uv sync
 uv run python -m experiments.replication --check
-uv run python -m experiments.replication.transfer
+uv run python -m experiments.replication.transfer_correction
 uv run python -m experiments.replication.rerun
 ```
 
-The first check covers the [four primary estimates](results/comparisons.csv), [reference checks](results/teacher_checks.csv) and [decisions](results/decision.json). Two supplemental analyses were specified during collection, before inspecting the outcomes. The [transfer analysis](transfer.md) uses the earlier students and merges as references on identical prompts. The [unchanged-model check](rerun.md) compares separate GPU runs of the same 9B parent on identical prompts, with four draws per prompt in each run. Neither alters the primary decisions.
+The second command verifies both versions of the transfer intervals. The first check covers the [four primary estimates](results/comparisons.csv), [reference checks](results/teacher_checks.csv) and [decisions](results/decision.json). Two supplemental analyses were specified during collection, before inspecting the outcomes. The [transfer analysis](transfer.md) uses the earlier students and merges as references on identical prompts. The [unchanged-model check](rerun.md) compares separate GPU runs of the same 9B parent on identical prompts, with four draws per prompt in each run. Neither alters the primary decisions.
 
 ## Run a fresh acquisition
 
@@ -70,6 +74,7 @@ Regenerating the supplemental inputs from scratch also requires local replies an
 
 ```sh
 uv run python -m experiments.replication.transfer --export --write
+uv run python -m experiments.replication.transfer_correction --write
 uv run python -m experiments.replication.rerun --export --write
 ```
 

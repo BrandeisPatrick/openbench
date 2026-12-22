@@ -13,7 +13,7 @@ CHECKS = (
     ("transfer.placement",),
     ("evidence", "--check"),
     ("replication", "--check"),
-    ("replication.transfer",),
+    ("replication.transfer_correction",),
     ("replication.rerun",),
     ("weighting",),
     ("weighting.sensitivity",),

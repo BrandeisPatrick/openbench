@@ -8,7 +8,7 @@ Can we tell whether an update combined specialists through multi-teacher on-poli
 
 We [predicted](https://github.com/BrandeisPatrick/openbench/blob/877d38de9b020a0a6ae1588cc7959816aeece9a9/experiments/replication/protocol.md) that a distilled student would resemble its instruction teacher more than two merges when asked to rewrite a problem. Across 96 new situations the student scored 1.40 points above the mean of the three specialists and 1.12 points below the model that added their full weight changes to the parent. This order held at 2B, 4B and 9B. The same teachers produced both merges. The [replication](experiments/replication/) collected 172,800 openings from 30 configurations.
 
-The student scored 1.89 points above its parent, yet changing how much weight each teacher received during distillation gave an inconclusive −0.12-point difference. A score built from other projects without using teacher responses [missed all six student comparisons](experiments/replication/results/transfer.csv). These results limit what we can infer about training history from a positive change in teacher resemblance.
+The student scored 1.89 points above its parent, yet changing how much weight each teacher received during distillation gave an inconclusive −0.12-point difference. A score built from other projects without using teacher responses [missed all six student comparisons](experiments/replication/#correction-to-the-supplemental-transfer-intervals). These results limit what we can infer about training history from a positive change in teacher resemblance.
 
 ## Do the same questions improve across training seeds?
 
