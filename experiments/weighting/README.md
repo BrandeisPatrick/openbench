@@ -31,6 +31,19 @@ Only one project supplies this calibration. The student runs share a pool of tea
 
 All runs used a common evaluation seed. [Excluding products at matching sample positions](positions.md) reduced the same-size estimate from +2.73 to +1.81 [0.84, 2.73] and gave +0.15 [−0.45, 0.77] for the other sizes. The constant rule also gave +1.81 against Label. This post hoc check cannot establish that the remaining draws are independent.
 
+## What would 150 questions show?
+
+In a [retrospective subsampling check](subsamples.md), each of 5,000 selections used 25 questions per suite and four draws per target model. The reference used the remaining draw positions from other training runs. We paired each selection with a second analysis using the same draw assignments on all 1,243 questions. For each comparison below we averaged the projections over the three target sizes and used a reference at the same size.
+
+| Positive projection | 150 questions | 1,243 questions |
+|---|---:|---:|
+| DN minus Label | 82.84% | 99.20% |
+| Fixed weights (2, 1, 0.25) minus Label | 82.22% | 99.32% |
+| DN minus fixed weights (2, 1, 0.25) | 50.22% | 49.70% |
+| DN above all three alternatives | 38.02% | 45.90% |
+
+More questions stabilized the ordering against Label for both weighting rules. The direct comparison stayed close to an even split. These [fractions](results/subsamples.csv) count positive signs in overlapping samples of the same evaluations. They give no guarantee of power on a new model.
+
 ## Reproduce locally
 
 From the OpenBench root, run the following commands. No model weights or access tokens are required.
@@ -40,6 +53,7 @@ uv sync
 uv run python -m experiments.weighting
 uv run python -m experiments.weighting.sensitivity
 uv run python -m experiments.weighting.positions
+uv run python -m experiments.weighting.subsamples
 ```
 
 To derive all paired counts from the original authors' numerical files, use a fresh checkout with their pinned revision and a separate output directory.
@@ -50,6 +64,7 @@ git -C ../DN-MOPD checkout --detach 7a973203a765f6d54ec6e5457debd5015f90b667
 uv run python -m experiments.weighting --source ../DN-MOPD --root runs/weighting --write
 uv run python -m experiments.weighting.sensitivity --root runs/weighting --write
 uv run python -m experiments.weighting.positions --source ../DN-MOPD --root runs/weighting --write
+uv run python -m experiments.weighting.subsamples --root runs/weighting --write
 ```
 
 The importer checks the question identity, draws and mean correctness of all 960 model, benchmark and cap combinations. The projection uses 31 of 80 checkpoints on all 1,243 questions at both caps. In [differences.csv.gz](results/differences.csv.gz), rows are sorted by question ID and input hash within suite, size and cap. Each column is an integer difference in correct answer counts from the corresponding seed's Label checkpoint. A blank indicates a single-component control unavailable at 9B. The score code divides by the original sample count and multiplies by 100. The [provenance record](results/provenance.json) gives the exact model mapping, hashes, question count and source revision.
