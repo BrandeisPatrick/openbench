@@ -1,0 +1,55 @@
+{
+  "caps": [
+    16384,
+    8192
+  ],
+  "checkpoints_used": 31,
+  "credit": "Xin Li et al. (2026), Beyond Teacher Assignment, DN-MOPD authors. Adapted per-question differences. https://creativecommons.org/licenses/by/4.0/",
+  "draws_in_selected_cells": 1199576,
+  "models": {
+    "2B": {
+      "dn42": "q35_2b_s_mdnorm",
+      "dn43": "q35_2b_ctl_dnorm_s43",
+      "dn44": "q35_2b_ctl_dnorm_s44",
+      "fixed": "q35_2b_ctl_fix21q_s42",
+      "frozen": "q35_2b_ctl_fixcal_s42",
+      "if_only": "q35_2b_ctl_fixif_s42",
+      "label42": "q35_2b_s_route",
+      "label43": "q35_2b_ctl_observe_s43",
+      "label44": "q35_2b_ctl_observe_s44",
+      "math_only": "q35_2b_ctl_fixmath_s42",
+      "rerun": "q35_2b_ctl_observe_s42"
+    },
+    "4B": {
+      "dn42": "q35_4b_s_mdnorm",
+      "dn43": "q35_4b_ctl_dnorm_s43",
+      "dn44": "q35_4b_ctl_dnorm_s44",
+      "fixed": "q35_4b_ctl_fix21q_s42",
+      "frozen": "q35_4b_ctl_fixcal_s42",
+      "if_only": "q35_4b_ctl_fixif_s42",
+      "label42": "q35_4b_s_route",
+      "label43": "q35_4b_ctl_observe_s43",
+      "label44": "q35_4b_ctl_observe_s44",
+      "math_only": "q35_4b_ctl_fixmath_s42",
+      "rerun": "q35_4b_ctl_observe_s42"
+    },
+    "9B": {
+      "dn42": "q35_9b_s_mdnorm",
+      "dn43": "q35_9b_ctl_dnorm_s43",
+      "dn44": "q35_9b_ctl_dnorm_s44",
+      "fixed": "q35_9b_ctl_fix21q_s42",
+      "frozen": "q35_9b_ctl_fixcal_s42",
+      "label42": "q35_9b_s_route",
+      "label43": "q35_9b_ctl_observe_s43",
+      "label44": "q35_9b_ctl_observe_s44",
+      "rerun": "q35_9b_ctl_observe_s42"
+    }
+  },
+  "protocol": "b178977282c2d4035029ca5f9b7bd05bb7cde08aa50f257642f1828d87ac375c",
+  "questions": 1243,
+  "revision": "7a973203a765f6d54ec6e5457debd5015f90b667",
+  "scores": "8841c2fe54b96ffe08186a9d1d25cf67fddcc7bc16e83ef7a941f303bf0d11f1",
+  "source": "https://github.com/LiXin97/DN-MOPD/tree/7a973203a765f6d54ec6e5457debd5015f90b667/reproduce",
+  "source_files": 962,
+  "source_sha256": "c467138b30c96082c8d2f14fb289c557b9ea4f17d249b8d0d91c6f2bc7d470c5"
+}

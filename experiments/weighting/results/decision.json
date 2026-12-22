@@ -1,0 +1,18 @@
+{
+  "other": {
+    "comparisons": {
+      "dn_fixed": false,
+      "dn_frozen": false,
+      "dn_label": false
+    },
+    "distinguishes_both_fixed": false
+  },
+  "same": {
+    "comparisons": {
+      "dn_fixed": false,
+      "dn_frozen": false,
+      "dn_label": true
+    },
+    "distinguishes_both_fixed": false
+  }
+}

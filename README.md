@@ -4,6 +4,10 @@ Can we tell whether an update combined specialists through multi-teacher on-poli
 
 [Read the working paper](https://github.com/BrandeisPatrick/manuscripts/blob/main/openbench/paper.pdf) · [Probe set](experiments/evidence/cases.tsv) · [Training comparisons](experiments/evidence/protocol.md) · [Results](experiments/evidence/results/)
 
+## Do the same questions improve across training seeds?
+
+We [reanalyzed public evaluations](experiments/weighting/) from a study that changed the weights of the same three specialist teachers. After removing each benchmark's average gain, the change on individual questions repeated across training seeds at a given size. The projection was +2.73 percentage points per standard deviation of the reference change and fell to +0.07 with references from other sizes. A fixed weighting reproduced a similar pattern. These data come from [Li et al.](https://arxiv.org/abs/2609.35347v1) and add no new inference requests.
+
 ## Evidence, advice and written calculations
 
 We change which number follows from the facts, whether the facts suffice, and which answer someone suggests. The first test learns a score on two Qwen3 4B checkpoints and applies it to previously unseen kinds of problems. Its primary test uses the 8B pair. The decision rule, parser and question bank were [fixed before inference](https://github.com/BrandeisPatrick/openbench/blob/192a30bd0a714266606ae7c74d8c0529c06289c9/experiments/evidence/protocol.md). The [weights](https://github.com/BrandeisPatrick/openbench/blob/d6771b49314e0213276dfbb61376c54134e3e0f4/experiments/evidence/results/direction.json) were published before inspecting test scores.
