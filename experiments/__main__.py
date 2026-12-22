@@ -38,6 +38,7 @@ CHECKS = (
     ("confirm.selection",),
     ("confirm.stress",),
     ("confirm.scope",),
+    ("confirm.fallback",),
 )
 
 

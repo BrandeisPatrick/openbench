@@ -1,0 +1,9 @@
+panel,model,n,closed,spaced_tag,eligible,parseable,first_valid,last_valid
+first,48,384,687,0,687,515,356,223
+first,5,384,226,0,226,199,176,162
+matched,48,384,648,0,648,486,336,197
+matched,5,384,190,0,190,170,158,151
+transfer,48,96,141,0,141,99,93,87
+transfer,5,96,93,0,93,76,75,74
+opposite,48,384,665,0,665,511,353,201
+opposite,5,384,185,0,185,172,161,152

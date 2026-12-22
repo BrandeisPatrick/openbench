@@ -65,6 +65,12 @@ Of 275 disagreements on these replies, 163 rejected blocks could not be parsed a
 - [Intervals](results/scope_intervals.csv) use convolution of the empirical topic-stratified bootstrap distribution. See [the methods](scope.md) for the difference between this sensitivity check and the primary seeded intervals. The field `k` divides the 0.025 tail probability.
 - [Code](scope.py) applies the same function test after selecting a block, including with two published selectors. Neither original benchmark was run. The neutral examples in [the tests](../../tests/test_confirm_scope.py) are synthetic.
 
+### What if a parser skips syntax errors?
+
+A [post hoc fallback](fallback.py) scans from the chosen end for the first eligible block whose full contents parse as Python. It stops there even if no function is present. On the opposite-position prompts, scanning back from the last eligible block gave 201 successes at 4.8 and 152 at 5. Both directions then favored 4.8. The [gap still differed by 37.24 points](results/fallback_intervals.csv) between forward and backward scans. On the standard transfer prompts this difference was 5.21 points. With explicit Python labels required, the transfer difference was 1.04 points.
+
+The primary scanner expects the language label immediately after the opening fence. [Checking 2,835 closed fences](results/fallback_counts.csv) on 2,496 standard replies found no label that would change if leading whitespace were ignored. The reply-level [numeric checks](results/fallback_flags.csv) contain no generated text.
+
 ## Reproduce
 
 From the repository root with Python 3.12 and the development dependencies installed, run
@@ -78,6 +84,7 @@ python -m experiments.confirm.readers
 python -m experiments.confirm.selection
 python -m experiments.confirm.stress
 python -m experiments.confirm.scope
+python -m experiments.confirm.fallback
 ```
 
 Only private reconstruction of CommonMark flags needs `markdown-it-py==4.4.0`. All public checks use the existing development environment.
