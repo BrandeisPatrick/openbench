@@ -7,28 +7,36 @@ from . import predict as p
 from .specificity import interval
 
 
-def small_budget(names, raw, scores, trials=d.BOOT):
+def sample(names, raw, trials=d.BOOT):
     """Sampling without replacement is conditional on the published counts."""
     rng = np.random.default_rng(d.SEED + 1)
     roles = sorted(
         {"base"} | {k for panel in d.PANEL.values() for opts in panel.values() for k in opts}
     )
-    y = p.features(scores[:1], names, roles, "change", False)
     indexes = [names.index(d.model(s, t)) for s in d.SIZES for t in roles]
     panels = [(1, "1"), (2, "2"), (4, "4"), (6, "6"), (None, "all")]
     vals = np.empty((len(panels), trials, len(indexes), 6))
     size = 25
+    questions = {s: np.empty((trials, size), dtype=np.int64) for s in d.SUITES}
     for j, (s, (n, draws)) in enumerate(d.SUITES.items()):
         count = raw[s][:, 0, 0][:, indexes].astype(int)
         for z in range(0, trials, 100):
             b = min(100, trials - z)
             keep = np.argpartition(rng.random((b, n)), size - 1, axis=1)[:, :size]
+            questions[s][z : z + b] = keep
             observed = count[keep]
             for i, (k, _) in enumerate(panels):
                 selected = (
                     observed if k is None else rng.hypergeometric(observed, draws - observed, k)
                 )
                 vals[i, z : z + b, :, j] = selected.mean(axis=1) * (100 / (k or draws))
+    return roles, panels, vals, questions
+
+
+def small_budget(names, raw, scores, trials=d.BOOT, sample_data=None):
+    roles, panels, vals, _ = sample_data if sample_data is not None else sample(names, raw, trials)
+    size = 25
+    y = p.features(scores[:1], names, roles, "change", False)
     for i, (_, label) in enumerate(panels):
         simulated = vals[i].reshape(trials, 3, len(roles), 6)
         for task, classes in d.PANEL.items():

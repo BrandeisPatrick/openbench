@@ -235,3 +235,26 @@ def test_weight_contrast_equals_common_menu():
     m = np.arange(12).reshape(1, -1)
     assert companions.reduce(m, "cross_forward", True).ravel().tolist() == [0, 2, 4, 6, 8, 10]
     assert companions.reduce(m, "cross_forward", False).ravel().tolist() == [1, 3, 5, 7, 9, 11]
+
+
+def test_transfer_scalar_direction_and_null():
+    from experiments.identify import transfer
+
+    t = np.array([2.0, -1.0, 1.0, 1.0, 0.0])
+    assert transfer.ordered(np.array([1.8, -1.0, 0.1, -1.04, 0.0]), t).tolist() == [1, 1, 0, -1, -2]
+
+
+def test_math_bootstrap_uses_items_not_models():
+    import csv
+
+    from experiments.identify import transfer
+
+    path = d.RESULTS / transfer.MATH
+    scores = transfer.read(path, 4)
+    assert scores.shape == (5, 12, 2)
+    with path.open() as fp:
+        cells = list(csv.DictReader(fp))
+    for column, m in enumerate(transfer.MATH_KEYS):
+        for j, c in enumerate(d.CAPS):
+            actual = sum(int(r[m]) for r in cells if int(r["cap"]) == c) * 100 / (16 * 500)
+            assert scores[0, column, j] == pytest.approx(actual)

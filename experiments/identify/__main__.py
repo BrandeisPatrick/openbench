@@ -16,6 +16,7 @@ from . import (
     predict,
     records,
     specificity,
+    transfer,
     tuning,
 )
 
@@ -58,6 +59,10 @@ def run(folder):
     if records.src.digest(design.ROOT / "companions.md") != companions.PLAN_HASH:
         raise ValueError("Unexpected reference plan")
     controls, reference_stats, gains = companions.run(names, data, lengths)
+    if records.src.digest(design.ROOT / "transfer.md") != transfer.PLAN_HASH:
+        raise ValueError("Unexpected transfer plan")
+    sample = practical.sample(names, blocks)
+    math_predictions, math_summary = transfer.math_checks(folder / transfer.MATH, names, data)
     print(
         "Verified",
         info["grades"]["models"],
@@ -88,7 +93,10 @@ def run(folder):
         "specialty_baseline.csv": direct,
         "permutations.csv": list(specificity.permutation_reference(data, names)),
         "transitions.csv": specificity.transitions(data, names),
-        "budget.csv": list(practical.small_budget(names, blocks, data)),
+        "budget.csv": list(practical.small_budget(names, blocks, data, sample_data=sample)),
+        "paired_budget.csv": list(transfer.budget(names, blocks, tokens, data, lengths, sample)),
+        "math_predictions.csv": math_predictions,
+        "math_summary.csv": math_summary,
         "utility.csv": utility,
         "opening_stability.csv": list(practical.opening_resampling(text)),
     }

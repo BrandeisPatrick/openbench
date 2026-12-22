@@ -19,6 +19,7 @@ from experiments.replication import design as d
 from experiments.weighting import data as src
 
 from . import design as spec
+from . import transfer
 
 RAW = "counts.csv.gz"
 TOKENS = "output_tokens.csv.gz"
@@ -274,8 +275,15 @@ def metadata(folder, links):
             "items": 1243,
             "draws": 80 * len(spec.CAPS) * sum(n * k for n, k in spec.SUITES.values()),
         },
+        "math500": {
+            "source_tree": transfer.SOURCE,
+            "models": 12,
+            "items": 500,
+            "draws": 192000,
+            "credit": "Same authors, source revision and license as grades. Numeric counts only.",
+        },
         "openings": {"sources": links, "unique_replies": len(links) * 48 * 3 * 2 * 4},
-        "sha256": {key: src.digest(folder / key) for key in (OPEN, RAW, TOKENS)},
+        "sha256": {key: src.digest(folder / key) for key in (OPEN, RAW, TOKENS, transfer.MATH)},
     }
 
 
@@ -312,6 +320,7 @@ def main():
     if any(dest.iterdir()):
         raise ValueError("Use a fresh directory for export")
     scores, names, tokens = source_arrays(args.grades)
+    transfer.convert(args.grades, dest / transfer.MATH)
     earlier.compressed(dest / TOKENS, [*QUESTION[:3], *names], encode_tokens(tokens, names))
     earlier.compressed(dest / RAW, [*QUESTION, *names], encode_grades(scores, names))
     print("All published grade and cap counts validated", flush=True)
