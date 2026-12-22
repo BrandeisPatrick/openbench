@@ -1,0 +1,9 @@
+{
+  "sha256": "91808da0338d3c0a64047ed5b74c6760be9fff04f858baebaa829c240f84edee",
+  "sources": {
+    "../delivery/results/discovery_inputs.json": "c57b3495fe17b2e6d685e47d36c9311b6fa61ac3792cb65b70d748c21576e372",
+    "results/open_inputs.json": "555a4537c1683b5d62f568f7326a50e92b7e31a4b868b5803b02d8be9a48a73a",
+    "results/opus_inputs.json": "861e8d43f4c9e41735b65b9f34b840157e5f2cd5958a45feec44457a9f72f50a",
+    "windows.py": "33bc65d60115878ed8977ba68a3bfb9ff166243acb32360b170d849a442bcc8d"
+  }
+}

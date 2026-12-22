@@ -1,0 +1,7 @@
+model,solve,short_solve,early_short,early_long,heading_first,heading_second,capped_missing,have_def,lack_return
+45,384,36,36,115,59,0,0,0,0
+46,384,207,206,102,0,0,0,0,0
+47,384,270,264,81,67,0,1,1,1
+48,384,4,4,121,189,0,6,6,2
+5,384,0,0,124,119,0,60,60,43
+55,384,0,0,220,110,0,110,106,95

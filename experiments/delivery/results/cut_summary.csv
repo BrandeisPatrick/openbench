@@ -1,0 +1,5 @@
+model,n,extracted,capped_extracted,ends_name,suspect_prefix,after_flag,after_excluding_names
+47,384,382,59,0,0,382,382
+48,384,378,146,1,1,377,377
+5,384,317,219,9,2,315,308
+55,384,274,195,10,5,269,264

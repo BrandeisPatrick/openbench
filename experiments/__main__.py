@@ -24,6 +24,8 @@ CHECKS = (
     ("shift.reference",),
     ("delivery.assess",),
     ("delivery.timing",),
+    ("delivery.inspection",),
+    ("shift.windows",),
 )
 
 

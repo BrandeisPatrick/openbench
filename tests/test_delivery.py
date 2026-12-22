@@ -75,3 +75,26 @@ def test_direction_of_change():
     assert np.array_equal(z["earlier_minus_target"], a)
     assert np.array_equal(z["target_minus_later"], -c)
     assert np.array_equal(z["target_minus_flanks"], -(a + c) / 2)
+
+
+def test_suffix_check():
+    from experiments.delivery.inspection import potential_cut
+
+    assert potential_cut("def solve(radius):\n    return radi") == (True, True)
+    assert potential_cut("def solve(radius):\n    return radius") == (True, False)
+    assert potential_cut("def solve(n):\n    return n\nText ends in n") == (False, False)
+    assert potential_cut("def solve(n):\n    return 2 * n +") == (False, False)
+    assert potential_cut("def solve(n):\n    return 1") == (False, False)
+
+
+def test_lengths_do_not_peek_past_window():
+    import numpy as np
+    from experiments.shift.windows import measure
+
+    x = np.full((4, 3, 2, 2), "x" * 32 + "tail", dtype=object)
+    x[2:, 1] = "x" * 32 + " a different opening"
+    assert measure(x, 32)[3] == pytest.approx(0)
+    assert measure(x, 64)[3] > 0
+    assert measure(x, 128)[3] == pytest.approx(measure(x, 64)[3])
+    with pytest.raises(ValueError):
+        measure(x, 31)
