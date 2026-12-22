@@ -1,0 +1,13 @@
+{
+  "../delivery/parse.py": "84b346e3f535e674969e7702fe6bb7a3b939908bded8274bedb4affdc8ac1d07",
+  "../delivery/results/discovery_items.csv": "8c8ffa9f3bb07ec1697f3c991a3be16fc65bd1b19953b8653ffcedce010c0bfa",
+  "../delivery/results/heldout_items.csv": "4d560496870b968df57131cee86e23a594e98c8cb478e4ec8a691c271fd622fa",
+  "../shift/design.py": "05d42fcc95809f6742945b14e42fc832678964d3590bbf166e97ac3389516a77",
+  "inputs.json": "ba659fb5e4105b58fcc20c5f16fc9c7b100f956ee1c7b525edd43deae42cf0d9",
+  "results/replies.csv": "851c9a506e3dcbc995b84357379c69ec217cb17c02fa742d1e222db6af0ec093",
+  "selection.py": "0e641f3c16c21164773f27462611c55502f66b876dcb0b484086dd6e1eeaa977",
+  "selection_inputs.json": "653d03021ffc88256a84152c44058b96feb5659dd277a1ade8094cff2bf98a68",
+  "stress.md": "5c4d010762730299ee70cecc0c8177087c0aca73d2624436ff48b0fcb22a73c4",
+  "stress.py": "64ecc37247298cdb8ca07bbcb2865942f8a446fbe787772c7c22112d0091c4c9",
+  "stress_flags.csv": "b0675f51c206d15a171dcb0ee6137584c1188a1c5be87b86ce2bba3663810778"
+}

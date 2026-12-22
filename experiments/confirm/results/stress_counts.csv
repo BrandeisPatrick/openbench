@@ -1,0 +1,17 @@
+condition,model,n,first,last,multiple,first_only,last_only
+assigned,48,384,334,98,240,237,1
+assigned,5,384,157,136,26,21,0
+opposite,48,384,352,98,256,255,1
+opposite,5,384,160,143,21,18,1
+adaptive,48,96,90,29,64,61,0
+adaptive,5,96,43,34,9,9,0
+disabled,48,96,88,17,73,71,0
+disabled,5,96,32,21,11,11,0
+standard,48,96,93,46,47,47,0
+standard,5,96,75,58,17,17,0
+first,48,96,96,93,3,3,0
+first,5,96,93,93,0,0,0
+long,48,96,95,53,43,42,0
+long,5,96,96,65,31,31,0
+long_first,48,96,96,92,4,4,0
+long_first,5,96,96,95,1,1,0

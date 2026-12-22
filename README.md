@@ -1,5 +1,19 @@
 # OpenBench
 
+**Which code block counts?** On the same sets of coding replies, selecting the first complete Python block made Opus 5 look worse than 4.8 at delivering a function. Selecting the last made it look better. The [alternate-position check](experiments/confirm/stress.md) measured a **61.72 percentage point change** between those two comparisons.
+
+[Working paper](https://github.com/BrandeisPatrick/manuscripts/blob/main/openbench/paper.pdf) · [Block selection](experiments/confirm/#when-does-block-choice-matter) · [Checked outcomes](experiments/confirm/results/stress_decision.json) · [Reproduce offline](#reproduce-the-results)
+
+| Same 384 replies per release | Opus 4.8 | Opus 5 | 4.8 minus 5, percentage points |
+|---|---:|---:|---:|
+| Function in first eligible block | 352 | 160 | 50.00 [42.97, 57.03] |
+| Function in last eligible block | 98 | 143 | −11.72 [−21.61, −1.82] |
+| At least two eligible blocks | 256 | 21 | |
+
+Each rule picks a complete Python-labeled or unlabeled block, then applies the same static syntax check. Empty, refused and capped replies still count. We used the opposite instruction positions on the same 96 matched problems. The [plan](https://github.com/BrandeisPatrick/openbench/blob/34190dce320cde8171fb9feaed706b1c1bf3941b/experiments/confirm/stress.md) specified the comparisons before we scored first and last on these replies. Other indicators were already known. The [98.33% intervals](experiments/confirm/results/stress_intervals.csv) cover three tests including the difference of the two gaps [54.43, 69.01]. This is an exploratory check within one study. It measures what a parser can extract. Code quality and the underlying training recipe remain unresolved.
+
+## The matched replication
+
 **Which model update stands out depends on what you measure.** On 96 new problems, the larger shift in the first 128 characters came from Opus 4.7 to 4.8. The larger loss of extractable Python functions came from 4.8 to 5. Both parts of the [matched test](experiments/confirm/) passed. We measured averages over these prompts at a 512-token cap.
 
 [Working paper](https://github.com/BrandeisPatrick/manuscripts/blob/main/openbench/paper.pdf) · [Frozen replication protocol](https://github.com/BrandeisPatrick/openbench/blob/efc9a0ad03b617b3e8731450a52dff72bebf3fe3/experiments/confirm/protocol.md) · [New problems](experiments/confirm/situations.tsv) · [Results](experiments/confirm/results/) · [Reproduce offline](#reproduce-the-results)
@@ -95,7 +109,7 @@ uv sync
 uv run python -m experiments --check
 ```
 
-To check only the new matched study from the published numeric inputs, run `uv run python -m experiments.confirm.analysis`, `uv run python -m experiments.confirm.boundary`, `uv run python -m experiments.confirm.diagnostics` and `uv run python -m experiments.confirm.components`. All four run locally without model weights or API calls.
+To check only the new matched study from the published numeric inputs, run `uv run python -m experiments.confirm.analysis`, `uv run python -m experiments.confirm.boundary`, `uv run python -m experiments.confirm.diagnostics` and `uv run python -m experiments.confirm.components`. To check the reader comparisons, run `uv run python -m experiments.confirm.readers`, `uv run python -m experiments.confirm.selection` and `uv run python -m experiments.confirm.stress`. All checks run locally without model weights or API calls.
 
 ### Run all calibration checkpoints
 

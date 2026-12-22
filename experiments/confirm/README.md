@@ -34,6 +34,27 @@ The directional result held across the four placements after pooling both instru
 
 In the [comparison between the two 96-problem studies](results/panels.csv), D increased by 9.34 units (2.92 to 15.84), L changed by −2.34 points (−10.16 to 5.47) and P by −0.26 (−9.38 to 8.59). We resampled the panels separately within topic, using seeds 22122026 and 22122029. These descriptive comparisons and the wording breakdown followed the planned tests.
 
+## When does block choice matter?
+
+We rescored the same replies after observing the main comparison. [Two additional reading rules](https://github.com/BrandeisPatrick/openbench/blob/83ee0a74fbba79ded6d368b2a10baaa31f0783d2/experiments/confirm/readers.md) use CommonMark fenced blocks and the standard last-pair selection in [LiveCodeBench](https://github.com/LiveCodeBench/LiveCodeBench/blob/28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24/lcb_runner/utils/extraction_utils.py#L3-L16). Both apply our own static function test to our own prompts. These are [reader results](results/reader_counts.csv), not benchmark evaluations.
+
+The last-pair result prompted a [controlled comparison](selection.md). We varied only which eligible closed block the parser reads. The first and last selectors use exactly the same list. The [table of gaps](results/selection_contrasts.csv) gives all six rules and their 15 paired differences on each panel. The difference between the first and last gaps was 56.77 points in the initial study, 31.25 on transfer and 55.99 on the matched prompts. The wider intervals adjusted across 63 comparisons exclude zero for these differences, but include zero for the last-block gap by itself on all three panels.
+
+### Check on alternate placements
+
+We then [specified](https://github.com/BrandeisPatrick/openbench/blob/34190dce320cde8171fb9feaed706b1c1bf3941b/experiments/confirm/stress.md) the gap directions and interval rule before applying the two selectors to existing alternate-position replies. These prompts share all 96 problems with the matched study. Other measurements were known. At 512 tokens, out of 384 replies per release, 256 from Opus 4.8 and 21 from Opus 5 contained multiple eligible blocks.
+
+| Measure | 4.8 | 5 | Gap in percentage points | 98.33% interval |
+|---|---:|---:|---:|---:|
+| First eligible block | 352 | 160 | 50.00 | 42.97 to 57.03 |
+| Last eligible block | 98 | 143 | −11.72 | −21.61 to −1.82 |
+| First minus last | 254 | 17 | 61.72 | 54.43 to 69.01 |
+
+The [three decisions](results/stress_decision.json) all passed. This is a within-study check using the same problems. The 48-problem [transfer comparison](results/stress_intervals.csv) is descriptive. Asking for code first reduced the difference between reader gaps from 31.25 to 3.125 points at 512 tokens. The original test of individual function extraction on that panel still failed.
+
+- [Reader flags](results/reader_flags.csv) and [selection flags](results/selection_flags.csv) cover 4,608 and 3,456 existing replies. The latter are a subset of the former. The [additional flags](results/stress_flags.csv) cover 1,536 replies including transfer interventions, some already scored by other rules. Across the three audits 5,568 distinct replies were used. No new requests were made.
+- The [unsigned distance comparisons](results/reader_order.csv) use a separate 36-comparison adjustment. The [additional checks](results/stress_counts.csv) report first-only, last-only and multiple-block counts for the assigned, alternate, thinking-control and transfer settings. Keep each set of intervals with its own analysis.
+
 ## Reproduce
 
 From the repository root with Python 3.12 and the development dependencies installed, run
@@ -43,7 +64,12 @@ python -m experiments.confirm.analysis
 python -m experiments.confirm.boundary
 python -m experiments.confirm.diagnostics
 python -m experiments.confirm.components
+python -m experiments.confirm.readers
+python -m experiments.confirm.selection
+python -m experiments.confirm.stress
 ```
+
+Only private reconstruction of CommonMark flags needs `markdown-it-py==4.4.0`. All public checks use the existing development environment.
 
 - [Design](design.py) and [request manifest](results/inputs.json) fix the assigned positions, instructions, settings and shuffled order. The [collector](run.py) previews the plan with `python -m experiments.confirm.run`. Ordering and collecting batches are separate, explicit operations. A paid order requires `--submit` with a stage index and a valid budget check. Never repeat an uncertain submission.
 - [Measurements](observations.py) generate [reply indicators](results/replies.csv) and [opening measurements](results/openings.csv). The public files omit text and service identifiers. They support recomputation of the statistics. Verifying text extraction requires the private inputs. Running `python -m experiments.confirm.analysis --export` rebuilds those measurements from the private files offline.

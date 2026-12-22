@@ -34,6 +34,9 @@ CHECKS = (
     ("confirm.boundary",),
     ("confirm.diagnostics",),
     ("confirm.components",),
+    ("confirm.readers",),
+    ("confirm.selection",),
+    ("confirm.stress",),
 )
 
 
