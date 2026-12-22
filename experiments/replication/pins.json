@@ -1,0 +1,538 @@
+{
+  "q2_base": {
+    "card": "c0e83a849c776e6fa843d011f023132d942a0f0140d903205bf1c363adad2275",
+    "files": {
+      "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+      "config.json": "ed1c1723241f23f7f4e23430759cbd7dcfb4103cbdfe052bfe7626b57c2615b4",
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "model.safetensors.index.json": "aca8afed9da75b0f050b408d270766fd77627f1af401e240f61c3b47d0db02f9",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "id": "Qwen/Qwen3.5-2B",
+    "license": "apache-2.0",
+    "parameters": 2274069824,
+    "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "weights": {
+      "model.safetensors-00001-of-00001.safetensors": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1"
+    }
+  },
+  "q2_code": {
+    "card": "d1c78a3123dc2cfdca91144b19fcb5748d3379bc02fc529fad83d7b7d58769d7",
+    "files": {
+      "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+      "config.json": "ed1c1723241f23f7f4e23430759cbd7dcfb4103cbdfe052bfe7626b57c2615b4",
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "model.safetensors.index.json": "ca64d1c857c92822a8544d97a2ba9b960fbddaf777967230739ba6b6ec900bad",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "id": "XINLI1997/DN-MOPD-Qwen3.5-2B-teacher-code",
+    "license": "apache-2.0",
+    "parameters": 2213241664,
+    "revision": "672d5947fadcef406af832e4913b08ce7daa0bec",
+    "weights": {
+      "model.safetensors": "4f843630b1bdb35d62ab6e7b61feeb99a61cd281f77d5b37ddceae8dae3b5c02"
+    }
+  },
+  "q2_if": {
+    "card": "c827aa564a2c2a69aaac2425243eeaca7d0408e5e5fa265ee51a1ea251286cee",
+    "files": {
+      "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+      "config.json": "ed1c1723241f23f7f4e23430759cbd7dcfb4103cbdfe052bfe7626b57c2615b4",
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "model.safetensors.index.json": "ca64d1c857c92822a8544d97a2ba9b960fbddaf777967230739ba6b6ec900bad",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "id": "XINLI1997/DN-MOPD-Qwen3.5-2B-teacher-if",
+    "license": "apache-2.0",
+    "parameters": 2213241664,
+    "revision": "a346839dbd6197ec849ac14e9700328ecf321e70",
+    "weights": {
+      "model.safetensors": "0bd04e7a4dd60af691f4724fa5b633e7630742bca5abc601aecc2da7c1353744"
+    }
+  },
+  "q2_label160": {
+    "card": "a9ea0ed7049bc7c022cfe0c1ea98a4f8f0a68aa09f89e2f745fb42461ffbbf54",
+    "files": {
+      "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+      "config.json": "ed1c1723241f23f7f4e23430759cbd7dcfb4103cbdfe052bfe7626b57c2615b4",
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "model.safetensors.index.json": "ca64d1c857c92822a8544d97a2ba9b960fbddaf777967230739ba6b6ec900bad",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "id": "XINLI1997/DN-MOPD-Qwen3.5-2B-baseline-label-160updates",
+    "license": "apache-2.0",
+    "parameters": 2213241664,
+    "revision": "827edf474df7f2b260e7468faabdc7994c2764ae",
+    "weights": {
+      "model.safetensors": "4ee83d7f2d1b62cdde7e602cf0f44bb2bcc0bbeeed02340effc98f5125764f8c"
+    }
+  },
+  "q2_label80": {
+    "card": "72fb9132bcc734c868d76da5bb17fa02b8d583b28f89e21a765e4312cb68e598",
+    "files": {
+      "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+      "config.json": "ed1c1723241f23f7f4e23430759cbd7dcfb4103cbdfe052bfe7626b57c2615b4",
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "model.safetensors.index.json": "ca64d1c857c92822a8544d97a2ba9b960fbddaf777967230739ba6b6ec900bad",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "id": "XINLI1997/DN-MOPD-Qwen3.5-2B-baseline-label",
+    "license": "apache-2.0",
+    "parameters": 2213241664,
+    "revision": "391bb1c05ac6f00c2fb00d96821c5ba4653ddbd0",
+    "weights": {
+      "model.safetensors": "597d601f624e24ad51c22089bcb33f6b976a90bebe95fd4f1b3681c8f5600220"
+    }
+  },
+  "q2_math": {
+    "card": "2bbd2e86abb795c8e4cc9f4138dc577c2a533949b295fb49eead510d944cdae9",
+    "files": {
+      "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+      "config.json": "ed1c1723241f23f7f4e23430759cbd7dcfb4103cbdfe052bfe7626b57c2615b4",
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "model.safetensors.index.json": "ca64d1c857c92822a8544d97a2ba9b960fbddaf777967230739ba6b6ec900bad",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "id": "XINLI1997/DN-MOPD-Qwen3.5-2B-teacher-math",
+    "license": "apache-2.0",
+    "parameters": 2213241664,
+    "revision": "2433fcdb07936644dc0d8ed88257e245f3b28f61",
+    "weights": {
+      "model.safetensors": "d247fcef7879536f7c06aa16a95eb7262f245079e124e6ccda9d0208cd81528e"
+    }
+  },
+  "q2_norm160": {
+    "card": "bca4204c405270d21c30804c43962018038a71c1a3bf9d2802e420896c0bfc3b",
+    "files": {
+      "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+      "config.json": "ed1c1723241f23f7f4e23430759cbd7dcfb4103cbdfe052bfe7626b57c2615b4",
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "model.safetensors.index.json": "ca64d1c857c92822a8544d97a2ba9b960fbddaf777967230739ba6b6ec900bad",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "id": "XINLI1997/DN-MOPD-Qwen3.5-2B-160updates",
+    "license": "apache-2.0",
+    "parameters": 2213241664,
+    "revision": "e5763bc811b43ee2d1d2731e92aec07ff035cb9e",
+    "weights": {
+      "model.safetensors": "a61056536275f35483256d8e01f82c5eb18970dc57b0ce78b1a3048fb072ce89"
+    }
+  },
+  "q2_norm80": {
+    "card": "e3db47dfa46580710417f8e514c81ab000933881f681afce7bb481d825bba6e0",
+    "files": {
+      "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+      "config.json": "ed1c1723241f23f7f4e23430759cbd7dcfb4103cbdfe052bfe7626b57c2615b4",
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "model.safetensors.index.json": "ca64d1c857c92822a8544d97a2ba9b960fbddaf777967230739ba6b6ec900bad",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "id": "XINLI1997/DN-MOPD-Qwen3.5-2B",
+    "license": "apache-2.0",
+    "parameters": 2213241664,
+    "revision": "dcebc1999209e58b102e5dda606005c4b9492aa1",
+    "weights": {
+      "model.safetensors": "abff07dc429a82dd836beac961c768bb774c37e6c250fc4e04f45f1e98935a4d"
+    }
+  },
+  "q4_base": {
+    "card": "1406be1b6b8fd8a6545870da516912804756593628a1d0fb0a7965211e82a7bb",
+    "files": {
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "config.json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "model.safetensors.index.json": "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "id": "Qwen/Qwen3.5-4B",
+    "license": "apache-2.0",
+    "parameters": 4659865088,
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "weights": {
+      "model.safetensors-00001-of-00002.safetensors": "26a93f066e1916adb13453dae5a0c707c0fbc71299ed98779571a907b8e74c61",
+      "model.safetensors-00002-of-00002.safetensors": "cb544bd9bfae93dc59b0f22b292f5933573854a7f9b97835c67060d7d910e188"
+    }
+  },
+  "q4_code": {
+    "card": "098914ffed5162dfb1992e5842c57d5f1a5285104809030ec635db512f5bc030",
+    "files": {
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "config.json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "model.safetensors.index.json": "c33af98459caf5cf70c421141d582ebb5718f78fc937b43d1a18d49549828568",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "id": "XINLI1997/DN-MOPD-Qwen3.5-4B-teacher-code",
+    "license": "apache-2.0",
+    "parameters": 4539265536,
+    "revision": "38004bfa4357fecbe2c064da58b6d9441af42a22",
+    "weights": {
+      "model-00001-of-00002.safetensors": "1332aa9adbcb2829f165637de64fa91fb3e761caef029caac4360e2df73c66c2",
+      "model-00002-of-00002.safetensors": "77f5276b58c39671ec2b8d6ae46b6f3f4c9de52d7b17acc84af79234a3ec4633"
+    }
+  },
+  "q4_if": {
+    "card": "3bde3e2b242c38e57b227a6fa1031c59f513ef4af0a5be651d6792dad87c9f56",
+    "files": {
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "config.json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "model.safetensors.index.json": "c33af98459caf5cf70c421141d582ebb5718f78fc937b43d1a18d49549828568",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "id": "XINLI1997/DN-MOPD-Qwen3.5-4B-teacher-if",
+    "license": "apache-2.0",
+    "parameters": 4539265536,
+    "revision": "fccaadbcb5c2d94dd5af08f64286ac0d1a5e9b56",
+    "weights": {
+      "model-00001-of-00002.safetensors": "fc1dc79a2e80388a125e2125f10f442b0d2380de2a62f780e3bc180dd2098cf1",
+      "model-00002-of-00002.safetensors": "476e5945aae8b3fba35c1da66d794841731a3bee7cdf20cd38459cb8cd6be393"
+    }
+  },
+  "q4_label160": {
+    "card": "5762d3495bae0e1b6aba222b74a8021693d3430d6fd4d6af8472f9dcc0a82c04",
+    "files": {
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "config.json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "model.safetensors.index.json": "c33af98459caf5cf70c421141d582ebb5718f78fc937b43d1a18d49549828568",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "id": "XINLI1997/DN-MOPD-Qwen3.5-4B-baseline-label-160updates",
+    "license": "apache-2.0",
+    "parameters": 4539265536,
+    "revision": "586a1757afd68be05103fe14b5f1929f3ef4c4d0",
+    "weights": {
+      "model-00001-of-00002.safetensors": "f417010982d110846917bba57b742aabf983534546d4fd5c3f49489967e6eb38",
+      "model-00002-of-00002.safetensors": "89db12015891ef99b92d4a22972655920ae90d5b082510f4c7b806331b045896"
+    }
+  },
+  "q4_label80": {
+    "card": "1b31d3feebf45bfb05921c98c110a6d9c93895979ab0afb2affde01919297a3d",
+    "files": {
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "config.json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "model.safetensors.index.json": "c33af98459caf5cf70c421141d582ebb5718f78fc937b43d1a18d49549828568",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "id": "XINLI1997/DN-MOPD-Qwen3.5-4B-baseline-label",
+    "license": "apache-2.0",
+    "parameters": 4539265536,
+    "revision": "9653a6d62bb334a8dff3696e70ee39353dabca0d",
+    "weights": {
+      "model-00001-of-00002.safetensors": "a5483bd52a550af7cd2069426815fcc5d6feafcc11031382c31df8406a1f8007",
+      "model-00002-of-00002.safetensors": "1afebf7c8bc539305aef7bb24d3234505cdf11badcde77066f7dc53359654f29"
+    }
+  },
+  "q4_math": {
+    "card": "2c940d1ebab2a5155cafc540e260a4b24432d032455ee7fcead7645ada4c8fd6",
+    "files": {
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "config.json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "model.safetensors.index.json": "c33af98459caf5cf70c421141d582ebb5718f78fc937b43d1a18d49549828568",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "id": "XINLI1997/DN-MOPD-Qwen3.5-4B-teacher-math",
+    "license": "apache-2.0",
+    "parameters": 4539265536,
+    "revision": "80eafcbcbf2d21f3fb7d5cfbde9c745862e44719",
+    "weights": {
+      "model-00001-of-00002.safetensors": "59a1dc36fc9a8d8fda83108a6029376b50ff757ca777a9caec39edc2fab49547",
+      "model-00002-of-00002.safetensors": "07549fcfda96063798761dc0bc1ecad9123de97ab1b7a7390b180e592d53d147"
+    }
+  },
+  "q4_norm160": {
+    "card": "25370ad0035dfa6079aaa8d4fc30eab01b040badec87577c4ed32bca4a907d56",
+    "files": {
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "config.json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "model.safetensors.index.json": "c33af98459caf5cf70c421141d582ebb5718f78fc937b43d1a18d49549828568",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "id": "XINLI1997/DN-MOPD-Qwen3.5-4B-160updates",
+    "license": "apache-2.0",
+    "parameters": 4539265536,
+    "revision": "123b7b4d6f259c0450557c8615903c5170d78464",
+    "weights": {
+      "model-00001-of-00002.safetensors": "42d046555ee6b30d7057b45e78f835d2535abedb966cbb352bcf42a1e384fbca",
+      "model-00002-of-00002.safetensors": "773c45668227fc8df0d393d54b8c33e914ce044a9f75303519ea22cfc050c001"
+    }
+  },
+  "q4_norm80": {
+    "card": "997990b2b16d756dc48311d640a093b8259ed0bbeeec0649982ded85ea7c24c9",
+    "files": {
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "config.json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "model.safetensors.index.json": "c33af98459caf5cf70c421141d582ebb5718f78fc937b43d1a18d49549828568",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "id": "XINLI1997/DN-MOPD-Qwen3.5-4B",
+    "license": "apache-2.0",
+    "parameters": 4539265536,
+    "revision": "7ae4234370695e310eb4abd5893af274ab0779a3",
+    "weights": {
+      "model-00001-of-00002.safetensors": "5d6c335fafabb620a38b9480cb7b0f0e6a1aa842ef13dc27f7a1d80938f9cf4c",
+      "model-00002-of-00002.safetensors": "1f38dcc348fc8765897b808bf535dac9d4288f09716bfc55c2dd6983c8d193fe"
+    }
+  },
+  "q9_base": {
+    "card": "c5f5a8c2dddab69cfbf05279235aa5fddb137939a06539c4c7637aa900fef6d0",
+    "files": {
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "config.json": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "model.safetensors.index.json": "26d3539b516be613f39563617cb9d33b3f83d401298125be392c80cefb8f7fe5",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "id": "Qwen/Qwen3.5-9B",
+    "license": "apache-2.0",
+    "parameters": 9653104368,
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "weights": {
+      "model.safetensors-00001-of-00004.safetensors": "db6f444b43d318c92f360a13a25561a6a65b10c0631b8ed305a426dbaa6c380e",
+      "model.safetensors-00002-of-00004.safetensors": "31c7d7e2dd5d207840b31cc59083c8f4c4718959149e0358c0364052bb9a0330",
+      "model.safetensors-00003-of-00004.safetensors": "7ec36ba3a4176a44c3c0876ad80c56a2f70c84bf008d82e9501df642f17dadec",
+      "model.safetensors-00004-of-00004.safetensors": "b62b0c4cd7e44edee103ee8f4fe225f246d5e768e07bfd5f25b63a8aa1fdd0c6"
+    }
+  },
+  "q9_code": {
+    "card": "7b3f6fdb2cb83da8ed2a9d7160bf7759bf87f7f0e6b753407832839f1ffaa810",
+    "files": {
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "config.json": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "model.safetensors.index.json": "1f571bd479b0fb9362e0fad1242275f234a92782b912f2ade83f12920ac6fc92",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "id": "XINLI1997/DN-MOPD-Qwen3.5-9B-teacher-code",
+    "license": "apache-2.0",
+    "parameters": 9409813744,
+    "revision": "b0343093f6b9b3142c6cc61cf0ce98ee4856a43a",
+    "weights": {
+      "model-00001-of-00004.safetensors": "ec8fba5514d3e53d1881581498f48734b5ffe820894d30cf9ecf6d5e938d1ed6",
+      "model-00002-of-00004.safetensors": "1984cdb695468c536999448a4a0662b14372f93079099ea305875ed3efe568f4",
+      "model-00003-of-00004.safetensors": "5dec978b3a91e967729e848031da4d77ebdd98431960653c286b0006b2ebcd0c",
+      "model-00004-of-00004.safetensors": "cf97a100cef2e99718a9a54c32758de7357d6b8e06aebb1131394fa4b9bec80b"
+    }
+  },
+  "q9_if": {
+    "card": "5a06c9e2c365efdcd9aaf64088a557fd369fe57498b5f7ac64c7664d83602105",
+    "files": {
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "config.json": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "model.safetensors.index.json": "1f571bd479b0fb9362e0fad1242275f234a92782b912f2ade83f12920ac6fc92",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "id": "XINLI1997/DN-MOPD-Qwen3.5-9B-teacher-if",
+    "license": "apache-2.0",
+    "parameters": 9409813744,
+    "revision": "655b2e04eedfebf7f194703f9393bc886851dfe2",
+    "weights": {
+      "model-00001-of-00004.safetensors": "7c973dab8abcd98badf651c8020ee3107b767f50a27717054ed972450ef9ed5e",
+      "model-00002-of-00004.safetensors": "8ff9fb63580d6b186eba69c7ca5f4169892c88ed2d865c30ece5c8f794f4a786",
+      "model-00003-of-00004.safetensors": "f9114b94fda40e03b19ff8ab5dcea2a2602bc6701968c9bbf848cc5eb09e9398",
+      "model-00004-of-00004.safetensors": "42817edf08a0a2ae1820165d71693e600400c294ec3ee5b6582cf572ee5d666b"
+    }
+  },
+  "q9_label160": {
+    "card": "ca97a6618e0b03e80fa8df6ae43c8abca9be5b4f3537aa1bc9bbaf729cda3d21",
+    "files": {
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "config.json": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "model.safetensors.index.json": "1f571bd479b0fb9362e0fad1242275f234a92782b912f2ade83f12920ac6fc92",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "id": "XINLI1997/DN-MOPD-Qwen3.5-9B-baseline-label-160updates",
+    "license": "apache-2.0",
+    "parameters": 9409813744,
+    "revision": "ddcfc5c678a73b7401847b68d8c1c0ab7f5dd029",
+    "weights": {
+      "model-00001-of-00004.safetensors": "db86f95c30209c6752784b981ec4c8fc9baacd6859f0d1aee1ac787d302b075f",
+      "model-00002-of-00004.safetensors": "8a61bc9af1047c71d58518738f8442aa31c70258a25474b6ecc075cd19ef05c7",
+      "model-00003-of-00004.safetensors": "e61615aaf7f2ff538a281a4a300013a6536d6eba1dc8e6db73b9ad5851892340",
+      "model-00004-of-00004.safetensors": "41be6135a129f7a9db2cfcbd111e6d83ecfd6e801dd76c4ed5f2283120c1d6b9"
+    }
+  },
+  "q9_label80": {
+    "card": "ec0b04ffb136e4e6822c562e68fdb3a659316084035a1be9ee21fb1bb6ca1ccf",
+    "files": {
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "config.json": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "model.safetensors.index.json": "1f571bd479b0fb9362e0fad1242275f234a92782b912f2ade83f12920ac6fc92",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "id": "XINLI1997/DN-MOPD-Qwen3.5-9B-baseline-label",
+    "license": "apache-2.0",
+    "parameters": 9409813744,
+    "revision": "ab89a91fb3ed6ea0827de9e602b17199382b3168",
+    "weights": {
+      "model-00001-of-00004.safetensors": "f6864472b31b6c73664e6eb4fcca04bf7893d9da2728000997c8c88c4e1f5e7d",
+      "model-00002-of-00004.safetensors": "64f2fd30cef36e541d004ba9861072b0fea5f32b93051cf9645d59e858d90943",
+      "model-00003-of-00004.safetensors": "47041ff7a40f96544b60d3ca26d2a02f34e0f4b049d41a29463d8bb5b86e2c65",
+      "model-00004-of-00004.safetensors": "401eeb679d851b92fe2a55e40ba9a19bd09b028d48323a6ecbe9dd7f767eb124"
+    }
+  },
+  "q9_math": {
+    "card": "14e812ffe0087e65aac498e056757d5ec8aa218a419f74baae3ce5da783acf1d",
+    "files": {
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "config.json": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "model.safetensors.index.json": "1f571bd479b0fb9362e0fad1242275f234a92782b912f2ade83f12920ac6fc92",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "id": "XINLI1997/DN-MOPD-Qwen3.5-9B-teacher-math",
+    "license": "apache-2.0",
+    "parameters": 9409813744,
+    "revision": "9744ec8cb8ac739366c7f9a910993a4f5039b1ff",
+    "weights": {
+      "model-00001-of-00004.safetensors": "3b21fc88c670455e836ff312b5da4873b4d24aeffb373a2e8c4ae47be88cbe1c",
+      "model-00002-of-00004.safetensors": "e15c2e48a0717c902f38a11f6323d7601f21f0d7e7a3631f60535c1dfc704d4c",
+      "model-00003-of-00004.safetensors": "03ce3db5848c9ff6a91d8e3462fc4ff849ad6c22b6ec6d3aa73655b689bc01a5",
+      "model-00004-of-00004.safetensors": "42d6939df90bad3a6dbc54b3f064bd70e13217def6eddcf09fca701fbfa7fde8"
+    }
+  },
+  "q9_norm160": {
+    "card": "9a49587628908d081a63f491fa9252cbf4ecb7319883971f2a13725c15f48746",
+    "files": {
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "config.json": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "model.safetensors.index.json": "1f571bd479b0fb9362e0fad1242275f234a92782b912f2ade83f12920ac6fc92",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "id": "XINLI1997/DN-MOPD-Qwen3.5-9B-160updates",
+    "license": "apache-2.0",
+    "parameters": 9409813744,
+    "revision": "9e62cbb75beb85bd906cf6128a71d58b9e101f97",
+    "weights": {
+      "model-00001-of-00004.safetensors": "ba11f3cbd13034681da3f7ccebffefac54f7f0754721db4411ff7dc4cefe9323",
+      "model-00002-of-00004.safetensors": "bdda210c1de32352b88addc780df4cf89b7f3c7167f21cec1c271340a57a7411",
+      "model-00003-of-00004.safetensors": "ff2e7de20971067ca31f0ee08f03ff4740f2d0b4893b8044e31f41acd747e66a",
+      "model-00004-of-00004.safetensors": "2c5c726afe21e520c5b9fe12ebc817abbaef4102e6100bf20224f79f3d7f46cc"
+    }
+  },
+  "q9_norm80": {
+    "card": "70deb2151d0b8c3fcce971ec609793f4f77021a59f3598ba2070ca113f73559a",
+    "files": {
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "config.json": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "model.safetensors.index.json": "1f571bd479b0fb9362e0fad1242275f234a92782b912f2ade83f12920ac6fc92",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "id": "XINLI1997/DN-MOPD-Qwen3.5-9B",
+    "license": "apache-2.0",
+    "parameters": 9409813744,
+    "revision": "1a970a891ed63ff9b4d00dac9582527c3bbe0a80",
+    "weights": {
+      "model-00001-of-00004.safetensors": "a15e3e64aff53ca242ffd4881ca1402227e25dfa8d803f790f1012d38ed7e679",
+      "model-00002-of-00004.safetensors": "773af1f29f137a5a0581db8290d378e05463c9ccb2880cc8d838ad7efa3bb0ad",
+      "model-00003-of-00004.safetensors": "eaf17f42340c2a6b8c2f0442294cb0e496122e1314712b136abaa52cb3e0f1c2",
+      "model-00004-of-00004.safetensors": "8ed500258cbb4100a8a4918089912fc61f8e8fff7385daca8a1ae907e01a73c0"
+    }
+  }
+}

@@ -1,0 +1,97 @@
+topic	situation
+discrete	A reading club has 173 books. It puts seven in each box and keeps the books left over on a desk. How many full boxes can it pack?
+discrete	The front row has 14 seats. Each subsequent row has two more seats than the previous one. How many seats are there in the first nine rows?
+discrete	A loom starts with three blue threads and two red threads, in that order, and repeats this five-thread pattern. How many blue threads occur in the first 137 threads?
+discrete	A set of 11 towns is connected by one direct road between each pair of towns. How many roads are there?
+discrete	A class has nine candidates for three different offices. No one may hold more than one office. How many assignments of the offices are possible?
+discrete	A box contains four red, seven green and five blue counters. Without looking, how many must you draw without replacement to guarantee at least one green counter?
+discrete	A display uses the labels A through F and the digits 0 through 9. A tag consists of one letter and two different digits, in that order. How many tags are possible?
+discrete	A museum opens every fourth day, starting on day 2. A shuttle runs every sixth day, also starting on day 2. How many days through day 80 inclusive have both services?
+discrete	A baker has 60 plain rolls and 84 seeded rolls. Every bag must contain the same number of each kind as every other bag. What is the largest number of bags if all rolls are used?
+discrete	In a knockout tournament, every match eliminates exactly one team. How many matches are played before one team remains out of 47?
+discrete	A four-level directory tree starts with one root on level one. Each folder above the last level contains exactly three folders. How many folders are there in all?
+discrete	A robot moves on a square grid. Each step goes one unit right or up. How many shortest paths go from (0, 0) to (5, 3)?
+discrete	A printer numbers the pages of a booklet from 1 to 146. How many decimal digits appear in the page numbers altogether?
+discrete	A lighthouse flashes once every nine seconds, starting at time zero. How many flashes occur strictly after 20 seconds and no later than 107 seconds?
+discrete	A ticket machine accepts 5-unit and 2-unit tokens in unlimited numbers. What is the fewest tokens needed to pay exactly 43 units?
+discrete	Of 36 hikers, 21 carry a map, 19 carry a compass and 12 carry both. How many carry neither?
+discrete	A string of 17 beads has exactly three marked beads. The two end beads must be unmarked. How many choices are there for the marked positions if the ends of the string are distinguished?
+discrete	A puzzle begins with a strip of 53 squares. A move removes either four squares or seven squares. What is the fewest moves that can remove them all?
+discrete	Three buses arrive together at noon. Their periods are 10, 14 and 21 minutes. After how many minutes will they next arrive together?
+discrete	An art class has 24 identical tiles. Two sides of a rectangular array are positive whole numbers of tiles. How many different array shapes use all the tiles if rotations count as the same shape?
+discrete	A sign has six lights. Each light can be on or off, but no two adjacent lights may both be on. How many patterns are possible in a straight row?
+discrete	A game awards a point for each integer from 1 through 200 divisible by 6 or 10, counting a shared multiple only once. How many points are awarded?
+discrete	A relay team needs four runners. A roster has six junior and five senior runners. How many different teams contain exactly two of each, ignoring running order?
+discrete	An elevator starts at floor 3 and repeats the moves up four, down one, up two, down three. There are enough floors for every move. Which floor is it on after 23 moves?
+rates	A cart moves at 4 meters per second for 12 seconds and then at 7 meters per second for 9 seconds in the same direction. How far does it travel in meters?
+rates	Water enters a tank at 14 liters per minute while a leak drains 3 liters per minute. Starting with 27 liters, how many minutes pass before it contains 170 liters?
+rates	A bicycle wheel has a circumference of 2.1 meters. How many revolutions does it make over 840 meters without slipping?
+rates	A metronome is set to 96 beats per minute. How many seconds separate its first beat from its 49th beat?
+rates	An insulated 2 kilogram block absorbs 7200 joules. Its specific heat capacity is 450 joules per kilogram per degree Celsius. What is its temperature rise in degrees Celsius?
+rates	A train 155 meters long passes entirely through a 445 meter tunnel at a constant 20 meters per second. How many seconds pass between its front entering and its rear leaving?
+rates	A camera records 24 frames per second for 90 seconds. A time-lapse edit keeps one in every eight frames. How many frames does the edit contain?
+rates	A motor draws a constant 1.8 kilowatts of electrical power for 35 minutes. How many watt-hours does it consume?
+rates	An echo returns after 0.6 seconds. Sound travels at 340 meters per second in still air. How far away in meters is the reflecting wall along the sound path?
+rates	A cyclist starts from rest and accelerates uniformly at 1.5 meters per second squared for 8 seconds. How far does the cyclist travel in meters?
+rates	Two walkers start 950 meters apart and walk toward each other at 2 and 3 meters per second. How many seconds until they meet?
+rates	A machine takes 2 seconds to print each page and pauses for 7 seconds after each complete batch of 30 pages unless the order is finished. How many seconds does a 92-page order take?
+rates	At a constant speed, a boat travels 48 kilometers downstream in three hours. The current adds 4 kilometers per hour to its speed. How many hours would a 36 kilometer trip take in still water at the same engine setting?
+rates	A scale model uses 1 centimeter for every 25 meters. A route is 17.6 centimeters long on the model. How many meters long is the actual route?
+rates	A battery starts with 48 watt-hours and supplies a constant 6 watts. For how many minutes can it run before 12 watt-hours remain?
+rates	A conveyor moves at 0.75 meters per second. After how many seconds will a package move 18 meters if the belt pauses for a total of six seconds during the trip?
+rates	Two taps can fill the same empty tank in 18 and 36 minutes respectively. How many minutes will they take together if their rates stay constant?
+rates	A balloon rises 11 meters every 5 seconds for a minute, then falls 2 meters per second for 16 seconds. How many meters above its starting point is it?
+rates	A lamp converts 22 percent of its 75 watts of input to light. How many joules of light does it emit in 40 seconds?
+rates	A clock loses 45 seconds every 12 hours. If it begins at the correct time, how many minutes slow will it be after four days?
+rates	A scale reads 6 units with no load and 54 units for a 12 kilogram load. If the response is linear, what mass in kilograms gives a reading of 74 units?
+rates	An object floats with three fifths of its volume under the surface of a liquid of density 850 kilograms per cubic meter. Ignoring air buoyancy, what is the object's average density in the same units?
+rates	A spring extends by 6 centimeters under a force of 15 newtons. Within its linear range, how many centimeters will it extend under 35 newtons?
+rates	A train travels the first half of a route at 40 kilometers per hour and the other half at 60 kilometers per hour with no stops. What is its average speed in kilometers per hour?
+geometry	A rectangle measures 19 by 11 centimeters. A square with side 4 centimeters is cut from one corner. What is the remaining area in square centimeters?
+geometry	A right triangle has hypotenuse 25 meters and one leg of 7 meters. How long is its other leg in meters?
+geometry	A circular garden has a radius of 5 meters. A path around its outside has a uniform width of 2 meters. What is the area of the path in square meters divided by pi?
+geometry	A rectangular tank has an interior base measuring 40 by 25 centimeters. A fully submerged solid displaces 3000 cubic centimeters. How many centimeters does the water rise without overflowing?
+geometry	In the coordinate plane, what is the straight-line distance from the point (2, 5) to the point (14, 10)?
+geometry	A regular polygon has 15 sides. What is the size of one exterior turning angle in degrees?
+geometry	A rectangular crate has inside dimensions 48 by 36 by 24 centimeters. How many 6 centimeter cubes fill it exactly in aligned rows?
+geometry	A paper triangle has area 96 square centimeters. Its base is 24 centimeters long. How many centimeters high is the corresponding altitude?
+geometry	A photograph has width 18 and height 12 centimeters. It is enlarged without changing the aspect ratio. What height in centimeters corresponds to a width of 45 centimeters?
+geometry	A rectangular garden measures 23 by 15 meters. A fence goes around its perimeter except for two gates, each 3 meters wide. How many meters of fence are needed?
+geometry	A right circular cylinder has radius 4 and height 12 centimeters. What is its volume in cubic centimeters divided by pi?
+geometry	A regular hexagon is joined to a square along one full edge of each shape. Each edge is 5 centimeters long. If the shapes do not overlap, what is the perimeter of their union in centimeters?
+geometry	A triangular prism has a base area of 18 square meters and a perpendicular length of 7 meters. What is its volume in cubic meters?
+geometry	A clock's minute hand is 12 centimeters long. What is the distance traveled by its tip over 20 minutes in centimeters divided by pi?
+geometry	A square has a diagonal of length 10 centimeters. What is its area in square centimeters?
+geometry	A line passes through (3, 7) and (9, 25). What is its vertical coordinate when its horizontal coordinate is 14?
+geometry	A rectangular grid has 7 rows and 10 columns of unit squares. How many unit cells touch the outer boundary along at least one full side?
+geometry	A rectangular sheet is 30 centimeters wide and 40 centimeters long. Cut a square of side 3 centimeters from each corner and fold up the sides. What is the volume of the resulting open box in cubic centimeters?
+geometry	A figure and its scale copy have corresponding edge lengths of 8 and 20 centimeters. If the first figure has area 48 square centimeters, what is the copy's area in square centimeters?
+geometry	A trapezoid has parallel sides of 9 and 15 meters, separated by 6 meters. What is its area in square meters?
+geometry	A vertical pole 9 meters tall casts a shadow of 6 meters. At the same time on the same flat surface a tree casts a shadow of 14 meters. How tall is it in meters?
+geometry	A cube of side 6 units is painted on all faces and then cut into unit cubes. How many of the small cubes have exactly two painted faces?
+geometry	A rectangular plot has area 176 square meters. Its length is five meters more than its width. What is the width in meters?
+geometry	A sphere of radius 9 centimeters is divided into two hemispheres. What is the total area of the two newly exposed flat surfaces in square centimeters divided by pi?
+records	A temperature sensor records 12, 9, 14, 19, 11, 16 and 10 degrees. What is the median reading?
+records	An inventory starts at 26. The changes in order are −7, +15, −23, +19, −11 and −6. What is the lowest inventory after any of these changes?
+records	A runner's lap times are 81, 79, 84, 80 and 86 seconds. How many seconds shorter than the mean is the fastest lap?
+records	Over eight days a shop receives 3, 8, 10, 7, 12, 5, 15 and 6 orders. How many days have strictly more orders than the preceding day?
+records	A tide gauge records 2, 5, 8, 7, 3, 9, 6 and 4 units. How many readings are strictly between 3 and 8?
+records	Quiz scores of 60, 75, 90 and 95 count for 10, 20, 40 and 30 percent respectively. What is the weighted score?
+records	A club records 24 visits on Monday, 32 on Tuesday, 29 on Wednesday, 31 on Thursday and 34 on Friday. How many visits were there on average per weekday?
+records	A tracker's positions in order are 4, 10, 8, 17 and 11 meters on a straight line. It never reverses direction between consecutive readings. What total distance did it cover in meters?
+records	An artist used 18 grams of blue, 12 of red, 15 of yellow and 5 of white paint. What percent by mass was blue?
+records	A library recorded 11, 16, 8, 19, 9 and 14 loans in successive weeks. What is the largest total for three consecutive weeks?
+records	In a field survey, 16 out of 40 samples contain quartz. If six more samples are taken and all six contain quartz, how many of all the samples do not contain quartz?
+records	Sales in four shops were 18, 23, 17 and 26 units. After moving five recorded sales from the second shop to the first, what is the difference between the highest and lowest shop totals?
+records	A rain collector starts empty. Daily additions are 4, 7, 0, 2, 6 and 8 millimeters. On which day, counting the first as day 1, does the total first reach or exceed 17 millimeters?
+records	A dataset has entries 8, 16, 7, 16, 19, 8, 8 and 22. How many distinct values occur more than once?
+records	A word list gives the lengths 3, 7, 5, 8, 6, 7 and 2. What is the largest sum of the lengths of two neighboring words?
+records	A store sold 4 units at 15 dollars each and 6 units at 12 dollars each. What was the average price per unit in dollars?
+records	A laboratory recorded readings of 41, 42, 43, 39, 40 and 44. After adding two units to each of the first three readings, what is the new mean?
+records	A sequence starts with 2, 3 and 5. Each new term is the sum of the previous three. What is the eighth term, counting 2 as the first?
+records	A road has mileposts at positions 0, 7, 14, 23, 29 and 41. What is the longest gap between neighboring mileposts?
+records	A game awards 5 points for a win and 2 for a draw. Over 24 games a team has 13 wins and 6 draws. How many points does it earn if a loss is worth zero?
+records	The readings 6, 7, 7, 9, 10 and 15 have one occurrence of 7 removed. What is the median of the remaining readings?
+records	A count rises from 64 to 80 and then falls to 68. What is the final count as a percentage of the initial count?
+records	A monthly fee is 12 dollars plus 3 dollars for each visit after the first four. A customer pays 33 dollars in one month. How many visits did the customer make?
+records	Ten machines finish a job in 5, 9, 7, 12, 8, 6, 11, 10, 8 and 14 minutes respectively. If they start together and each handles a separate job of the same kind, how many jobs are complete by the end of minute 9?
