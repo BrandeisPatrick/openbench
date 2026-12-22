@@ -309,3 +309,33 @@ def test_bootstrap_always_uses_paired_items_for_both_channels():
     assert len(names) == 80
     for k, (_, draws) in enumerate(d.SUITES.values()):
         np.testing.assert_allclose(z[:, :, :, k], y[:, :, :, 0, k] / 100 + 1 / draws)
+
+
+def test_known_offset_constraints_and_ties():
+    from experiments.identify import calibration as c
+
+    lo, hi = c.valid_window([1.0, 1.75, 2.1, 2.9], [-1, 0, 0, 1])
+    assert lo == pytest.approx(1.6)
+    assert hi == pytest.approx(2.25)
+    shifts = np.array([-0.5001, -0.5, -0.49, 0, 0.5, 0.5001])
+    np.testing.assert_array_equal(c.classify(shifts), [-1, -2, 0, 0, -2, 1])
+
+
+def test_two_forms_of_seed_check_match():
+    from experiments.identify import access, calibration, limits
+
+    names, x = records.read_grades(d.RESULTS / records.RAW)
+    raw = predict.suite_means(x, boot=4)
+    lengths = limits.token_means(records.read_tokens(d.RESULTS / records.TOKENS, names), boot=4)
+    _, table, _ = calibration.run(names, raw, lengths)
+    cross = list(access.grade_results(names, limits.observations(names, raw, lengths)))
+    for case, key in [
+        ("companion", "companion"),
+        ("switch_up", "seed+1_01"),
+        ("switch_down", "seed+1_10"),
+    ]:
+        (r,) = [v for v in table if v["case"] == key and v["cap"] == 16384]
+        observations = [
+            hit for row, hit, _ in cross if row["task"] == "weight" and row["access"] == case
+        ]
+        assert r["estimate"] == sum(v[0] for v in observations)

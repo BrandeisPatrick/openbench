@@ -9,6 +9,7 @@ from pathlib import Path
 from . import (
     access,
     allocation,
+    calibration,
     companions,
     design,
     limits,
@@ -69,6 +70,7 @@ def run(folder):
         raise ValueError("Unexpected science check plan")
     sample = practical.sample(names, blocks)
     report, report_summary = science.evaluate()
+    bounds, panel_checks, single_domain = calibration.run(names, data, lengths)
     math_predictions, math_summary = transfer.math_checks(folder / transfer.MATH, names, data)
     print(
         "Verified",
@@ -82,6 +84,9 @@ def run(folder):
         "opening_summary.csv": list(predict.opening_summary(predictions)),
         "predictions.csv": guesses,
         "accuracy.csv": accuracy,
+        "offsets.csv": bounds,
+        "centering.csv": panel_checks,
+        "math_features.csv": single_domain,
         "science.csv": report,
         "science_summary.csv": report_summary,
         "stopping.csv": list(science.stopping(names, data)),

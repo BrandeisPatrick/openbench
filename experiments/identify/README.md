@@ -15,7 +15,7 @@ A model can gain accuracy because the training recipe changed, because the under
 | Subtract the difference between two companion students | 18 | 18 | 36 |
 | Use companions that switch from unit to adaptive weights | 1 | 9 | 10 |
 
-The companion students used the same recipe at both sizes, with early imitation of teacher answers. The last row deliberately violates that assumption with different students. All 36 comparisons reuse 18 training runs in the same Qwen3.5 study. They compare siblings, not sequential updates. Model size, starting checkpoint and teacher pool change together. Their separate effects remain unknown.
+The companion students used the same recipe at both sizes, with early imitation of teacher answers. The last row deliberately violates that assumption with different students. All 36 comparisons reuse 18 training runs in the same Qwen3.5 study. They compare separately trained models. Model size, starting checkpoint and teacher pool change together. Their separate effects remain unknown.
 
 ## What transferred?
 
@@ -28,6 +28,14 @@ The companion students used the same recipe at both sizes, with early imitation 
 
 These are exploratory offline analyses on previously seen measurements. Holding out all examples at a size or in a project prevents that group's labels entering the fit. It does not make the study prospectively blind. We have no validated rule for identifying a change in Claude's training. The checks do not isolate pretraining.
 
+## What the adjustment does
+
+Each size pair has one common offset for its twelve comparisons. The [allowable ranges](results/offsets.csv) use true labels after scoring. They are diagnostics, never fitting inputs. Within a size pair, all raw switch directions already rank in the correct order. Subtracting the companion changes where those groups fall relative to the decision thresholds.
+
+Post hoc [calibration checks](calibration.py) use the same measurements. They were added after seeing the primary results. At 16K, centering on eight other comparisons with the other two student seeds in a balanced panel also gives 36/36. This requires the other pairs and their balanced composition. With a single reference from the next training seed, stable unit and stable adaptive runs give 34 and 33 correct, compared with 10 and 11 when the reference itself switches. Both rotations are in [centering.csv](results/centering.csv).
+
+A stronger single-pair baseline uses just the proportion of AIME samples that hit the cap. It requires a labeled training size and no reference at the target sizes. This post hoc check gave [32/36 at 16K and 27/36 at 8K](results/math_features.csv). It uses 60 math questions and 64 responses per question. We did not establish that a companion is necessary.
+
 ## Reproduction
 
 Use Python 3.12 with the development dependencies from this repository. From its root run
@@ -38,7 +46,7 @@ uv run python -m experiments.identify
 uv run python -m pytest -q tests/test_identify.py
 ```
 
-The analysis reads only public numerical inputs, checks their hashes and compares freshly generated results with 33 committed tables. It never downloads model weights or queries a model. To save a separate copy use `uv run python -m experiments.identify --export /path/to/empty-folder`. The wider project verifier is `uv run python -m experiments --check`.
+The analysis reads only public numerical inputs, checks their hashes and compares freshly generated results with 36 committed tables. It never downloads model weights or queries a model. To save a separate copy use `uv run python -m experiments.identify --export /path/to/empty-folder`. The wider project verifier is `uv run python -m experiments --check`.
 
 For maintainers who hold the two private arrays of saved responses, a separate export command can regenerate the numeric inputs. It requires the unmodified [DN-MOPD checkout](https://github.com/LiXin97/DN-MOPD/tree/7a973203a765f6d54ec6e5457debd5015f90b667) at that revision, including the reproduction folder. The original OpenBench folders are named `evidence-routing-v1` and `dn-rewrite-v1`.
 
