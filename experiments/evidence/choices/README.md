@@ -13,13 +13,21 @@ uv run python -m experiments.evidence.choices.analyze
 On a prepared GPU with both original archives, reproduce the acquisition using the first command. Use the remaining commands for the local and public checks. Keep a separate checkout for new results.
 
 ```sh
-python -m experiments.evidence.choices.run --run
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m experiments.evidence.choices.run --run
 python -m experiments.evidence.choices.run --verify
 uv run python -m experiments.evidence.choices.analyze --export
 uv run python -m experiments.evidence.choices.analyze --write
 ```
 
+The first constrained 9B job was restarted before it saved any responses. The host exposed more CPU cores than the pod could use, and the worker had over 350 threads. We limited OpenMP and MKL to one thread from that job onward. The combined runner applies the limit to the entire constrained panel. The inference plan and request seeds are unchanged.
+
 We use the [vLLM sampling option](https://docs.vllm.ai/en/v0.22.0/api/vllm/sampling_params/) `allowed_token_ids` to permit exactly the three single-token labels. No logits are requested or recorded. We check that all outputs are one of these labels. The verifier matches each seed, input length and original record. During generation it also reconstructs the full prompt and token-ID hashes, using the server's presented token IDs on the selected prompts and the same tokenizer on excluded prompts. The response space and length differ by design.
+
+## Result and post hoc analysis
+
+On the 96 matched problems the 8B student’s score gap relative to mixed RL changed from −15.13 to −4.66 points. The change of +10.47 points had a paired 95% interval from +3.02 to +14.87. The direction still went against the original prediction. This subset does not repeat the decision rule.
+
+After inspecting the constrained results we repeated the existing [writing and reading decomposition](../drafts/protocol.md) under both interfaces. All four comparisons are in [roles.csv](results/roles.csv). The 8B student gained 15.10 points with its own draft under free responses and 0.43 when forced to choose. The reader contribution fell from +18.01 to +4.95 points. This comparison is exploratory. Recompute it with `uv run python -m experiments.evidence.choices.roles` or add `--write` after a fresh export.
 
 ## Paired outputs
 

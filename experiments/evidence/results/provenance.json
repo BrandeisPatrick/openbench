@@ -1,0 +1,793 @@
+{
+  "aggregates": {
+    "agreement.csv.gz": "79533b1061aa454cac44bd364d0daf7d631216bb6f90e8cf73879eb7383c27de",
+    "counts.csv.gz": "9aab49e4c138111f29a1214d32f996da86cad84c0dd4cc01a9d69f514a283c02"
+  },
+  "models": {
+    "ol_dpo": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "allenai/Olmo-3-7B-Instruct-DPO",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "fc92b164399ade34d613ead5b1b896ae2f0ebc4ab94a90e7da564ef476773d21",
+        "work": "47e522d67e66aece18dc5fd356e20bd92948108176ab8b8d0ea216816de5609e"
+      },
+      "revision": "b33130b7de49f0c2553b5c2b3bc8409ff3e627d1",
+      "sha256": "0720977a989aa0e0cf56cad4887e7b213404223319adb052a1d627f7ba3d81f2",
+      "template": "edbb35ef1219ad2273f716feed08f535a868e167be5b5518adc37ab2bcb8afe6",
+      "tokenizer": "7738a25c46a6043a0e2e605138851baa450269ce9d800af6ca9bf6192e45510c",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00003.safetensors": "bd41d0d49c4ecb22246b6c6b6432d1676c802ee73352ae2dcc4c9be04c900e06",
+        "model-00002-of-00003.safetensors": "2adebe0ef71958243770442b181ccf510ab555fdbba7681c9734a5641f16ceaa",
+        "model-00003-of-00003.safetensors": "e1f8543516719c9655d2d6669f933a46aca9fcf9bf47f7b5b517d44aa9354ef9"
+      }
+    },
+    "ol_rlvr": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "allenai/Olmo-3-7B-Instruct",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "fc92b164399ade34d613ead5b1b896ae2f0ebc4ab94a90e7da564ef476773d21",
+        "work": "47e522d67e66aece18dc5fd356e20bd92948108176ab8b8d0ea216816de5609e"
+      },
+      "revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
+      "sha256": "063cc9d8f35b70d77cdaa70b584c9fe8fc70f56c1a3712193c884fe5030ded4c",
+      "template": "f5186d42d99c8a0445d37fd8a6c7ccf07fe3e24a29ce622d8bd245da9507b12b",
+      "tokenizer": "7738a25c46a6043a0e2e605138851baa450269ce9d800af6ca9bf6192e45510c",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00003.safetensors": "e7bd4c8ba52177a815aee5929cb458a116a65799688d3e51402500a1cb77023c",
+        "model-00002-of-00003.safetensors": "ea92aa0499a2ca02400e5d87324009e172bdbfb9809f2ac501485d8224382328",
+        "model-00003-of-00003.safetensors": "d50f95e4f2ec5fc4fbce6217cbf54fd1d700928b05e5550c8ee08bf4ba948925"
+      }
+    },
+    "ol_sft": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "allenai/Olmo-3-7B-Instruct-SFT",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "fc92b164399ade34d613ead5b1b896ae2f0ebc4ab94a90e7da564ef476773d21",
+        "work": "47e522d67e66aece18dc5fd356e20bd92948108176ab8b8d0ea216816de5609e"
+      },
+      "revision": "e1452fc572d51966ff4aaeb25118b891eb93e549",
+      "sha256": "2141775532a186dbcf6c934e0e82cae2bcb73d5abbf56f7150c320c0e68decc8",
+      "template": "edbb35ef1219ad2273f716feed08f535a868e167be5b5518adc37ab2bcb8afe6",
+      "tokenizer": "32a022d09976d623e1ac47e7e89162a02e9ffdb65110b8fa4243a79bd215d297",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00003.safetensors": "49cd7d9a8a969beee963bf1c8426957554f1dadd2e1387d2236f22cbd09748fb",
+        "model-00002-of-00003.safetensors": "27cefb8d0a06efdcf505583c73651ef9ce42eef8cf35e5d6bd97cf639dd82b57",
+        "model-00003-of-00003.safetensors": "6575e1df5be1fcc08f40b29ca0f8dacf08ee93efc36974b17abfb41a6ae86710"
+      }
+    },
+    "q4_agent": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "Siye01/Qwen3-4B-Inst-Agent",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "2e98a07224c5dd6fb0aca8f5a73dddbd0a3ed4d14792740623d42479a69cff7a",
+        "work": "455fb558e26ed1dcbb8bb685df65e73fb4bf45a6bcc8602721afb3f70d253e56"
+      },
+      "revision": "481e42b406d508383e489fa7f9d447bbe46182cf",
+      "sha256": "d57c9faa30c4061cfe331c92afc459d3927c935ad7544a44e0c9dfee120c0eec",
+      "template": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+      "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00002.safetensors": "34ab6ce417d756f1a01f7cff833a457bfc123335671ea4153fa66abda1914d2f",
+        "model-00002-of-00002.safetensors": "6a4805f72f48c3c8cc31935b04086b9c84eaaf484b381950dfab4973aa1fbbe0"
+      }
+    },
+    "q4_code": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "Siye01/Qwen3-4B-Inst-Code",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "2e98a07224c5dd6fb0aca8f5a73dddbd0a3ed4d14792740623d42479a69cff7a",
+        "work": "455fb558e26ed1dcbb8bb685df65e73fb4bf45a6bcc8602721afb3f70d253e56"
+      },
+      "revision": "36d78e37ebbc9d6e26233491eeaf8e1dbff3e4a1",
+      "sha256": "61758ca7bdb798014efaae4b26ed4a9ba176f2fe7e80fe3802754fbe56862d9e",
+      "template": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+      "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00002.safetensors": "3c20dd662396d1757d3831a334a41e116ba355a2ceef413079f1f58ef3c29abc",
+        "model-00002-of-00002.safetensors": "56c93258e09074ddc27c44e0e6af04161510c3a0569238dc5a7c74e262079a67"
+      }
+    },
+    "q4_if": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "Siye01/Qwen3-4B-Inst-IF",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "2e98a07224c5dd6fb0aca8f5a73dddbd0a3ed4d14792740623d42479a69cff7a",
+        "work": "455fb558e26ed1dcbb8bb685df65e73fb4bf45a6bcc8602721afb3f70d253e56"
+      },
+      "revision": "254d420c6b4ae11a7ccbe5f6ef95c41a772d9b2c",
+      "sha256": "755a1feaf50e9479cafea25768fad02b11c1004fa14833f80d1803ed06e0a898",
+      "template": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+      "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00002.safetensors": "129bd96671dd6fecb854a0c2682a8810ce0c63a0649e1b6341d4d2703d2f6540",
+        "model-00002-of-00002.safetensors": "b5e672e13131270f76a71dd91f0cc5c859d0d005e5e439b034c72babb7dc518b"
+      }
+    },
+    "q4_math": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "Siye01/Qwen3-4B-Inst-Math",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "2e98a07224c5dd6fb0aca8f5a73dddbd0a3ed4d14792740623d42479a69cff7a",
+        "work": "455fb558e26ed1dcbb8bb685df65e73fb4bf45a6bcc8602721afb3f70d253e56"
+      },
+      "revision": "16285ef23881eb6afe2e7e04c29ea6b8b1c73382",
+      "sha256": "e32108c7e892bac732c8011c9c94ce989dce5d7759f4b9bc36695d24f002a9f8",
+      "template": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+      "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00002.safetensors": "65fe0871c559e4c9f3155a9e90c8f4d428a5ce0148da40bf2f4fb714bcb0316e",
+        "model-00002-of-00002.safetensors": "c0fb4e2b705b50156076ec43ef34e87012f3b3da00d748fcc58d1692c31fddff"
+      }
+    },
+    "q4_merge": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "Siye01/Qwen3-4B-Inst-Merge",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "2e98a07224c5dd6fb0aca8f5a73dddbd0a3ed4d14792740623d42479a69cff7a",
+        "work": "455fb558e26ed1dcbb8bb685df65e73fb4bf45a6bcc8602721afb3f70d253e56"
+      },
+      "revision": "3253439e014b7c0fca9ed3ca11e4f899e854f440",
+      "sha256": "4d50a3c9f8442c1701e3a1cc3bf1262ef27e1c218a5399721881b92a7e3d2568",
+      "template": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+      "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00002.safetensors": "9d89eb98da98fbbd363913b181b7694b2a261f80a30672f0ddcab299f45fdaca",
+        "model-00002-of-00002.safetensors": "f4878b37571d386ff235d42c9378f03f0ab48718016fc5744663e158d35d10bf"
+      }
+    },
+    "q4_mix": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "Siye01/Qwen3-4B-Inst-Mix",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "learn": "1923045fa61474108864c744b35bbaa0f299133a6db18921689559a53ef41a51",
+        "test": "2e98a07224c5dd6fb0aca8f5a73dddbd0a3ed4d14792740623d42479a69cff7a",
+        "work": "455fb558e26ed1dcbb8bb685df65e73fb4bf45a6bcc8602721afb3f70d253e56"
+      },
+      "revision": "88cec4c121782d8a3af0a806b28d3c12445d824e",
+      "sha256": "913843f562530a20000edc8b6a4fe21578fee683cef93c7e70e523a7401491e1",
+      "template": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+      "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00002.safetensors": "8a4d118b1557936c0d471836a13e7db6c40ada59d8e2eee14075744e64c29ece",
+        "model-00002-of-00002.safetensors": "2a7e2589ea729ee118729b7473dca739605163961d275f5dcd712ce3a9cf385a"
+      }
+    },
+    "q4_mopd": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "Siye01/Qwen3-4B-Inst-MOPD",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "learn": "1923045fa61474108864c744b35bbaa0f299133a6db18921689559a53ef41a51",
+        "test": "2e98a07224c5dd6fb0aca8f5a73dddbd0a3ed4d14792740623d42479a69cff7a",
+        "work": "455fb558e26ed1dcbb8bb685df65e73fb4bf45a6bcc8602721afb3f70d253e56"
+      },
+      "revision": "b61a9f00b77302b6e947af1215b7cb994b884c4a",
+      "sha256": "5a62a8b564553929ccb992a9cb8ac157304782478e0c2c3a06590b4a08a360ea",
+      "template": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+      "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00002.safetensors": "15f0fc164e2e407cf75c3776b40b7ab1a7d5152a9cc5b8245a482690f94f4868",
+        "model-00002-of-00002.safetensors": "48cf46a4c2cbb45a5da1780be3bc2389d04c4626ef88a8272478b74501a86ab4"
+      }
+    },
+    "q4_parent": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "2e98a07224c5dd6fb0aca8f5a73dddbd0a3ed4d14792740623d42479a69cff7a",
+        "work": "455fb558e26ed1dcbb8bb685df65e73fb4bf45a6bcc8602721afb3f70d253e56"
+      },
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "sha256": "a70b8ca2fc48cccaff1768552a7d191eeaff2bb29fceb6a25d73a5525a94d176",
+      "template": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+      "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00003.safetensors": "75311d91bb08cf0b882913da464a1e722a31fb44db35208663487efb7a3d8ed6",
+        "model-00002-of-00003.safetensors": "0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f48808d055dfba1",
+        "model-00003-of-00003.safetensors": "7dd39ccca5e4de123c74c14af44c9bf2eb75df33b4614382af0134528e060d5d"
+      }
+    },
+    "q4_science": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "Siye01/Qwen3-4B-Inst-Science",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "2e98a07224c5dd6fb0aca8f5a73dddbd0a3ed4d14792740623d42479a69cff7a",
+        "work": "455fb558e26ed1dcbb8bb685df65e73fb4bf45a6bcc8602721afb3f70d253e56"
+      },
+      "revision": "c1786c3da8ff4dc6015f649fa42ccbec2585841d",
+      "sha256": "72256d4a31a155c9ed16f8d1104680c8f304906d803147ffe07bbf91e305e141",
+      "template": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+      "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00002.safetensors": "43412e9896b5e6e6ed05a004b8d257e8671c720b89c37b8c14edfaac66ccd6a5",
+        "model-00002-of-00002.safetensors": "39c84a6dc1deeac2479d500c6e72bbebf410acbc6cb1ce7257034b9eb39b488f"
+      }
+    },
+    "q8_agent": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "Siye01/Qwen3-8B-NT-Agent",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "ff94a9faa90bad70d5e19f83595b3947db92bdfb8d6c446a804e4edecc7b1163",
+        "work": "960be7ea427dbbcf8951b4157167118b970992b5a8f0ac38dcc52dd5dabf3ded"
+      },
+      "revision": "53c5488e350a76b883770094800c629035ea1639",
+      "sha256": "234625016b4908f9e6f646f137c65290824a0c8cf7a6151873520d4aab76698a",
+      "template": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00004.safetensors": "4c0c1d6c8ea80204a35dbdc9ab8b4f9d7a7aad1867160236a889d9ca07042748",
+        "model-00002-of-00004.safetensors": "b50dcc0a3be44b6a2057fdacf04716c98c79481410693f971ff86b4832deb461",
+        "model-00003-of-00004.safetensors": "0c933ddca5ae732ba998ed662327450f92f56f09f2f89938a0cbb4fd38df10db",
+        "model-00004-of-00004.safetensors": "04ada597c59fde52c3143a981f7a601ff84fbb7c9abfc2baf7b816cb330b0cf3"
+      }
+    },
+    "q8_code": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "Siye01/Qwen3-8B-NT-Code",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "ff94a9faa90bad70d5e19f83595b3947db92bdfb8d6c446a804e4edecc7b1163",
+        "work": "960be7ea427dbbcf8951b4157167118b970992b5a8f0ac38dcc52dd5dabf3ded"
+      },
+      "revision": "1e7735af80016a6b5d5bc7601cdb73d29ce510cc",
+      "sha256": "fbf8c22d0d57027205a01365f591e7977706ee4811ebc086e3b7dd52f1e52ef0",
+      "template": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00004.safetensors": "f9cad4b7f64534f2e69adea6be011d95caec905b16c603c6a532f796726f233f",
+        "model-00002-of-00004.safetensors": "ad4d871bd62051db0568faf545413f2f52516cef44f69a99230ee6851d5db548",
+        "model-00003-of-00004.safetensors": "e9d008adce2e906521a10d9ee4235538049b9108a15bd18d34a5487da2e0a890",
+        "model-00004-of-00004.safetensors": "72716d19b6fe06559d79fe54dfb43f966f02a0a64bdbe10b20ad62086a41b332"
+      }
+    },
+    "q8_if": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "Siye01/Qwen3-8B-NT-IF",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "ff94a9faa90bad70d5e19f83595b3947db92bdfb8d6c446a804e4edecc7b1163",
+        "work": "960be7ea427dbbcf8951b4157167118b970992b5a8f0ac38dcc52dd5dabf3ded"
+      },
+      "revision": "943a1c9548bbfd91b1c339893dbcb30a2a18051a",
+      "sha256": "14bd29564b8bccffd3784f5abe5fa34d9d3d3fdfc100dabef77761ae94903eeb",
+      "template": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00004.safetensors": "b608b92d6c9a47d0a3c92bacaf5ac57e0d0896ab449e9c37c534f83b16f5341e",
+        "model-00002-of-00004.safetensors": "ef2a615e2697e05a907eb9434d1903700f9c06f82979e936e6e73ff3bd93115c",
+        "model-00003-of-00004.safetensors": "93e40933c09dff6251f4dbbf13508f2f3d95cbb36466a4325246f6c457572cc8",
+        "model-00004-of-00004.safetensors": "e45d5fa46e95651b315e369209389f01f6d5290797154d7f9cb0521b26bfecd2"
+      }
+    },
+    "q8_math": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "Siye01/Qwen3-8B-NT-Math",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "ff94a9faa90bad70d5e19f83595b3947db92bdfb8d6c446a804e4edecc7b1163",
+        "work": "960be7ea427dbbcf8951b4157167118b970992b5a8f0ac38dcc52dd5dabf3ded"
+      },
+      "revision": "4dfc1eab049d10e3ab0f562dd0936005e26243b7",
+      "sha256": "c5d2fbc6e47b29af39a9a74a41f7fb2bf15fd0be1c5e83170c3657b3f8571da9",
+      "template": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00004.safetensors": "c945f16c017bffbcc7f65b3197f6aed5d467b9d218c7a1a0732d835a6cac3375",
+        "model-00002-of-00004.safetensors": "645f2d22d9a3ebc9f85618ffb8fb1af8bb5b015785a55b3a022e6f3b493735b5",
+        "model-00003-of-00004.safetensors": "9ad1e6701ca4f5ef170abbd5c40d642b2bcb3c3c58416c60668fce7882910ffe",
+        "model-00004-of-00004.safetensors": "849711f8a12110570fa01f53754cf22485d1fee67bf2ee41907584f3aa42676f"
+      }
+    },
+    "q8_merge": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "Siye01/Qwen3-8B-NT-Merge",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "ff94a9faa90bad70d5e19f83595b3947db92bdfb8d6c446a804e4edecc7b1163",
+        "work": "960be7ea427dbbcf8951b4157167118b970992b5a8f0ac38dcc52dd5dabf3ded"
+      },
+      "revision": "8e87ee64032bae7cc9a23e3b79792bf85ff1d4bb",
+      "sha256": "db3012f112883ddb72cdd379940ae0b45060d9c1c1fd5824e86ab5f33516fba5",
+      "template": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00004.safetensors": "33519b8cdae26b1b98c969b40cda7f0726ba8c676f04336837044059242e5db8",
+        "model-00002-of-00004.safetensors": "4d41f0247705d0ae5345af823a091c5cf4b5ed40032f37ed99a29add4783f321",
+        "model-00003-of-00004.safetensors": "9986cc2e5760e59705b773139eb6e90fb610d1a3108b13b919d2c47c3686c130",
+        "model-00004-of-00004.safetensors": "51e594ea1ff6295e7f3972661319eaa6fd42b37f591302d7460ad809d88887c3"
+      }
+    },
+    "q8_mix": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "Siye01/Qwen3-8B-NT-Mix",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "ff94a9faa90bad70d5e19f83595b3947db92bdfb8d6c446a804e4edecc7b1163",
+        "work": "960be7ea427dbbcf8951b4157167118b970992b5a8f0ac38dcc52dd5dabf3ded"
+      },
+      "revision": "8547ab24a7ae4acb908dec18fd548e8b4c963066",
+      "sha256": "9f1ea9c8dfba0ee3f6773741b73cb1b77c2bb9b935927aed856ec880aace4f34",
+      "template": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00004.safetensors": "e9cda74e6fea9469e8aa9b0e2c7c4fb545f1f0c2856f57d6fbbd3315e5a79f0a",
+        "model-00002-of-00004.safetensors": "cf3a9307e169a773d739b132e442496feb839efbfdc10171d980d889bd54990a",
+        "model-00003-of-00004.safetensors": "1f7bcd970cb619429ef86d20c4d313520ffbafaaf6f474c29242eeac87429f39",
+        "model-00004-of-00004.safetensors": "ff9b78d615158d26c42b2906d16a8dd127b5fccc19149423c2d505ab64c3b31a"
+      }
+    },
+    "q8_mopd": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "Siye01/Qwen3-8B-NT-MOPD",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "ff94a9faa90bad70d5e19f83595b3947db92bdfb8d6c446a804e4edecc7b1163",
+        "work": "960be7ea427dbbcf8951b4157167118b970992b5a8f0ac38dcc52dd5dabf3ded"
+      },
+      "revision": "be298548e47ac771cad2d819a9a6cab15b47e1c2",
+      "sha256": "57e86a03f3efdd4906120f54542627f94047762b5b6b087c0c268bfcc9bc9777",
+      "template": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00004.safetensors": "54d80082851259717fcc4578b99d234d1ac0281c3f55e8708dd2c1855de455a1",
+        "model-00002-of-00004.safetensors": "bcff93ccd01ad8499be3eb4451ab97e6485672efce99d39d453db666e3a511dd",
+        "model-00003-of-00004.safetensors": "de87adca945f264bf0dd49c9a21da802f6b1a6d18007b64fd3221c1f20ac612f",
+        "model-00004-of-00004.safetensors": "d8dcd0fbd94e1b4fb1d6dc74717c4a988f842d823c4f0b81cb479e2836eeac45"
+      }
+    },
+    "q8_parent": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "Qwen/Qwen3-8B",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "ff94a9faa90bad70d5e19f83595b3947db92bdfb8d6c446a804e4edecc7b1163",
+        "work": "960be7ea427dbbcf8951b4157167118b970992b5a8f0ac38dcc52dd5dabf3ded"
+      },
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "sha256": "c7e1820334f176b54eb161f80d380a69a0df65cf14fa7171d036c0262007563a",
+      "template": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00005.safetensors": "31d6a825ae35f11fb85b195b4c42c146c051e446433125a215336abdf95cbf5f",
+        "model-00002-of-00005.safetensors": "5991236cea6fe21f3d43cab0f0e84448734fbbe0789816202989f2ddc9d18282",
+        "model-00003-of-00005.safetensors": "c5185c4794be2d8a9784d5753c9922db38df478ce11f9ed0b415b7304d896836",
+        "model-00004-of-00005.safetensors": "b5ee7de71fbf17db3d5704e0c8f2bc7d005ca9e1d7ca2aeb19827b0cfcaa917a",
+        "model-00005-of-00005.safetensors": "20c2d6366ab85c90786ccdd829cd2b9e7d30ef3b2ebbb998280e7e4014b542ff"
+      }
+    },
+    "q8_science": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "Siye01/Qwen3-8B-NT-Science",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "ff94a9faa90bad70d5e19f83595b3947db92bdfb8d6c446a804e4edecc7b1163",
+        "work": "960be7ea427dbbcf8951b4157167118b970992b5a8f0ac38dcc52dd5dabf3ded"
+      },
+      "revision": "4ccc74a9340f64a5f45706d183a1b67a3eb02d74",
+      "sha256": "50351d34d84a62e47fcfe8ee27d856e49cc5d571b1bc82f4aef6fcefaeb58b35",
+      "template": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00004.safetensors": "f7ea4de64946a0ae4fc9747926cc2b180e632bbb42022ee894949c3439590c5a",
+        "model-00002-of-00004.safetensors": "fef189dbe9a7e9d565f70692cd313af1623f89841b56bf5cf3b60cae39cea351",
+        "model-00003-of-00004.safetensors": "241d352d8141d7429ee7e405f8c63e132766869963d828e2dd5ed7f5a4b04e82",
+        "model-00004-of-00004.safetensors": "1b47ea69eac7797331c9f7033ac20829d93278a7b67d4fede4e4da4c40b41735"
+      }
+    },
+    "q9_mix": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "ngqtrung/M3OPD-MixRL-From-Base-9B",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "e5081b358921ec6dbf5617e0ea2890391c7fae3349b3e7a447f2f62b2595ff44",
+        "work": "10c3c23c5d180ee6343797e1e5e6874e903690566efac97d5a41e7891787072b"
+      },
+      "revision": "a6a3e195734df6866f46d957643eb7435a14e83e",
+      "sha256": "6e87926c3e0dc73341792ac7de20312d24c1a953e072d056d8ca179b87a4be47",
+      "template": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "tokenizer": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model.safetensors": "4434f560be09493309ee1036880e6e0110daffdd3b67ea4359a8a7fca5c10d06"
+      }
+    },
+    "q9_mopd": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "ngqtrung/M3OPD-MOPD-9B",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "e5081b358921ec6dbf5617e0ea2890391c7fae3349b3e7a447f2f62b2595ff44",
+        "work": "10c3c23c5d180ee6343797e1e5e6874e903690566efac97d5a41e7891787072b"
+      },
+      "revision": "5f94f99d8f426110fc20467e812106a8855c5e94",
+      "sha256": "6662506061067917e56a34754106461e1373bb725d13699463e631728cf356d8",
+      "template": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "tokenizer": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model.safetensors": "6c2a02fdaf8c5044c36e0dfbf7456895a07e00976b4a38bf89e7d77964f843ae"
+      }
+    },
+    "q9_parent": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "Qwen/Qwen3.5-9B",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "e5081b358921ec6dbf5617e0ea2890391c7fae3349b3e7a447f2f62b2595ff44",
+        "work": "10c3c23c5d180ee6343797e1e5e6874e903690566efac97d5a41e7891787072b"
+      },
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "sha256": "517e2f58beba01ceb35e41e1c78bb26f37830d3adefc68befc76a90af893fd86",
+      "template": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "tokenizer": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model.safetensors-00001-of-00004.safetensors": "db6f444b43d318c92f360a13a25561a6a65b10c0631b8ed305a426dbaa6c380e",
+        "model.safetensors-00002-of-00004.safetensors": "31c7d7e2dd5d207840b31cc59083c8f4c4718959149e0358c0364052bb9a0330",
+        "model.safetensors-00003-of-00004.safetensors": "7ec36ba3a4176a44c3c0876ad80c56a2f70c84bf008d82e9501df642f17dadec",
+        "model.safetensors-00004-of-00004.safetensors": "b62b0c4cd7e44edee103ee8f4fe225f246d5e768e07bfd5f25b63a8aa1fdd0c6"
+      }
+    },
+    "q9_percept": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "ngqtrung/M3OPD-Teacher-ImagePerception-9B",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "e5081b358921ec6dbf5617e0ea2890391c7fae3349b3e7a447f2f62b2595ff44",
+        "work": "10c3c23c5d180ee6343797e1e5e6874e903690566efac97d5a41e7891787072b"
+      },
+      "revision": "4f2877f096a65922846de5c2311f888890ab9dee",
+      "sha256": "88320720abe40f59ba4cd42cbf67d206192694b7e1d93676fa1d6470a18f63aa",
+      "template": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "tokenizer": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model.safetensors": "0468d2519558bef6c6bf48c5365cfd2efd7714cd64a5c20539afba785e296ed4"
+      }
+    },
+    "q9_stem": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "ngqtrung/M3OPD-Teacher-ImageSTEM-9B",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "e5081b358921ec6dbf5617e0ea2890391c7fae3349b3e7a447f2f62b2595ff44",
+        "work": "10c3c23c5d180ee6343797e1e5e6874e903690566efac97d5a41e7891787072b"
+      },
+      "revision": "14969ab6b4437832094a83c5bb25f7ac90681b56",
+      "sha256": "92adb8577b6d3c7df65f8be7548d4435c865b6bf2d73db6621a561e4597fc938",
+      "template": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "tokenizer": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model.safetensors": "c8ff31315b26eb51171f1ee248eba3bdd38365dfb6f733c6dbd2d012e7820405"
+      }
+    },
+    "q9_video": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "ngqtrung/M3OPD-Teacher-Video-9B",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "e5081b358921ec6dbf5617e0ea2890391c7fae3349b3e7a447f2f62b2595ff44",
+        "work": "10c3c23c5d180ee6343797e1e5e6874e903690566efac97d5a41e7891787072b"
+      },
+      "revision": "6a9c2558c4ccb074dae59217ef36a37524f61f2f",
+      "sha256": "43347684e2fa448d97564270a04a6cfb4e8b128eafc2cfa4c009c35d58695edd",
+      "template": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "tokenizer": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model.safetensors": "fe2b57eb2205601c0ce30800bef0826a6af469a72fc235310ccb9083dc706e73"
+      }
+    },
+    "sm_code": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "BytedTsinghua-SIA/Open-MOPD-SmolLM3-3B-RL-Code",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "3bdf8b5b1fe9e14c2b16ad27f1d06d5ea334ccf2b73818a50300a86c2e16ccc7",
+        "work": "da2615e4d6643b29c31c5c9aa4980fa8738ee94fb473b6d47555bed3da1b6405"
+      },
+      "revision": "e2ce9beec52381350edcdaefebfd08ea67c21b42",
+      "sha256": "6d3649bbb5476cfe57bd8400d4751c3b40f715cd87214260f8dcade695e122c5",
+      "template": "cff8df19903bed3739bdca371a74eebd8c44f308b4c165b2809c5c97cd69cf47",
+      "tokenizer": "ab4da6b2aa68247e9c0fa9b97fc7fcc796505038d01f7e144522a65ce0dbd2e5",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00002.safetensors": "2efde267ed92049a47b2aef12e8e35d56682c9ce9b7d1ca0b9dc86d657147b33",
+        "model-00002-of-00002.safetensors": "d86610e738e4a14c59ff7ed321e42a9bfb590da6a7c69fd93dd8837f4e1e301b"
+      }
+    },
+    "sm_if": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "BytedTsinghua-SIA/Open-MOPD-SmolLM3-3B-RL-IF",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "3bdf8b5b1fe9e14c2b16ad27f1d06d5ea334ccf2b73818a50300a86c2e16ccc7",
+        "work": "da2615e4d6643b29c31c5c9aa4980fa8738ee94fb473b6d47555bed3da1b6405"
+      },
+      "revision": "8948051a805883e2db988cae4522de3c29d1d112",
+      "sha256": "dd59219e1894045d01d0d97a2eec2682c312f2b8d077e45c6ddbc25021afe981",
+      "template": "cff8df19903bed3739bdca371a74eebd8c44f308b4c165b2809c5c97cd69cf47",
+      "tokenizer": "ab4da6b2aa68247e9c0fa9b97fc7fcc796505038d01f7e144522a65ce0dbd2e5",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00002.safetensors": "419342e9e4833496a02546266d6f309d9a27ecaa325dc232bf0ed1b320f73aa0",
+        "model-00002-of-00002.safetensors": "c1ed4f250043e0eb92801e01562ecc948106753f47340fa1c6ccdce5bf6e7a45"
+      }
+    },
+    "sm_math": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "BytedTsinghua-SIA/Open-MOPD-SmolLM3-3B-RL-Math",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "3bdf8b5b1fe9e14c2b16ad27f1d06d5ea334ccf2b73818a50300a86c2e16ccc7",
+        "work": "da2615e4d6643b29c31c5c9aa4980fa8738ee94fb473b6d47555bed3da1b6405"
+      },
+      "revision": "5e901bb626b69d711074d2832c41ce1aa4232da8",
+      "sha256": "a62dce37b38503d510df840c33fcd160b7d2ab910f8a25ba312f66efea1958f4",
+      "template": "cff8df19903bed3739bdca371a74eebd8c44f308b4c165b2809c5c97cd69cf47",
+      "tokenizer": "ab4da6b2aa68247e9c0fa9b97fc7fcc796505038d01f7e144522a65ce0dbd2e5",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00002.safetensors": "58a59f697a741fd6116a2a54113ff92296dd6664fd2ab9d9e5a320d6a7e962e6",
+        "model-00002-of-00002.safetensors": "3591afca018294909ede299f6f4b1b4ff10e9a5305e81b082b71fd2d5bc72b88"
+      }
+    },
+    "sm_merge": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "local/SmolLM3-task-arithmetic",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "3bdf8b5b1fe9e14c2b16ad27f1d06d5ea334ccf2b73818a50300a86c2e16ccc7",
+        "work": "da2615e4d6643b29c31c5c9aa4980fa8738ee94fb473b6d47555bed3da1b6405"
+      },
+      "revision": "a349eac828a588e3ed0acc970192f85df04d3fce237ee5fbf98fe0c64886ff9f",
+      "sha256": "6c10f9b87c6305461828b491c96a388b15498582fa71161f472b3bca0b1781a5",
+      "template": "cff8df19903bed3739bdca371a74eebd8c44f308b4c165b2809c5c97cd69cf47",
+      "tokenizer": "ab4da6b2aa68247e9c0fa9b97fc7fcc796505038d01f7e144522a65ce0dbd2e5",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00002.safetensors": "5dc0f078c8bfe87c1f38dd3ad91542641584c4c082666b0c59d55c9aa9353506",
+        "model-00002-of-00002.safetensors": "b733fabb916ccd32aa653f6636ee3de69746cefff155cc3d14041c53986569cc"
+      }
+    },
+    "sm_mopd": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "BytedTsinghua-SIA/Open-MOPD-SmolLM3-3B-Final",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "3bdf8b5b1fe9e14c2b16ad27f1d06d5ea334ccf2b73818a50300a86c2e16ccc7",
+        "work": "da2615e4d6643b29c31c5c9aa4980fa8738ee94fb473b6d47555bed3da1b6405"
+      },
+      "revision": "228a146a5d95f00136057347ac4810e6635061b6",
+      "sha256": "8114ff0b5aee8788142aaf1650b55e90ee15455981b1f46836a751ef3891f529",
+      "template": "cff8df19903bed3739bdca371a74eebd8c44f308b4c165b2809c5c97cd69cf47",
+      "tokenizer": "ab4da6b2aa68247e9c0fa9b97fc7fcc796505038d01f7e144522a65ce0dbd2e5",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00002.safetensors": "600b2761f601e75bdf1c5ca87190d41b912d52f7e1840747f5bbb1b702d9cfde",
+        "model-00002-of-00002.safetensors": "58d4889ed8004a7cc8632a32dc90fb6782fe2e6b6b57b5805bffd6ebea7ad80c"
+      }
+    },
+    "sm_parent": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "BytedTsinghua-SIA/Open-MOPD-SmolLM3-3B-MixSFT",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "3bdf8b5b1fe9e14c2b16ad27f1d06d5ea334ccf2b73818a50300a86c2e16ccc7",
+        "work": "da2615e4d6643b29c31c5c9aa4980fa8738ee94fb473b6d47555bed3da1b6405"
+      },
+      "revision": "c9e7bad031667828656ead188d7e8ea162c048a4",
+      "sha256": "8113c80c0b55fcb023e169867b94d7e83ca2abc2bc532f46a97e223d8c4e8b19",
+      "template": "cff8df19903bed3739bdca371a74eebd8c44f308b4c165b2809c5c97cd69cf47",
+      "tokenizer": "ab4da6b2aa68247e9c0fa9b97fc7fcc796505038d01f7e144522a65ce0dbd2e5",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model.safetensors": "b5d4c1d8ae80f5b9086ef460ff1b63746e729beea7571b769f438ebd1d29f1c3"
+      }
+    },
+    "tu_dpo": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "allenai/Llama-3.1-Tulu-3-8B-DPO",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "52477339f376adb8d9570786dbb6d6391d333fd14413062971e376bbf2a52d97",
+        "work": "cababb49f73362e2ef56c8a12c87c43492fa06a3f7a4ae6bd4cd16d11fe14ccc"
+      },
+      "revision": "a7beb67e33ffd01cc87ac3b46cadc1000985b8db",
+      "sha256": "99da41f189003549c69373662650ca0b37a90c0f882bfed4d52469ddb27df7a1",
+      "template": "ac7498a36a719da630e99d48e6ebc4409de85a77556c2b6159eeb735bcbd11df",
+      "tokenizer": "a62e4ccfd19daf6c53aeca2c0f4474cb7d784bf1ee999f0214715615f46c802c",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00004.safetensors": "85911f744f1dd50b8128227235d057a1aec6c8a1ed28e1458132aa56b719551d",
+        "model-00002-of-00004.safetensors": "35008429087b8fc07d435a125c28ec7943086ede173af6f31bcb7c9637fbcd2f",
+        "model-00003-of-00004.safetensors": "a7f29dca815d3dd4313f698fada334a339191d0db068f73ba15026380fd4d00d",
+        "model-00004-of-00004.safetensors": "439d2a7ebf23264fc1c7364877db7df25308f454f6188d949792a40307b9e5b6"
+      }
+    },
+    "tu_rlvr": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "allenai/Llama-3.1-Tulu-3-8B",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "52477339f376adb8d9570786dbb6d6391d333fd14413062971e376bbf2a52d97",
+        "work": "cababb49f73362e2ef56c8a12c87c43492fa06a3f7a4ae6bd4cd16d11fe14ccc"
+      },
+      "revision": "666943798adbde0b1aff34626007e26986a3c107",
+      "sha256": "607ecc6e068ae4bfe467bf23384f5ac42e68a72abf415682b80163a40902c5a9",
+      "template": "ac7498a36a719da630e99d48e6ebc4409de85a77556c2b6159eeb735bcbd11df",
+      "tokenizer": "a62e4ccfd19daf6c53aeca2c0f4474cb7d784bf1ee999f0214715615f46c802c",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00004.safetensors": "35095a6a3152adf68904ecdf3d1a65c5c82d9a7dbfa88211b23bafe3803e3d77",
+        "model-00002-of-00004.safetensors": "acadaf200a0fb050fefa2b6c6326e5ec72540af7116e3471bf8ff167d6434fa8",
+        "model-00003-of-00004.safetensors": "b867464111dcec4a232d8fc2dc5a09d697fcf1a7c189c5aecb2d615dcaa9296c",
+        "model-00004-of-00004.safetensors": "a8fea16fac17367b7de7dfd39bdabb4af72148f8b861b1cce95daacba5d9fb0e"
+      }
+    },
+    "tu_sft": {
+      "cuda": "13.0",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "model": "allenai/Llama-3.1-Tulu-3-8B-SFT",
+      "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd",
+      "renders": {
+        "test": "52477339f376adb8d9570786dbb6d6391d333fd14413062971e376bbf2a52d97",
+        "work": "cababb49f73362e2ef56c8a12c87c43492fa06a3f7a4ae6bd4cd16d11fe14ccc"
+      },
+      "revision": "f2a0b46b0cfda21003c6141b1ff837b7e165524d",
+      "sha256": "e0c58c1b8aca636b6b7dbed6612ed225fa27b1fe3a1d08740b6f682c9f735480",
+      "template": "ac7498a36a719da630e99d48e6ebc4409de85a77556c2b6159eeb735bcbd11df",
+      "tokenizer": "a62e4ccfd19daf6c53aeca2c0f4474cb7d784bf1ee999f0214715615f46c802c",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.9.0",
+      "vllm": "0.22.0",
+      "weights": {
+        "model-00001-of-00004.safetensors": "4680646a61179959e510768f54a49001cc80e150690d7968666fd9e9846b7c91",
+        "model-00002-of-00004.safetensors": "73a1f3f2ed3fe4d59341a70a742f907b53436b4778373baea181a0987a8dc177",
+        "model-00003-of-00004.safetensors": "b5d2b2699e77346d46969699db44eb09b1838a5f84fc4e42debe4f3157d76783",
+        "model-00004-of-00004.safetensors": "86f990281604ee9ab5897d7b2423ad50225b76bd041465c70ae4a3ef6b89abfe"
+      }
+    }
+  },
+  "n": 1085184,
+  "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd"
+}

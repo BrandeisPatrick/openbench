@@ -1,0 +1,12 @@
+{
+  "advance": false,
+  "candidate_comparisons": 10,
+  "candidate_wins": 0,
+  "direction_stable": true,
+  "false_alarms": 1,
+  "primary": false,
+  "reference_separates": false,
+  "reference_wins": 1,
+  "seed_anomalies": 0,
+  "stages_replicate": false
+}

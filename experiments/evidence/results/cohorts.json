@@ -1,0 +1,393 @@
+{
+  "all_comparisons": {
+    "ol": {
+      "certificate": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -54,
+              -232,
+              789
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 14594411
+          },
+          {
+            "contrast_numerators": [
+              86,
+              316,
+              -696
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 411093451
+          },
+          {
+            "contrast_numerators": [
+              482,
+              5946,
+              5142
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 20594492
+          }
+        ],
+        "responses_per_model": 27648,
+        "targets": [
+          {
+            "contrast_numerators": [
+              364,
+              918,
+              -969
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 261978771
+          },
+          {
+            "contrast_numerators": [
+              -276,
+              46,
+              462
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 184303583
+          }
+        ],
+        "weight_denominator": 446282354
+      },
+      "controls": 10,
+      "students": 10
+    },
+    "q4": {
+      "certificate": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -88,
+              -1622,
+              -414
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 35615449
+          },
+          {
+            "contrast_numerators": [
+              482,
+              5946,
+              5142
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 3092174
+          },
+          {
+            "contrast_numerators": [
+              16,
+              210,
+              267
+            ],
+            "left": "sm_merge",
+            "right": "sm_parent",
+            "weight_numerator": 104975684
+          },
+          {
+            "contrast_numerators": [
+              236,
+              1686,
+              -4122
+            ],
+            "left": "ol_dpo",
+            "right": "ol_sft",
+            "weight_numerator": 19169487
+          }
+        ],
+        "responses_per_model": 27648,
+        "targets": [
+          {
+            "contrast_numerators": [
+              28,
+              92,
+              -306
+            ],
+            "left": "sm_mopd",
+            "right": "sm_parent",
+            "weight_numerator": 162852794
+          }
+        ],
+        "weight_denominator": 162852794
+      },
+      "controls": 9,
+      "students": 7
+    },
+    "q8": {
+      "certificate": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -54,
+              -232,
+              789
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 8261474
+          },
+          {
+            "contrast_numerators": [
+              -32,
+              -654,
+              -492
+            ],
+            "left": "q9_parent",
+            "right": "q9_mix",
+            "weight_numerator": 1992123
+          },
+          {
+            "contrast_numerators": [
+              86,
+              316,
+              -696
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 8820244
+          },
+          {
+            "contrast_numerators": [
+              236,
+              1686,
+              -4122
+            ],
+            "left": "ol_dpo",
+            "right": "ol_sft",
+            "weight_numerator": 1372087
+          }
+        ],
+        "responses_per_model": 27648,
+        "targets": [
+          {
+            "contrast_numerators": [
+              28,
+              92,
+              -306
+            ],
+            "left": "sm_mopd",
+            "right": "sm_parent",
+            "weight_numerator": 20445928
+          }
+        ],
+        "weight_denominator": 20445928
+      },
+      "controls": 9,
+      "students": 7
+    },
+    "q9": {
+      "certificate": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -54,
+              -232,
+              789
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 18185584
+          },
+          {
+            "contrast_numerators": [
+              -88,
+              -1622,
+              -414
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 1992123
+          },
+          {
+            "contrast_numerators": [
+              86,
+              316,
+              -696
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 17653166
+          },
+          {
+            "contrast_numerators": [
+              236,
+              1686,
+              -4122
+            ],
+            "left": "ol_dpo",
+            "right": "ol_sft",
+            "weight_numerator": 3357791
+          }
+        ],
+        "responses_per_model": 27648,
+        "targets": [
+          {
+            "contrast_numerators": [
+              28,
+              92,
+              -306
+            ],
+            "left": "sm_mopd",
+            "right": "sm_parent",
+            "weight_numerator": 41188664
+          }
+        ],
+        "weight_denominator": 41188664
+      },
+      "controls": 11,
+      "students": 8
+    },
+    "sm": {
+      "certificate": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -54,
+              -232,
+              789
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 14594411
+          },
+          {
+            "contrast_numerators": [
+              86,
+              316,
+              -696
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 411093451
+          },
+          {
+            "contrast_numerators": [
+              482,
+              5946,
+              5142
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 20594492
+          }
+        ],
+        "responses_per_model": 27648,
+        "targets": [
+          {
+            "contrast_numerators": [
+              364,
+              918,
+              -969
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 261978771
+          },
+          {
+            "contrast_numerators": [
+              -276,
+              46,
+              462
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 184303583
+          }
+        ],
+        "weight_denominator": 446282354
+      },
+      "controls": 11,
+      "students": 8
+    },
+    "tu": {
+      "certificate": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -54,
+              -232,
+              789
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 18185584
+          },
+          {
+            "contrast_numerators": [
+              -88,
+              -1622,
+              -414
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 1992123
+          },
+          {
+            "contrast_numerators": [
+              86,
+              316,
+              -696
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 17653166
+          },
+          {
+            "contrast_numerators": [
+              236,
+              1686,
+              -4122
+            ],
+            "left": "ol_dpo",
+            "right": "ol_sft",
+            "weight_numerator": 3357791
+          }
+        ],
+        "responses_per_model": 27648,
+        "targets": [
+          {
+            "contrast_numerators": [
+              28,
+              92,
+              -306
+            ],
+            "left": "sm_mopd",
+            "right": "sm_parent",
+            "weight_numerator": 41188664
+          }
+        ],
+        "weight_denominator": 41188664
+      },
+      "controls": 10,
+      "students": 10
+    }
+  },
+  "mixed_baseline": {
+    "q4": {
+      "certificate": null,
+      "controls": 3,
+      "students": 2
+    },
+    "q8": {
+      "certificate": null,
+      "controls": 3,
+      "students": 2
+    },
+    "q9": {
+      "certificate": null,
+      "controls": 4,
+      "students": 2
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "provenance.json": "2b7b515d088bf3c3cb508015fbee9560aab18c3fdf00c0c56bbe5b7f5555f2c5",
+  "proxy_scores.csv.gz": "bca4228de17a30d8f84ba01c48952d27b9664ecaf5f4aefda4adcb9b0dbfd68b",
+  "reference_weights": {
+    "ol": {
+      "q4": 0.25,
+      "q8": 0.25,
+      "sm": 0.5
+    },
+    "q4": {
+      "sm": 1.0
+    },
+    "q8": {
+      "sm": 1.0
+    },
+    "q9": {
+      "q4": 0.25,
+      "q8": 0.25,
+      "sm": 0.5
+    },
+    "sm": {
+      "q4": 0.5,
+      "q8": 0.5
+    },
+    "tu": {
+      "q4": 0.25,
+      "q8": 0.25,
+      "sm": 0.5
+    }
+  }
+}

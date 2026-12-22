@@ -1,0 +1,20 @@
+{
+  "A": {
+    "all_eligible": true,
+    "control_passes": 1,
+    "controls": 7,
+    "general_lead": false,
+    "qwen8_vs_mixed": true,
+    "student_passes": 4,
+    "students": 8
+  },
+  "B": {
+    "all_eligible": true,
+    "control_passes": 6,
+    "controls": 12,
+    "general_lead": false,
+    "qwen8_vs_mixed": true,
+    "student_passes": 3,
+    "students": 10
+  }
+}

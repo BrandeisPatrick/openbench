@@ -292,23 +292,30 @@ def test_panel_order_and_process_isolation(monkeypatch, tmp_path, action):
 
     calls = []
     flag = "VLLM_WORKER_MULTIPROC_METHOD"
+    threads = ("OMP_NUM_THREADS", "MKL_NUM_THREADS")
 
     def capture(args, *, check, env):
         assert check
-        calls.append((args, None if env is None else env[flag]))
+        settings = env if env is not None else os.environ
+        calls.append((args, tuple(settings[k] for k in (flag, *threads))))
 
     monkeypatch.setenv(flag, "fork")
+    for key in threads:
+        monkeypatch.setenv(key, "8")
     extra = ([action] if action else []) + ["--out", str(tmp_path.resolve())]
     monkeypatch.setattr(sys, "argv", ["evidence", *extra])
     monkeypatch.setattr(launch.subprocess, "run", capture)
     launch.main()
+    original = ("fork", "8", "8")
     expected = [
         ([sys.executable, "-m", "experiments.evidence." + module, *extra], mode)
         for module, mode in (
-            ("run", "spawn" if action == "--run" else None),
-            ("drafts.run", None),
-            ("choices.run", None),
+            ("run", ("spawn", "8", "8") if action == "--run" else original),
+            ("drafts.run", original),
+            ("choices.run", ("fork", "1", "1") if action == "--run" else original),
+            ("routing.run", original),
+            ("budgets.run", original),
         )
     ]
     assert calls == expected
-    assert os.environ[flag] == "fork"
+    assert tuple(os.environ[k] for k in (flag, *threads)) == original

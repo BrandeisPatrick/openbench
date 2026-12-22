@@ -4,6 +4,12 @@
 
 On 96 existing problems, a writer produces a calculation with no options. A reader sees a verified answer or a calculation written for either the record shown or its alternative. The same drafts are shown to all readers in the group. We include every draft regardless of correctness, length or formatting. The writer and record assignment are hidden from the reader.
 
+## Findings
+
+None of the three student pairs or five controls met the [decision rule](results/screen.csv). The difference in influence, mixed RL minus student, was −3.30 points at 4B, −15.17 at 8B and +0.63 at 9B. At 8B, even with the verified answer supplied, only 84 of 1,152 mixed-RL responses and 374 of 1,152 student responses gave a valid choice. The [interface study](../choices/) repeats these trials with a one-token response constraint.
+
+The [role comparison](results/roles.csv) asks why a model benefits from reading its own draft. In Tülu 3, tracking rose 31.3 points at the preference step. Changing the writer while holding the reader fixed accounted for 25.5 points on average. Changing the reader accounted for 5.8. These are differences under supplied calculations.
+
 ## Verify the public results
 
 From the OpenBench root with Python 3.12 and NumPy, run

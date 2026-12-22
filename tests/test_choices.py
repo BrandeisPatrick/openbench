@@ -122,3 +122,26 @@ def test_moving_influence_and_score_have_opposite_comparison_order():
             "influence_high",
         ):
             assert row[key] == (0 if row["interface"] == "original" else 100)
+
+
+def test_posthoc_roles_keep_the_readers_and_writers_distinct():
+    from experiments.evidence.choices import roles
+
+    # All free answers track only the identity of the reader. All restricted answers
+    # track only the identity of the writer, with the same total own-draft change.
+    data = analyze.panels()
+    for first, second in statistics.PAIRS:
+        for name in (first, second):
+            matrix = data[name, "draft"]
+            for col, (writer, _) in enumerate(design.conditions(name[:2])):
+                for fact in (0, 1):
+                    old = fact if name == first else 1 - fact
+                    new = fact if writer == first else 1 - fact
+                    matrix[:, fact, col, old, new] = 24
+    records = roles.derive(data)
+    for r in records:
+        assert [r[k] for k in ["own", "reading", "writing"]] == {
+            "original": [200, 200, 0],
+            "restricted": [200, 0, 200],
+            "change": [0, -200, 200],
+        }[r["interface"]]

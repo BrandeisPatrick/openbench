@@ -1,0 +1,12 @@
+# How close must the reference project be?
+
+We ran this post hoc analysis after inspecting the [external substitutes](proxies.md). We keep the rewrite task and all target responses unchanged. Use the other Qwen3 size's specialist trio on each Qwen3 target. This comparison crosses 4B and 8B within a single project. The two starting checkpoints differ. There is no second size for SmolLM3. There are no new model queries. The references change in size, content and training, so the analysis cannot isolate a causal effect of model size.
+
+For all 15 original comparisons with teachers, estimate matched-project and size minus external-project effects on the rewrite agreement gap. For the 12 Qwen3 comparisons with a second size, also estimate the same-size minus other-size effect. Use paired 95% intervals over the same 48 situations, based on the original 10,000 within-topic draws. Compute an approximate simultaneous band for the 27 paired changes with the same maximum rule as in [the task analysis](actions.md). Treat the bands as descriptive. They omit selection across studies and variation from training new models.
+
+In each reference condition show both wording estimates and the ordinary interval. A positive marker uses the same rule as the proxy check, a positive two-sided lower endpoint and positive estimates on both wordings. It has no confirmatory interpretation. Compare the ordering across candidates as well. Substitutes may differ in how much their three specialists disagree, making raw magnitudes dependent on the reference set.
+
+From the project root use `uv run python -m experiments.evidence.routing.reference` for offline verification. A separate replication checkout with access to the private openings can regenerate the new inputs with `--export`, then the estimates with `--write`. The existing action and proxy aggregates are required.
+
+- `other_size.csv.gz` gives scores on the corresponding rewrite task for each candidate, external size, evaluation situation and instruction set in unscaled units. `reference_inputs.json` links the data. Each score compares the instruction specialist with the two other specialists.
+- `reference.csv` gives all comparisons and paired changes in points. Each line compares two checkpoints using both the group's own specialists and one alternative reference set. The paired change subtracts the result with the alternative reference set from the result with the group's own specialists.

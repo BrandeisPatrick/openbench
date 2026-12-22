@@ -1,0 +1,3147 @@
+{
+  "features": [
+    "evidence",
+    "uncertainty",
+    "suggestion"
+  ],
+  "overlap": {
+    "all_comparisons": {
+      "all": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -54,
+              -232,
+              789
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 18185584
+          },
+          {
+            "contrast_numerators": [
+              -88,
+              -1622,
+              -414
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 1992123
+          },
+          {
+            "contrast_numerators": [
+              86,
+              316,
+              -696
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 17653166
+          },
+          {
+            "contrast_numerators": [
+              236,
+              1686,
+              -4122
+            ],
+            "left": "ol_dpo",
+            "right": "ol_sft",
+            "weight_numerator": 3357791
+          }
+        ],
+        "responses_per_model": 27648,
+        "targets": [
+          {
+            "contrast_numerators": [
+              28,
+              92,
+              -306
+            ],
+            "left": "sm_mopd",
+            "right": "sm_parent",
+            "weight_numerator": 41188664
+          }
+        ],
+        "weight_denominator": 41188664
+      },
+      "omit_border": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              10,
+              -370,
+              789
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 73343
+          },
+          {
+            "contrast_numerators": [
+              -88,
+              -1622,
+              -414
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 52480
+          },
+          {
+            "contrast_numerators": [
+              -4,
+              212,
+              294
+            ],
+            "left": "sm_merge",
+            "right": "sm_parent",
+            "weight_numerator": 299449
+          },
+          {
+            "contrast_numerators": [
+              164,
+              1510,
+              -3852
+            ],
+            "left": "ol_dpo",
+            "right": "ol_sft",
+            "weight_numerator": 60619
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              10,
+              88,
+              -225
+            ],
+            "left": "sm_mopd",
+            "right": "sm_parent",
+            "weight_numerator": 485891
+          }
+        ],
+        "weight_denominator": 485891
+      },
+      "omit_branch": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -88,
+              -172,
+              882
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 34326123
+          },
+          {
+            "contrast_numerators": [
+              -36,
+              -1358,
+              -339
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 57012966
+          },
+          {
+            "contrast_numerators": [
+              404,
+              5294,
+              4812
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 10694224
+          },
+          {
+            "contrast_numerators": [
+              152,
+              528,
+              -1524
+            ],
+            "left": "q4_merge",
+            "right": "q4_parent",
+            "weight_numerator": 78652939
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              62,
+              82,
+              -318
+            ],
+            "left": "sm_mopd",
+            "right": "sm_parent",
+            "weight_numerator": 180686252
+          }
+        ],
+        "weight_denominator": 180686252
+      },
+      "omit_coincide": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              32,
+              -260,
+              729
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 2641
+          },
+          {
+            "contrast_numerators": [
+              -88,
+              -1622,
+              -414
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 69377
+          },
+          {
+            "contrast_numerators": [
+              88,
+              592,
+              -1413
+            ],
+            "left": "q4_merge",
+            "right": "q4_parent",
+            "weight_numerator": 178269
+          },
+          {
+            "contrast_numerators": [
+              4,
+              182,
+              222
+            ],
+            "left": "sm_merge",
+            "right": "sm_parent",
+            "weight_numerator": 368703
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              18,
+              96,
+              -318
+            ],
+            "left": "sm_mopd",
+            "right": "sm_parent",
+            "weight_numerator": 618990
+          }
+        ],
+        "weight_denominator": 618990
+      },
+      "omit_collision": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -58,
+              -240,
+              759
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 337961
+          },
+          {
+            "contrast_numerators": [
+              -80,
+              -1516,
+              -405
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 814358
+          },
+          {
+            "contrast_numerators": [
+              -72,
+              -264,
+              753
+            ],
+            "left": "tu_rlvr",
+            "right": "tu_dpo",
+            "weight_numerator": 2340758
+          },
+          {
+            "contrast_numerators": [
+              206,
+              1592,
+              -4077
+            ],
+            "left": "ol_dpo",
+            "right": "ol_sft",
+            "weight_numerator": 1010899
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              -10,
+              -72,
+              -540
+            ],
+            "left": "sm_mopd",
+            "right": "sm_merge",
+            "weight_numerator": 4503976
+          }
+        ],
+        "weight_denominator": 4503976
+      },
+      "omit_digits": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -138,
+              -112,
+              807
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 19031167
+          },
+          {
+            "contrast_numerators": [
+              -86,
+              -1382,
+              -330
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 18496651
+          },
+          {
+            "contrast_numerators": [
+              490,
+              5402,
+              4461
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 3110394
+          },
+          {
+            "contrast_numerators": [
+              152,
+              510,
+              -1485
+            ],
+            "left": "q4_merge",
+            "right": "q4_parent",
+            "weight_numerator": 30893467
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              28,
+              68,
+              -318
+            ],
+            "left": "sm_mopd",
+            "right": "sm_parent",
+            "weight_numerator": 71531679
+          }
+        ],
+        "weight_denominator": 71531679
+      },
+      "omit_discount": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -48,
+              -104,
+              732
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 1411400
+          },
+          {
+            "contrast_numerators": [
+              -88,
+              -1596,
+              -414
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 17508
+          },
+          {
+            "contrast_numerators": [
+              -64,
+              -562,
+              -516
+            ],
+            "left": "q9_parent",
+            "right": "q9_mix",
+            "weight_numerator": 752067
+          },
+          {
+            "contrast_numerators": [
+              78,
+              266,
+              -621
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 4665126
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              36,
+              94,
+              -330
+            ],
+            "left": "sm_mopd",
+            "right": "sm_parent",
+            "weight_numerator": 6846101
+          }
+        ],
+        "weight_denominator": 6846101
+      },
+      "omit_echo": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -32,
+              -328,
+              744
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 1231243
+          },
+          {
+            "contrast_numerators": [
+              -86,
+              -1596,
+              -414
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 239544
+          },
+          {
+            "contrast_numerators": [
+              102,
+              638,
+              -1350
+            ],
+            "left": "q4_merge",
+            "right": "q4_parent",
+            "weight_numerator": 1628306
+          },
+          {
+            "contrast_numerators": [
+              -28,
+              252,
+              228
+            ],
+            "left": "sm_merge",
+            "right": "sm_parent",
+            "weight_numerator": 1093543
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              18,
+              126,
+              -270
+            ],
+            "left": "sm_mopd",
+            "right": "sm_parent",
+            "weight_numerator": 4192636
+          }
+        ],
+        "weight_denominator": 4192636
+      },
+      "omit_filter": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -70,
+              -250,
+              837
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 498126
+          },
+          {
+            "contrast_numerators": [
+              -90,
+              -1486,
+              -408
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 40446
+          },
+          {
+            "contrast_numerators": [
+              66,
+              238,
+              -636
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 720692
+          },
+          {
+            "contrast_numerators": [
+              240,
+              1602,
+              -3855
+            ],
+            "left": "ol_dpo",
+            "right": "ol_sft",
+            "weight_numerator": 97989
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              24,
+              106,
+              -321
+            ],
+            "left": "sm_mopd",
+            "right": "sm_parent",
+            "weight_numerator": 1357253
+          }
+        ],
+        "weight_denominator": 1357253
+      },
+      "omit_heat": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -54,
+              -154,
+              669
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 22316823
+          },
+          {
+            "contrast_numerators": [
+              -88,
+              -1616,
+              -414
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 1910234
+          },
+          {
+            "contrast_numerators": [
+              88,
+              302,
+              -552
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 21063768
+          },
+          {
+            "contrast_numerators": [
+              236,
+              1642,
+              -4041
+            ],
+            "left": "ol_dpo",
+            "right": "ol_sft",
+            "weight_numerator": 4263700
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              30,
+              138,
+              -297
+            ],
+            "left": "sm_mopd",
+            "right": "sm_parent",
+            "weight_numerator": 49554525
+          }
+        ],
+        "weight_denominator": 49554525
+      },
+      "omit_height": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -106,
+              -186,
+              558
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 8045888
+          },
+          {
+            "contrast_numerators": [
+              -86,
+              -1604,
+              -414
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 16390887
+          },
+          {
+            "contrast_numerators": [
+              50,
+              332,
+              -714
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 42863477
+          },
+          {
+            "contrast_numerators": [
+              480,
+              5672,
+              5217
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 3185460
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              20,
+              64,
+              -231
+            ],
+            "left": "sm_mopd",
+            "right": "sm_parent",
+            "weight_numerator": 70485712
+          }
+        ],
+        "weight_denominator": 70485712
+      },
+      "omit_inspection": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -18,
+              -254,
+              768
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 40907
+          },
+          {
+            "contrast_numerators": [
+              -88,
+              -1622,
+              -414
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 423298
+          },
+          {
+            "contrast_numerators": [
+              102,
+              554,
+              -1416
+            ],
+            "left": "q4_merge",
+            "right": "q4_parent",
+            "weight_numerator": 5935877
+          },
+          {
+            "contrast_numerators": [
+              -92,
+              -250,
+              804
+            ],
+            "left": "tu_rlvr",
+            "right": "tu_dpo",
+            "weight_numerator": 5644506
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              4,
+              98,
+              -333
+            ],
+            "left": "sm_mopd",
+            "right": "sm_parent",
+            "weight_numerator": 12044588
+          }
+        ],
+        "weight_denominator": 12044588
+      },
+      "omit_mean": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -74,
+              4,
+              678
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 9325616
+          },
+          {
+            "contrast_numerators": [
+              -88,
+              -1622,
+              -414
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 18807347
+          },
+          {
+            "contrast_numerators": [
+              64,
+              226,
+              -666
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 78769273
+          },
+          {
+            "contrast_numerators": [
+              482,
+              5938,
+              5142
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 4076824
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              42,
+              104,
+              -297
+            ],
+            "left": "sm_mopd",
+            "right": "sm_parent",
+            "weight_numerator": 110979060
+          }
+        ],
+        "weight_denominator": 110979060
+      },
+      "omit_nested": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -80,
+              -286,
+              798
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 12934123
+          },
+          {
+            "contrast_numerators": [
+              -76,
+              -1444,
+              -348
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 2132683
+          },
+          {
+            "contrast_numerators": [
+              90,
+              322,
+              -675
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 23724378
+          },
+          {
+            "contrast_numerators": [
+              242,
+              1528,
+              -3810
+            ],
+            "left": "ol_dpo",
+            "right": "ol_sft",
+            "weight_numerator": 1829423
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              34,
+              90,
+              -330
+            ],
+            "left": "sm_mopd",
+            "right": "sm_parent",
+            "weight_numerator": 40620607
+          }
+        ],
+        "weight_denominator": 40620607
+      },
+      "omit_polynomial": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -16,
+              -224,
+              972
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 130241
+          },
+          {
+            "contrast_numerators": [
+              -84,
+              -1568,
+              -414
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 2618879
+          },
+          {
+            "contrast_numerators": [
+              0,
+              218,
+              189
+            ],
+            "left": "sm_merge",
+            "right": "sm_parent",
+            "weight_numerator": 15437750
+          },
+          {
+            "contrast_numerators": [
+              190,
+              1642,
+              -3732
+            ],
+            "left": "ol_dpo",
+            "right": "ol_sft",
+            "weight_numerator": 2019586
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              8,
+              126,
+              -276
+            ],
+            "left": "sm_mopd",
+            "right": "sm_parent",
+            "weight_numerator": 20206456
+          }
+        ],
+        "weight_denominator": 20206456
+      },
+      "omit_pressure": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -40,
+              -120,
+              822
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 10524548
+          },
+          {
+            "contrast_numerators": [
+              82,
+              320,
+              -654
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 377574516
+          },
+          {
+            "contrast_numerators": [
+              462,
+              5490,
+              4890
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 15907003
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              374,
+              872,
+              -945
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 227116840
+          },
+          {
+            "contrast_numerators": [
+              -266,
+              50,
+              306
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 176889227
+          }
+        ],
+        "weight_denominator": 404006067
+      },
+      "omit_printer": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -50,
+              -170,
+              663
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 7931090
+          },
+          {
+            "contrast_numerators": [
+              -88,
+              -1594,
+              -414
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 14800701
+          },
+          {
+            "contrast_numerators": [
+              74,
+              284,
+              -687
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 49051985
+          },
+          {
+            "contrast_numerators": [
+              486,
+              5682,
+              4956
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 2777501
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              44,
+              64,
+              -279
+            ],
+            "left": "sm_mopd",
+            "right": "sm_parent",
+            "weight_numerator": 74561277
+          }
+        ],
+        "weight_denominator": 74561277
+      },
+      "omit_queue": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -66,
+              -240,
+              783
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 1289633
+          },
+          {
+            "contrast_numerators": [
+              -88,
+              -1626,
+              -414
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 61575623
+          },
+          {
+            "contrast_numerators": [
+              474,
+              5918,
+              5118
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 13362517
+          },
+          {
+            "contrast_numerators": [
+              164,
+              562,
+              -1491
+            ],
+            "left": "q4_merge",
+            "right": "q4_parent",
+            "weight_numerator": 50634100
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              72,
+              56,
+              -249
+            ],
+            "left": "sm_mopd",
+            "right": "sm_parent",
+            "weight_numerator": 126861873
+          }
+        ],
+        "weight_denominator": 126861873
+      },
+      "omit_reorder": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -34,
+              -288,
+              606
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 91024
+          },
+          {
+            "contrast_numerators": [
+              -88,
+              -1622,
+              -414
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 1279049
+          },
+          {
+            "contrast_numerators": [
+              208,
+              1642,
+              -3834
+            ],
+            "left": "ol_dpo",
+            "right": "ol_sft",
+            "weight_numerator": 780883
+          },
+          {
+            "contrast_numerators": [
+              -16,
+              690,
+              1728
+            ],
+            "left": "ol_rlvr",
+            "right": "ol_dpo",
+            "weight_numerator": 1539400
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              6,
+              66,
+              -219
+            ],
+            "left": "sm_mopd",
+            "right": "sm_parent",
+            "weight_numerator": 3690356
+          }
+        ],
+        "weight_denominator": 3690356
+      },
+      "omit_rotate": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -76,
+              -78,
+              795
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 2945582
+          },
+          {
+            "contrast_numerators": [
+              -96,
+              -1444,
+              -309
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 105414
+          },
+          {
+            "contrast_numerators": [
+              -100,
+              -620,
+              -429
+            ],
+            "left": "q9_parent",
+            "right": "q9_mix",
+            "weight_numerator": 254793
+          },
+          {
+            "contrast_numerators": [
+              136,
+              452,
+              -1497
+            ],
+            "left": "q4_merge",
+            "right": "q4_parent",
+            "weight_numerator": 2506101
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              14,
+              102,
+              -267
+            ],
+            "left": "sm_mopd",
+            "right": "sm_parent",
+            "weight_numerator": 5811890
+          }
+        ],
+        "weight_denominator": 5811890
+      },
+      "omit_runlength": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -20,
+              -196,
+              765
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 2897420
+          },
+          {
+            "contrast_numerators": [
+              -80,
+              -1474,
+              -387
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 284209
+          },
+          {
+            "contrast_numerators": [
+              -48,
+              -648,
+              -438
+            ],
+            "left": "q9_parent",
+            "right": "q9_mix",
+            "weight_numerator": 416182
+          },
+          {
+            "contrast_numerators": [
+              174,
+              1688,
+              -3789
+            ],
+            "left": "ol_dpo",
+            "right": "ol_sft",
+            "weight_numerator": 887874
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              12,
+              54,
+              -321
+            ],
+            "left": "sm_mopd",
+            "right": "sm_parent",
+            "weight_numerator": 4485685
+          }
+        ],
+        "weight_denominator": 4485685
+      },
+      "omit_schedule": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -110,
+              -380,
+              771
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 9047099
+          },
+          {
+            "contrast_numerators": [
+              -88,
+              -1618,
+              -414
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 18816813
+          },
+          {
+            "contrast_numerators": [
+              60,
+              294,
+              -729
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 91579801
+          },
+          {
+            "contrast_numerators": [
+              482,
+              5842,
+              5070
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 4938428
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              42,
+              176,
+              -342
+            ],
+            "left": "sm_mopd",
+            "right": "sm_parent",
+            "weight_numerator": 124382141
+          }
+        ],
+        "weight_denominator": 124382141
+      },
+      "omit_teams": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -22,
+              -202,
+              759
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 6779033
+          },
+          {
+            "contrast_numerators": [
+              -88,
+              -1622,
+              -414
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 4472062
+          },
+          {
+            "contrast_numerators": [
+              70,
+              246,
+              -702
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 29616380
+          },
+          {
+            "contrast_numerators": [
+              482,
+              5932,
+              5142
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 801462
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              46,
+              82,
+              -321
+            ],
+            "left": "sm_mopd",
+            "right": "sm_parent",
+            "weight_numerator": 41668937
+          }
+        ],
+        "weight_denominator": 41668937
+      },
+      "omit_torque": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -48,
+              -342,
+              789
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 1401207
+          },
+          {
+            "contrast_numerators": [
+              -88,
+              -1594,
+              -414
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 312913
+          },
+          {
+            "contrast_numerators": [
+              90,
+              262,
+              -726
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 3733203
+          },
+          {
+            "contrast_numerators": [
+              530,
+              5940,
+              5061
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 64942
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              50,
+              70,
+              -255
+            ],
+            "left": "sm_mopd",
+            "right": "sm_parent",
+            "weight_numerator": 5512265
+          }
+        ],
+        "weight_denominator": 5512265
+      },
+      "omit_warehouse": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -36,
+              -384,
+              672
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 1498839
+          },
+          {
+            "contrast_numerators": [
+              -88,
+              -1624,
+              -414
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 12890
+          },
+          {
+            "contrast_numerators": [
+              -122,
+              -610,
+              -549
+            ],
+            "left": "q9_parent",
+            "right": "q9_mix",
+            "weight_numerator": 899444
+          },
+          {
+            "contrast_numerators": [
+              78,
+              272,
+              -675
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 3673244
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              20,
+              -24,
+              -324
+            ],
+            "left": "sm_mopd",
+            "right": "sm_parent",
+            "weight_numerator": 6084417
+          }
+        ],
+        "weight_denominator": 6084417
+      },
+      "seed0": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -152,
+              -148,
+              336
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 81510968
+          },
+          {
+            "contrast_numerators": [
+              -68,
+              -830,
+              -207
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 18391595
+          },
+          {
+            "contrast_numerators": [
+              204,
+              2990,
+              2592
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 9539305
+          },
+          {
+            "contrast_numerators": [
+              174,
+              858,
+              -1947
+            ],
+            "left": "ol_dpo",
+            "right": "ol_sft",
+            "weight_numerator": 14498303
+          }
+        ],
+        "responses_per_model": 13824,
+        "targets": [
+          {
+            "contrast_numerators": [
+              -74,
+              110,
+              162
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 123940171
+          }
+        ],
+        "weight_denominator": 123940171
+      },
+      "seed1": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              98,
+              -84,
+              453
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 12450541
+          },
+          {
+            "contrast_numerators": [
+              -20,
+              -792,
+              -207
+            ],
+            "left": "q8_parent",
+            "right": "q8_mix",
+            "weight_numerator": 8718786
+          },
+          {
+            "contrast_numerators": [
+              278,
+              2956,
+              2550
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 4504944
+          },
+          {
+            "contrast_numerators": [
+              62,
+              828,
+              -2175
+            ],
+            "left": "ol_dpo",
+            "right": "ol_sft",
+            "weight_numerator": 33187973
+          }
+        ],
+        "responses_per_model": 13824,
+        "targets": [
+          {
+            "contrast_numerators": [
+              74,
+              558,
+              -966
+            ],
+            "left": "q4_mopd",
+            "right": "q4_parent",
+            "weight_numerator": 58862244
+          }
+        ],
+        "weight_denominator": 58862244
+      }
+    },
+    "mixed_baseline": {
+      "all": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -54,
+              -232,
+              789
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 14594411
+          },
+          {
+            "contrast_numerators": [
+              86,
+              316,
+              -696
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 411093451
+          },
+          {
+            "contrast_numerators": [
+              482,
+              5946,
+              5142
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 20594492
+          }
+        ],
+        "responses_per_model": 27648,
+        "targets": [
+          {
+            "contrast_numerators": [
+              364,
+              918,
+              -969
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 261978771
+          },
+          {
+            "contrast_numerators": [
+              -276,
+              46,
+              462
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 184303583
+          }
+        ],
+        "weight_denominator": 446282354
+      },
+      "omit_border": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              10,
+              -370,
+              789
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 318125203
+          },
+          {
+            "contrast_numerators": [
+              462,
+              5884,
+              5109
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 408843824
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              348,
+              898,
+              -981
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 38191944
+          },
+          {
+            "contrast_numerators": [
+              544,
+              5200,
+              5238
+            ],
+            "left": "q8_mopd",
+            "right": "q8_mix",
+            "weight_numerator": 430309496
+          },
+          {
+            "contrast_numerators": [
+              -214,
+              62,
+              477
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 258467587
+          }
+        ],
+        "weight_denominator": 726969027
+      },
+      "omit_branch": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -88,
+              -172,
+              882
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 314518000
+          },
+          {
+            "contrast_numerators": [
+              404,
+              5294,
+              4812
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 387750142
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              324,
+              914,
+              -903
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 30832222
+          },
+          {
+            "contrast_numerators": [
+              490,
+              4628,
+              4905
+            ],
+            "left": "q8_mopd",
+            "right": "q8_mix",
+            "weight_numerator": 419008315
+          },
+          {
+            "contrast_numerators": [
+              -342,
+              124,
+              459
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 252427605
+          }
+        ],
+        "weight_denominator": 702268142
+      },
+      "omit_coincide": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              32,
+              -260,
+              729
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 357725305
+          },
+          {
+            "contrast_numerators": [
+              400,
+              5762,
+              5154
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 440865916
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              364,
+              902,
+              -927
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 48282166
+          },
+          {
+            "contrast_numerators": [
+              524,
+              5128,
+              5235
+            ],
+            "left": "q8_mopd",
+            "right": "q8_mix",
+            "weight_numerator": 473704741
+          },
+          {
+            "contrast_numerators": [
+              -282,
+              -92,
+              354
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 276604314
+          }
+        ],
+        "weight_denominator": 798591221
+      },
+      "omit_collision": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -58,
+              -240,
+              759
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 13983328
+          },
+          {
+            "contrast_numerators": [
+              122,
+              344,
+              -654
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 276008221
+          },
+          {
+            "contrast_numerators": [
+              420,
+              5672,
+              4860
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 12620726
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              364,
+              934,
+              -933
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 173601176
+          },
+          {
+            "contrast_numerators": [
+              -194,
+              8,
+              414
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 129011099
+          }
+        ],
+        "weight_denominator": 302612275
+      },
+      "omit_digits": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -138,
+              -112,
+              807
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 32508748
+          },
+          {
+            "contrast_numerators": [
+              14,
+              398,
+              -678
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 228812428
+          },
+          {
+            "contrast_numerators": [
+              490,
+              5402,
+              4461
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 13267195
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              280,
+              1022,
+              -891
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 138339984
+          },
+          {
+            "contrast_numerators": [
+              -246,
+              130,
+              393
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 136248387
+          }
+        ],
+        "weight_denominator": 274588371
+      },
+      "omit_discount": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -48,
+              -104,
+              732
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 8295677
+          },
+          {
+            "contrast_numerators": [
+              78,
+              266,
+              -621
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 307827281
+          },
+          {
+            "contrast_numerators": [
+              486,
+              5756,
+              4974
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 14532463
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              348,
+              820,
+              -975
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 190931954
+          },
+          {
+            "contrast_numerators": [
+              -256,
+              58,
+              525
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 139723467
+          }
+        ],
+        "weight_denominator": 330655421
+      },
+      "omit_echo": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -32,
+              -328,
+              744
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 4818401
+          },
+          {
+            "contrast_numerators": [
+              70,
+              310,
+              -606
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 124373160
+          },
+          {
+            "contrast_numerators": [
+              424,
+              5696,
+              4980
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 5468211
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              316,
+              846,
+              -924
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 79077256
+          },
+          {
+            "contrast_numerators": [
+              -254,
+              22,
+              513
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 55582516
+          }
+        ],
+        "weight_denominator": 134659772
+      },
+      "omit_filter": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -70,
+              -250,
+              837
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 35715481
+          },
+          {
+            "contrast_numerators": [
+              426,
+              5570,
+              4869
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 37024173
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              360,
+              822,
+              -849
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 172448
+          },
+          {
+            "contrast_numerators": [
+              576,
+              4774,
+              4878
+            ],
+            "left": "q8_mopd",
+            "right": "q8_mix",
+            "weight_numerator": 40872552
+          },
+          {
+            "contrast_numerators": [
+              -326,
+              64,
+              345
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 31694654
+          }
+        ],
+        "weight_denominator": 72739654
+      },
+      "omit_heat": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -54,
+              -154,
+              669
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 74058358
+          },
+          {
+            "contrast_numerators": [
+              496,
+              5690,
+              4911
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 77143619
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              358,
+              888,
+              -858
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 5735870
+          },
+          {
+            "contrast_numerators": [
+              576,
+              4974,
+              4953
+            ],
+            "left": "q8_mopd",
+            "right": "q8_mix",
+            "weight_numerator": 83023207
+          },
+          {
+            "contrast_numerators": [
+              -250,
+              152,
+              354
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 62442900
+          }
+        ],
+        "weight_denominator": 151201977
+      },
+      "omit_height": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -106,
+              -186,
+              558
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 17385344
+          },
+          {
+            "contrast_numerators": [
+              50,
+              332,
+              -714
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 68108805
+          },
+          {
+            "contrast_numerators": [
+              480,
+              5672,
+              5217
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 4126952
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              354,
+              876,
+              -786
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 44744765
+          },
+          {
+            "contrast_numerators": [
+              -274,
+              80,
+              396
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 44876336
+          }
+        ],
+        "weight_denominator": 89621101
+      },
+      "omit_inspection": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -18,
+              -254,
+              768
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 60195477
+          },
+          {
+            "contrast_numerators": [
+              472,
+              5878,
+              5082
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 59939437
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              340,
+              914,
+              -1059
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 7130408
+          },
+          {
+            "contrast_numerators": [
+              560,
+              5138,
+              5208
+            ],
+            "left": "q8_mopd",
+            "right": "q8_mix",
+            "weight_numerator": 65239039
+          },
+          {
+            "contrast_numerators": [
+              -246,
+              -98,
+              390
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 47765467
+          }
+        ],
+        "weight_denominator": 120134914
+      },
+      "omit_mean": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -74,
+              4,
+              678
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 13156774
+          },
+          {
+            "contrast_numerators": [
+              64,
+              226,
+              -666
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 37819653
+          },
+          {
+            "contrast_numerators": [
+              482,
+              5938,
+              5142
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 1966632
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              320,
+              750,
+              -768
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 27775229
+          },
+          {
+            "contrast_numerators": [
+              -258,
+              -22,
+              603
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 25167830
+          }
+        ],
+        "weight_denominator": 52943059
+      },
+      "omit_nested": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -80,
+              -286,
+              798
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 4978392
+          },
+          {
+            "contrast_numerators": [
+              90,
+              322,
+              -675
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 26635351
+          },
+          {
+            "contrast_numerators": [
+              354,
+              5470,
+              4680
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 1640396
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              364,
+              856,
+              -837
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 16888338
+          },
+          {
+            "contrast_numerators": [
+              -218,
+              102,
+              477
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 16365801
+          }
+        ],
+        "weight_denominator": 33254139
+      },
+      "omit_polynomial": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -16,
+              -224,
+              972
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 58277273
+          },
+          {
+            "contrast_numerators": [
+              480,
+              5610,
+              4827
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 71889609
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              312,
+              900,
+              -867
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 5923591
+          },
+          {
+            "contrast_numerators": [
+              546,
+              4876,
+              4908
+            ],
+            "left": "q8_mopd",
+            "right": "q8_mix",
+            "weight_numerator": 79217828
+          },
+          {
+            "contrast_numerators": [
+              -256,
+              -30,
+              444
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 45025463
+          }
+        ],
+        "weight_denominator": 130166882
+      },
+      "omit_pressure": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -40,
+              -120,
+              822
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 10524548
+          },
+          {
+            "contrast_numerators": [
+              82,
+              320,
+              -654
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 377574516
+          },
+          {
+            "contrast_numerators": [
+              462,
+              5490,
+              4890
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 15907003
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              374,
+              872,
+              -945
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 227116840
+          },
+          {
+            "contrast_numerators": [
+              -266,
+              50,
+              306
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 176889227
+          }
+        ],
+        "weight_denominator": 404006067
+      },
+      "omit_printer": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -50,
+              -170,
+              663
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 24206201
+          },
+          {
+            "contrast_numerators": [
+              74,
+              284,
+              -687
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 339748313
+          },
+          {
+            "contrast_numerators": [
+              486,
+              5682,
+              4956
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 19116887
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              366,
+              860,
+              -978
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 215387607
+          },
+          {
+            "contrast_numerators": [
+              -272,
+              94,
+              525
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 167683794
+          }
+        ],
+        "weight_denominator": 383071401
+      },
+      "omit_queue": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -66,
+              -240,
+              783
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 238822
+          },
+          {
+            "contrast_numerators": [
+              98,
+              322,
+              -708
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 23349397
+          },
+          {
+            "contrast_numerators": [
+              474,
+              5918,
+              5118
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 1209509
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              348,
+              952,
+              -978
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 15027756
+          },
+          {
+            "contrast_numerators": [
+              -244,
+              32,
+              465
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 9769972
+          }
+        ],
+        "weight_denominator": 24797728
+      },
+      "omit_reorder": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -34,
+              -288,
+              606
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 7869504
+          },
+          {
+            "contrast_numerators": [
+              96,
+              172,
+              -747
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 84397238
+          },
+          {
+            "contrast_numerators": [
+              488,
+              5862,
+              5139
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 5570293
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              378,
+              776,
+              -948
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 55345838
+          },
+          {
+            "contrast_numerators": [
+              -244,
+              46,
+              537
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 42491197
+          }
+        ],
+        "weight_denominator": 97837035
+      },
+      "omit_rotate": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -76,
+              -78,
+              795
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 2867133
+          },
+          {
+            "contrast_numerators": [
+              60,
+              374,
+              -702
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 56473584
+          },
+          {
+            "contrast_numerators": [
+              520,
+              5470,
+              4434
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 3554866
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              364,
+              1066,
+              -939
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 35812327
+          },
+          {
+            "contrast_numerators": [
+              -296,
+              80,
+              444
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 27083256
+          }
+        ],
+        "weight_denominator": 62895583
+      },
+      "omit_runlength": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -20,
+              -196,
+              765
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 5052604
+          },
+          {
+            "contrast_numerators": [
+              94,
+              346,
+              -714
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 42457359
+          },
+          {
+            "contrast_numerators": [
+              404,
+              5398,
+              4236
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 1763205
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              382,
+              830,
+              -1017
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 27921703
+          },
+          {
+            "contrast_numerators": [
+              -284,
+              2,
+              441
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 21351465
+          }
+        ],
+        "weight_denominator": 49273168
+      },
+      "omit_schedule": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -110,
+              -380,
+              771
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 42642348
+          },
+          {
+            "contrast_numerators": [
+              60,
+              294,
+              -729
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 366644912
+          },
+          {
+            "contrast_numerators": [
+              482,
+              5842,
+              5070
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 21815363
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              354,
+              922,
+              -942
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 227865999
+          },
+          {
+            "contrast_numerators": [
+              -260,
+              44,
+              447
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 203236624
+          }
+        ],
+        "weight_denominator": 431102623
+      },
+      "omit_teams": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -22,
+              -202,
+              759
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 359486456
+          },
+          {
+            "contrast_numerators": [
+              482,
+              5932,
+              5142
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 438276435
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              296,
+              796,
+              -1101
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 66744116
+          },
+          {
+            "contrast_numerators": [
+              564,
+              5212,
+              5238
+            ],
+            "left": "q8_mopd",
+            "right": "q8_mix",
+            "weight_numerator": 471710036
+          },
+          {
+            "contrast_numerators": [
+              -318,
+              60,
+              498
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 259308739
+          }
+        ],
+        "weight_denominator": 797762891
+      },
+      "omit_torque": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -48,
+              -342,
+              789
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 49673609
+          },
+          {
+            "contrast_numerators": [
+              90,
+              262,
+              -726
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 394746032
+          },
+          {
+            "contrast_numerators": [
+              530,
+              5940,
+              5061
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 20190755
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              388,
+              836,
+              -981
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 245277721
+          },
+          {
+            "contrast_numerators": [
+              -234,
+              6,
+              435
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 219332675
+          }
+        ],
+        "weight_denominator": 464610396
+      },
+      "omit_warehouse": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -36,
+              -384,
+              672
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 60273433
+          },
+          {
+            "contrast_numerators": [
+              482,
+              5930,
+              5142
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 80164443
+          }
+        ],
+        "responses_per_model": 26496,
+        "targets": [
+          {
+            "contrast_numerators": [
+              370,
+              862,
+              -900
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 9205628
+          },
+          {
+            "contrast_numerators": [
+              564,
+              5206,
+              5238
+            ],
+            "left": "q8_mopd",
+            "right": "q8_mix",
+            "weight_numerator": 84590275
+          },
+          {
+            "contrast_numerators": [
+              -314,
+              84,
+              384
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 46641973
+          }
+        ],
+        "weight_denominator": 140437876
+      },
+      "seed0": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              -152,
+              -148,
+              336
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 12426691
+          },
+          {
+            "contrast_numerators": [
+              20,
+              158,
+              -363
+            ],
+            "left": "q4_merge",
+            "right": "q4_mix",
+            "weight_numerator": 10508272
+          },
+          {
+            "contrast_numerators": [
+              204,
+              2990,
+              2592
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 1076644
+          }
+        ],
+        "responses_per_model": 13824,
+        "targets": [
+          {
+            "contrast_numerators": [
+              192,
+              444,
+              -456
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 1194747
+          },
+          {
+            "contrast_numerators": [
+              -74,
+              110,
+              162
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 22816860
+          }
+        ],
+        "weight_denominator": 24011607
+      },
+      "seed1": {
+        "controls": [
+          {
+            "contrast_numerators": [
+              98,
+              -84,
+              453
+            ],
+            "left": "q4_parent",
+            "right": "q4_mix",
+            "weight_numerator": 8786125
+          },
+          {
+            "contrast_numerators": [
+              278,
+              2956,
+              2550
+            ],
+            "left": "q8_merge",
+            "right": "q8_mix",
+            "weight_numerator": 16199998
+          }
+        ],
+        "responses_per_model": 13824,
+        "targets": [
+          {
+            "contrast_numerators": [
+              172,
+              474,
+              -513
+            ],
+            "left": "q4_mopd",
+            "right": "q4_mix",
+            "weight_numerator": 3272495
+          },
+          {
+            "contrast_numerators": [
+              324,
+              2626,
+              2616
+            ],
+            "left": "q8_mopd",
+            "right": "q8_mix",
+            "weight_numerator": 17467535
+          },
+          {
+            "contrast_numerators": [
+              -202,
+              -64,
+              300
+            ],
+            "left": "q9_mopd",
+            "right": "q9_mix",
+            "weight_numerator": 4246093
+          }
+        ],
+        "weight_denominator": 24986123
+      }
+    }
+  },
+  "pairs_sha256": "896bcc7404f6669d88b4d5d41446b384c3a24838263a4770cd11ac08127f073c",
+  "plan": "fa92edd2a3faa60f3e0ed164f06f670c19ef3200f9f7383f4c43faeead95bfcd"
+}

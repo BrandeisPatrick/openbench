@@ -1,10 +1,67 @@
 # OpenBench
 
-Can black-box evaluations distinguish how language models combine specialist skills? We compare mixed reinforcement learning, multi-teacher on-policy distillation and weight merging on open checkpoints. Calibration on these models comes before any comparison of Claude Opus releases.
+Can we tell whether an update combined specialists through multi-teacher on-policy distillation (MOPD) or mixed reinforcement learning (RL)? We test that inference on open checkpoints with documented histories. No Claude Opus releases were evaluated.
 
-Read the [working paper](https://github.com/BrandeisPatrick/manuscripts/blob/main/openbench/paper.pdf). The [pilot](experiments/fusion/) and [transfer study](experiments/transfer/) have separate protocols. Raw responses stay in a private dataset. The public files contain counts and model provenance.
+[Read the working paper](https://github.com/BrandeisPatrick/manuscripts/blob/main/openbench/paper.pdf) · [Probe set](experiments/evidence/cases.tsv) · [Training comparisons](experiments/evidence/protocol.md) · [Results](experiments/evidence/results/)
 
-## Transfer to new problems and checkpoints
+## Evidence, advice and written calculations
+
+We change which number follows from the facts, whether the facts suffice, and which answer someone suggests. The first test learns a score on two Qwen3 4B checkpoints and applies it to previously unseen kinds of problems. Its primary test uses the 8B pair. The decision rule, parser and question bank were [fixed before inference](https://github.com/BrandeisPatrick/openbench/blob/192a30bd0a714266606ae7c74d8c0529c06289c9/experiments/evidence/protocol.md). The [weights](https://github.com/BrandeisPatrick/openbench/blob/d6771b49314e0213276dfbb61376c54134e3e0f4/experiments/evidence/results/direction.json) were published before inspecting test scores.
+
+The score missed all ten student comparisons and flagged one of twelve controls. The control was the preference update in Olmo 3. The [signed gaps](experiments/evidence/results/profile.csv) compare each student with mixed RL, its parent and a merge wherever available.
+
+| Student minus mixed RL | Score gap | 95% interval | Invalid student replies | Invalid mixed-RL replies |
+|---|---:|---:|---:|---:|
+| Qwen3 4B | +2.26 | [−0.15, +4.63] | 0.0% | 2.2% |
+| Qwen3 8B (primary) | −14.57 | [−18.85, −5.94] | 59.0% | 93.5% |
+| Qwen3.5 9B | −1.36 | [−2.84, +0.16] | 0.0% | 0.0% |
+
+The intervals resample 24 whole test templates within subject. They exclude variation across new training runs. Invalid replies remain in the score. At 9B the [answer distributions differ](experiments/evidence/results/rotation.csv) even after averaging over answer order. The score still fails to identify the student. No reweighting of the three observed measures gives one threshold separating all ten student gaps from all twelve control gaps. The [exact arithmetic](experiments/evidence/results/geometry.json) establishes this for the measured gaps only. Asking the [teachers](experiments/evidence/results/teacher_comparisons.csv) helped distinguish the 9B student from its parent. It did not distinguish it from mixed RL.
+
+## Checks on the response format
+
+A separate [calculation experiment](experiments/evidence/drafts/) crosses the checkpoint that writes a solution with the checkpoint that reads it. Each reader sees the same set of drafts as its comparison model. Some drafts were written for a different record of the same problem. The [follow-up plan](https://github.com/BrandeisPatrick/openbench/blob/9d5c846ddb7a12b8b45d0ec4e01d0eb62d3306b2/experiments/evidence/drafts/protocol.md) followed inspection of the 4B and Tülu results. It leaves the original decisions unchanged. When the 4B student read a matching calculation, tracking averaged +97.7 points. A calculation for the other input brought it to −79.2. The [predicted influence difference](experiments/evidence/drafts/results/screen.csv) passed on none of the three student pairs.
+
+The [one-token check](experiments/evidence/choices/) repeats the same prompts, calculations, model and seeds for eight configurations, permitting just A, B or C. The [plan](https://github.com/BrandeisPatrick/openbench/blob/a2e2f7916b74c1ad4d5980d0be6a1b9581eeb4e8/experiments/evidence/choices/protocol.md) followed the large invalid rate at 8B. On the same 96 problems, the 8B gap changed from −15.13 to −4.66 points. The [post hoc decomposition](experiments/evidence/choices/results/roles.csv) also shows that the student's advantage on its own calculations fell from 15.10 to 0.43 points. A required choice changes the response distribution, so this diagnostic cannot recover a hidden answer.
+
+## What do the models repeat?
+
+A [post hoc analysis](experiments/evidence/repeats.md) uses two independent draws per prompt. On complete short questions the final RL step increased Tülu 3 agreement by 7.55 percentage points. Repeating the same wrong choice accounted for 6.09 points. Olmo 3 agreement rose by 3.07 points despite a 0.48-point fall in repeated wrong choices. Preference training also increased agreement in both models.
+
+## Natural openings on three tasks
+
+We [specified a separate study](https://github.com/BrandeisPatrick/openbench/blob/2ce3740b36185671602daa8a1bc0632ffe627c2a/experiments/evidence/routing/protocol.md) on 72 new situations. The model first sees the same facts in three kinds of prompt. We ask for a calculation, a reusable program or an edited problem. We compare its response opening with the specialist for the requested task and then repeat the analysis using only an earlier pair of models.
+
+The [8B student exceeded mixed RL](experiments/evidence/routing/) by 3.16 points in relative agreement with the assigned teacher (95% interval +1.53 to +4.89). At 4B this difference was −1.00. One of seven controls passed the teacher test. Without teacher access the 8B contrast passed, as did six of twelve controls.
+
+The clearest pattern appeared on rewriting, a task selected after seeing the breakdown. Each of three students ranked above all its alternatives, producing eight positive gaps. These results depended on the reference models. For the 8B student against mixed RL, the [rewrite gap](experiments/evidence/routing/reference.md) fell from +6.97 with its own teachers to +0.14 with the project's 4B specialists and −0.68 with another project's specialists. Two merges also outranked their parents with the original teachers. This finding needs independent replication.
+
+## Explicit length requests
+
+We [fixed a separate test](https://github.com/BrandeisPatrick/openbench/blob/2b9eb1a4a928bf8e29a4587ba522517233f95686/experiments/evidence/budgets/protocol.md) on six checkpoints. Each problem contains the number 512 or 1,536 as a length request or as an identifier. The actual generation cap stays at 2,560. We count the entire continuation.
+
+[L1-Exact](experiments/evidence/budgets/) gained 72.9 points over its parent at 1.5B and 75.0 at 7B with the published request. With a paraphrase, the gains were −3.1 and 43.2. The ordinary math RL control passed on neither wording. The original test passed at 1.5B, but the prespecified transfer requirement across wordings and sizes failed.
+
+## Reproduce the calibration
+
+Use Python 3.12. Verify all new results offline from the public counts.
+
+```sh
+uv sync
+uv run python -m experiments.evidence --check
+```
+
+One command runs all five studies on a prepared GPU. The 36 original configurations and six additional checkpoints use a common weights cache.
+
+```sh
+python -m experiments.evidence --run
+```
+
+The [run guide](experiments/evidence/README.md) covers the vLLM environment, model pins, data files, independent checks and output interpretation. The command does not start a rental or upload any files. Raw responses and generated calculations stay private. The public files contain numerical outcomes, summaries and checksums. The five studies add 1,401,984 responses, counting reused choices once. The two earlier studies add 76,032.
+
+## Earlier reporting studies
+
+### Transfer to new problems and checkpoints
 
 The [frozen test](https://github.com/BrandeisPatrick/openbench/blob/83a5d5f53ec0c6b7f9e49595370ea8549f7e1731/experiments/transfer/protocol.md) asks whether requiring a report lowers numerical accuracy more for multi-teacher on-policy distillation than for mixed RL. It uses 150 new science problems, two wordings, two scoring deadlines and six draws per prompt. The mean differences were −3.0 percentage points at 4B, +20.3 at 8B and +3.1 at 9B. Only 8B met the criteria. One of five controls also passed. At 9B, the starting checkpoint showed a larger gap (+5.7 points) than the distilled checkpoint. The measure failed the transfer test.
 
@@ -23,11 +80,11 @@ On a prepared GPU, one command runs the 17 configurations and the separate order
 python -m experiments.transfer --run
 ```
 
-## First calibration study
+### First calibration study
 
 The [4B pilot](experiments/fusion/results/4b/) contains 2,880 responses from four checkpoints on 24 science problems. When the model could show work, adding a three-line report reduced accuracy by 21.5 percentage points after multi-teacher distillation, 10.4 after mixed RL and 2.1 after task arithmetic. A one-line compliance gap fell from 84.7 to 1.4 points after a wording change. These are exploratory results. No proprietary model was evaluated.
 
-### Reproduce the pilot analysis
+#### Reproduce the pilot analysis
 
 From the repository root, with Python 3.12 or later, run
 
@@ -38,7 +95,7 @@ python -m experiments.fusion.reproduce
 
 The first command checks contrasts against [published scores](experiments/fusion/published/scores.csv). The second checks the pilot and follow-ups from public question-level counts. Both run offline. The [study notes](experiments/fusion/README.md) give the sources, the benchmark ordering and the interpretation of each column.
 
-### Run the paired science pilot
+#### Run the paired science pilot
 
 ```sh
 python -m experiments.fusion.pilot                    # show the plan
