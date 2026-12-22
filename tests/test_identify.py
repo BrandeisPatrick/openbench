@@ -339,3 +339,41 @@ def test_two_forms_of_seed_check_match():
             hit for row, hit, _ in cross if row["task"] == "weight" and row["access"] == case
         ]
         assert r["estimate"] == sum(v[0] for v in observations)
+
+
+def test_offset_obeys_both_switch_boundaries():
+    from experiments.identify import calibration as c
+
+    y = np.array([-1, 0, 0, 1])
+    for raw in [
+        np.array([-0.63, 0.01, -0.10, 0.58]),
+        np.array([2.8, 3.0, 3.12, 3.70]),
+        np.array([-0.5, 0.1, -0.1, 0.5]),
+    ]:
+        lo, hi = c.valid_window(raw, y)
+        for x in (lo, hi, (lo + hi) / 2, lo + 0.001, hi - 0.001):
+            assert bool(np.all(c.classify(raw - x) == y)) == (lo < x < hi)
+
+
+def test_reported_offsets_match_every_individual_decision():
+    from experiments.identify import calibration as c
+    from experiments.identify import companions, limits
+
+    names, x = records.read_grades(d.RESULTS / records.RAW)
+    grades = predict.suite_means(x, boot=2)
+    lens = limits.token_means(records.read_tokens(d.RESULTS / records.TOKENS, names), boot=2)
+    for cap in range(2):
+        get = c.inputs(names, grades, lens, cap, "all", "combined")
+        for a, b in itertools.combinations(d.SIZES, 2):
+            window, _ = c.offsets(get, cap, a, b)
+            (s,) = set(d.SIZES) - {a, b}
+            t = np.mean([get(s, m) for m in c.ADAPT], axis=0)
+            t = (t - np.mean([get(s, m) for m in c.UNIT], axis=0)).reshape(-1, 12)
+            lo, hi = window["lower"], window["upper"]
+            for z in (lo - 1e-5, lo + 1e-5, hi - 1e-5, hi + 1e-5):
+                checks = []
+                for i, j, k in itertools.product(range(2), range(2), range(3)):
+                    left, right = (c.UNIT, c.ADAPT)[i][k], (c.UNIT, c.ADAPT)[j][k]
+                    v = (get(b, right) - get(a, left)).reshape(-1, 12)
+                    checks.append(companions.decide(t, v - t * z, "full")[0] == j - i)
+                assert all(checks) == (lo < z < hi)

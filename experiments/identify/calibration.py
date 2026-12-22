@@ -22,8 +22,10 @@ def classify(z):
 
 def valid_window(raw, expected):
     """All offsets yielding the correct sequence for known labels. Strict boundaries."""
-    lower = max(x - 0.5 for x, y in zip(raw, expected, strict=True) if y <= 0)
-    upper = min(x + 0.5 for x, y in zip(raw, expected, strict=True) if y >= 0)
+    # An adaptive-to-unit switch needs raw - offset < -0.5. The reverse
+    # needs raw - offset > +0.5. Unchanged pairs impose both inner bounds.
+    lower = max(x - y - 0.5 for x, y in zip(raw, expected, strict=True) if y <= 0)
+    upper = min(x - y + 0.5 for x, y in zip(raw, expected, strict=True) if y >= 0)
     return lower, upper
 
 

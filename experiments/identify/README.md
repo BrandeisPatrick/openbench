@@ -4,7 +4,7 @@
 
 A model can gain accuracy because the training recipe changed, because the underlying model changed or because inference used more tokens. A useful predictor should identify the change under realistic alternatives. We evaluated that idea on checkpoints whose training histories are documented.
 
-**The strongest result requires a comparison model.** We learned a direction of change in benchmark performance and response length at one model size and tested it on pairs at the two other sizes. We asked whether the weighting rule changed from unit to adaptive, changed from adaptive to unit or stayed the same. No teacher responses enter that predictor.
+**A common reference can correct the decision threshold.** We learned a direction of change in benchmark performance and response length at one model size and tested it on pairs at the two other sizes. We asked whether the weighting rule changed from unit to adaptive, changed from adaptive to unit or stayed the same. No teacher responses enter that predictor.
 
 | At a 16,384-token cap | No switch correct / 18 | Switch direction correct / 18 | Total / 36 |
 |---|---:|---:|---:|
@@ -30,7 +30,9 @@ These are exploratory offline analyses on previously seen measurements. Holding 
 
 ## What the adjustment does
 
-Each size pair has one common offset for its twelve comparisons. The [allowable ranges](results/offsets.csv) use true labels after scoring. They are diagnostics, never fitting inputs. Within a size pair, all raw switch directions already rank in the correct order. Subtracting the companion changes where those groups fall relative to the decision thresholds.
+Each size pair has one common offset for its twelve comparisons. The [allowable ranges](results/offsets.csv) use true labels after scoring. They are diagnostics, never fitting inputs. Within a size pair, all raw switch directions already rank in the correct order at 16K. Subtracting the companion changes where those groups fall relative to the decision thresholds.
+
+A correction to the [first diagnostic table](https://github.com/BrandeisPatrick/openbench/blob/398863e33e684dbbfb6b4e88083311072185626e/experiments/identify/results/offsets.csv) tightens three of six ranges. The first calculation used the wrong side of the no-switch band for switches. The code now tests both sides of every endpoint against the predictions. This correction changes no classification or resampling result.
 
 Post hoc [calibration checks](calibration.py) use the same measurements. They were added after seeing the primary results. At 16K, centering on eight other comparisons with the other two student seeds in a balanced panel also gives 36/36. This requires the other pairs and their balanced composition. With a single reference from the next training seed, stable unit and stable adaptive runs give 34 and 33 correct, compared with 10 and 11 when the reference itself switches. Both rotations are in [centering.csv](results/centering.csv).
 
