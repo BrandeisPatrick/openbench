@@ -22,6 +22,7 @@ from . import (
     science,
     selection,
     specificity,
+    sun,
     transfer,
     tuning,
 )
@@ -82,6 +83,9 @@ def run(folder):
     if records.src.digest(design.ROOT / "rivals.md") != rivals.PLAN_HASH:
         raise ValueError("Unexpected rivals plan")
     rival_rows, rival_summary = rivals.run(names, data, lengths)
+    if records.src.digest(design.ROOT / "sun.md") != sun.PLAN_HASH:
+        raise ValueError("Unexpected external transfer design")
+    external_calls, external_effects, external_summary_sun = sun.run(names, data)
     print(
         "Verified",
         info["grades"]["models"],
@@ -95,6 +99,9 @@ def run(folder):
         "predictions.csv": guesses,
         "accuracy.csv": accuracy,
         "offsets.csv": windows,
+        "sun_calls.csv": external_calls,
+        "sun_effects.csv": external_effects,
+        "sun_summary.csv": external_summary_sun,
         "rival_order.csv": rival_rows,
         "rival_summary.csv": rival_summary,
         "math_limits.csv": math_limits,

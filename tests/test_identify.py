@@ -514,3 +514,46 @@ def test_rival_scores_reconstruct_earlier_controls():
         assert [original[k] for k in ("estimate", "low", "high")] == [
             row["companion" + s] for s in ("", "_low", "_high")
         ]
+
+
+def test_transfer_cancels_shared_initialization_and_preserves_holdout():
+    from experiments.identify import sun
+
+    pos, neg = sun.reference("original", "prompts", 0, "initial")
+    assert not sun.diff(pos, neg)
+    for key, (s, a, b) in sun.PAIRS.items():
+        assert len({s, a, b}) == 3
+        for mix in [0, 1]:
+            for ref in ["uniform", "trust", "uniform_to_trust", "trust_to_uniform"]:
+                pos, neg = sun.reference(a, b, mix, ref)
+                assert pos[0].startswith(f"{b}_{1 - mix}_")
+                assert neg[0].startswith(f"{a}_{1 - mix}_")
+                assert sun.radius(sun.diff(pos, neg)) == sun.F(1, 100)
+        assert len(sun.fold("sun_domains", key, 0, None)[0]) == 24
+
+
+def test_transfer_rounding_includes_quadratic_extremum():
+    from experiments.identify import sun
+
+    # Vary t from 0.5 to 2.5. The maximum of 2*t - t*t/2 is attained inside.
+    assert sun.cut_range([2], [1.5], 0, 1, 0.5) == (0.875, 2)
+    assert sun.classify([sun.F(1)], [sun.F(2)], 0, 0)[1:] == (-2, False)
+    assert sun.classify([sun.F(101, 100)], [sun.F(2)], sun.F(1, 100), 0)[1:] == (1, False)
+    assert sun.classify([sun.F(-1)], [sun.F(1)], sun.F(1, 100), 0)[1:] == (-1, True)
+    with pytest.raises(ValueError):
+        sun.classify([1], [0], 0, 1)
+
+
+def test_external_comparison_accounts_for_every_case():
+    from experiments.identify import sun
+
+    names, blocks = records.read_grades(d.RESULTS / records.RAW)
+    data = predict.suite_means(blocks, boot=2)
+    points, geometry, summary = sun.run(names, data)
+    assert (len(points), len(geometry), len(summary)) == (432, 18, 54)
+    for row in summary:
+        assert row["same"] + row["direction"] == row["single"] + row["multi"] == row["correct"]
+        assert 0 <= row["correct"] <= row["best"] <= row["n"] == 8
+    for r in geometry:
+        assert r["fit"] not in (r["left"], r["right"])
+        assert r["ordered"] == (r["x"] > 0 and r["y"] > 0)
