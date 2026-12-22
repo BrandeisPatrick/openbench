@@ -1,6 +1,6 @@
 {
   "grades": {
-    "credit": "Adapted from Xin Li et al. (2026), Beyond Teacher Assignment, per-question evaluation records. CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Converted to counts for correctness and cap hits.",
+    "credit": "Adapted from Xin Li et al. (2026), Beyond Teacher Assignment, per-question evaluation records. CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Converted to counts for correctness, cap hits and output tokens.",
     "draws": 3095680,
     "items": 1243,
     "models": 80,
@@ -15,6 +15,8 @@
       "ifbench"
     ]
   },
+  "limits_plan": "2d99edc9452e64fa1e93a72ac47147ed953d1868",
+  "limits_sha256": "e3992f4db34e78431d39bb43da164c492b88c0730e5593a6db3186957b489a81",
   "openings": {
     "sources": {
       "d2_base": "fd6acc579b51b6150d7e0af2a2a0181c0c078087d08178aa136051f95220e58c",
@@ -56,6 +58,7 @@
   "protocol_sha256": "6b3171d1779d8fdfd2c4e94fe9a09a1b4922a5c4aab97217367df4af1a24a832",
   "sha256": {
     "counts.csv.gz": "44400b923cfc85debcba81e93faf8efcbd41b1b53af49c107a625793e81e375e",
-    "openings.csv": "c5d3b42c7171cdb47c10d8487a95c6d882f28ade8d202516c30211fe4697af92"
+    "openings.csv": "c5d3b42c7171cdb47c10d8487a95c6d882f28ade8d202516c30211fe4697af92",
+    "output_tokens.csv.gz": "4d184ea91f768401c3e950f5707f59eb9411028de1b9b36d9fe37db0d2758b1e"
   }
 }

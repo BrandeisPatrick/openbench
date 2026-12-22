@@ -121,3 +121,44 @@ def test_immutable_results_writer():
         encode([])
     with pytest.raises(ValueError):
         encode([{"a": np.inf}])
+
+
+def test_limit_menu_preserves_change_directions():
+    from experiments.identify import limits
+
+    names, _ = records.read_grades(d.RESULTS / records.RAW)
+    groups = list(itertools.chain.from_iterable(limits.test_pairs(names, s) for s in d.SIZES))
+    assert len([g for g in groups if g[0] == "core"]) == 54
+    decoys = [g for g in groups if g[1] == "other_limit"]
+    assert len(decoys) == 62 and all(left[0] == right[0] for _, _, left, right, _ in decoys)
+    assert len({left[0] for _, _, left, _, _ in decoys}) == 62
+    assert set(limits.direction(i, j) for i in range(4) for j in range(4)) == set(limits.DIRECTIONS)
+    assert limits.describe(-1) == ("unresolved", "unresolved")
+
+
+def test_template_excludes_test_size_and_ignores_test_labels():
+    from experiments.identify import limits
+
+    names, _ = records.read_grades(d.RESULTS / records.RAW)
+
+    def measure(pt):
+        assert "4b" not in names[pt[0]]
+        return np.array([[pt[0], pt[1]] * 6], dtype=float)
+
+    t, labels = limits.prototypes(names, measure, "4B")
+    assert t.shape == (1, 12, 12)
+    assert len(labels) == 12
+    w = limits.scale(t, "combined")
+    power = (t * w[:, None, :]).reshape(1, 12, 2, 6) ** 2
+    np.testing.assert_allclose(power.sum(axis=3).mean(axis=1), 1)
+    np.testing.assert_allclose(t[:, 0], -t[:, 3])
+
+
+def test_template_ties_are_resolved_only_at_the_change_level():
+    from experiments.identify import limits
+
+    obs = np.ones((1, 12))
+    base = np.ones((1, 2, 12))
+    assigned = limits.full_predict(obs, base, [(1, 0), (1, 0)])
+    assert assigned.tolist() == [limits.DIRECTIONS.index((1, 0))]
+    assert limits.full_predict(obs, base, [(0, 1), (1, 0)]).tolist() == [-1]

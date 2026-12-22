@@ -6,7 +6,7 @@ import io
 import math
 from pathlib import Path
 
-from . import design, practical, predict, records, specificity, tuning
+from . import design, limits, practical, predict, records, specificity, tuning
 
 
 def encode(rows):
@@ -35,6 +35,9 @@ def run(folder):
     utility = list(practical.benchmark_resampling(data, names))
     practical.consistency(utility, summary)
     extended, components, direct = specificity.expanded(data, names)
+    tokens = records.read_tokens(folder / records.TOKENS, names)
+    lengths = limits.token_means(tokens)
+    changes, summary_limits = limits.run(names, data, lengths)
     print(
         "Verified",
         info["grades"]["models"],
@@ -47,6 +50,8 @@ def run(folder):
         "opening_summary.csv": list(predict.opening_summary(predictions)),
         "predictions.csv": guesses,
         "accuracy.csv": accuracy,
+        "limits.csv": changes,
+        "limits_summary.csv": summary_limits,
         "controls.csv": checks,
         "forecast.csv": f,
         "selection.csv": s,

@@ -21,6 +21,7 @@ from experiments.weighting import data as src
 from . import design as spec
 
 RAW = "counts.csv.gz"
+TOKENS = "output_tokens.csv.gz"
 OPEN = "openings.csv"
 META = "inputs.json"
 GRADES = ("correct", "capped")
@@ -48,6 +49,7 @@ def source_arrays(repo):
                 raise ValueError("Not a matched training run")
     files = [models, cells]
     arrays = {}
+    token_totals = {}
     orders = {}
     for line in cells.read_text().splitlines():
         head = json.loads(line)
@@ -74,6 +76,21 @@ def source_arrays(repo):
         ):
             raise ValueError("Bad truncation counts")
         arrays[key] = v
+        # Rounded item means (0.01 token) uniquely identify totals for n <= 64.
+        mean = {(r["id"], r["input_sha256"]): r["mean_tokens"] for r in entries}
+        totals = np.array([round(mean[i] * draws) for i in order])
+        if (
+            draws > 64
+            or totals.min() <= 0
+            or totals.max() > draws * c
+            or abs(totals.mean() / draws - head["mean_output_tokens"]) > 1e-8
+            or any(
+                abs(mean[i] * draws - u) > 0.005 * draws + 1e-8
+                for i, u in zip(order, totals, strict=True)
+            )
+        ):
+            raise ValueError("Unexpected output length totals")
+        token_totals[key] = totals
     digest = {p.relative_to(root).as_posix(): src.digest(p) for p in files}
 
     if (
@@ -84,7 +101,37 @@ def source_arrays(repo):
         raise ValueError("Changed model roster or source measurements")
     if len({v for q in orders.values() for _, v in q}) != 1243:
         raise ValueError("Unexpected problem overlap")
-    return arrays, sorted(info)
+    return arrays, sorted(info), token_totals
+
+
+def encode_tokens(totals, names):
+    for s, (n, _) in spec.SUITES.items():
+        for c in spec.CAPS:
+            block = np.stack([totals[m, s, c] for m in names], axis=1)
+            for i in range(n):
+                yield [s, i, c, *block[i]]
+
+
+def read_tokens(path, names):
+    out = {}
+    with gzip.open(path, "rt", newline="") as f:
+        reader = csv.reader(f)
+        if next(reader) != QUESTION[:3] + list(names):
+            raise ValueError("Length columns differ from grade columns")
+        for s, (n, draws) in spec.SUITES.items():
+            arr = np.empty((n, 2, len(names)))
+            for j, c in enumerate(spec.CAPS):
+                for i in range(n):
+                    row = next(reader, [])
+                    if row[:3] != [s, str(i), str(c)] or len(row) != 3 + len(names):
+                        raise ValueError("Unexpected count or question position")
+                    arr[i, j] = [int(v) for v in row[3:]]
+                if arr[:, j].min() <= 0 or arr[:, j].max() > c * draws:
+                    raise ValueError("Impossible lengths")
+            out[s] = arr
+        if next(reader, None) is not None:
+            raise ValueError("Unexpected token rows")
+    return out
 
 
 def encode_grades(arrays, names):
@@ -212,13 +259,15 @@ def metadata(folder, links):
     return {
         "plan": spec.PLAN,
         "protocol_sha256": spec.PLAN_HASH,
+        "limits_plan": "2d99edc9452e64fa1e93a72ac47147ed953d1868",
+        "limits_sha256": "e3992f4db34e78431d39bb43da164c492b88c0730e5593a6db3186957b489a81",
         "grades": {
             "source": src.URL,
             "source_sha256": src.SOURCE_HASH,
             "credit": (
                 "Adapted from Xin Li et al. (2026), Beyond Teacher Assignment, per-question "
                 "evaluation records. CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. "
-                "Converted to counts for correctness and cap hits."
+                "Converted to counts for correctness, cap hits and output tokens."
             ),
             "models": 80,
             "suites": list(spec.SUITES),
@@ -226,13 +275,15 @@ def metadata(folder, links):
             "draws": 80 * len(spec.CAPS) * sum(n * k for n, k in spec.SUITES.values()),
         },
         "openings": {"sources": links, "unique_replies": len(links) * 48 * 3 * 2 * 4},
-        "sha256": {key: src.digest(folder / key) for key in (OPEN, RAW)},
+        "sha256": {key: src.digest(folder / key) for key in (OPEN, RAW, TOKENS)},
     }
 
 
 def verify(folder):
     obj = json.loads((folder / META).read_text())
     ref = metadata(folder, obj["openings"]["sources"])
+    if src.digest(spec.ROOT / "limits.md") != ref["limits_sha256"]:
+        raise ValueError("Diagnostic plan changed")
     if src.digest(spec.ROOT / "protocol.md") != spec.PLAN_HASH or ref != obj:
         raise ValueError("Input hash or plan changed")
     original = json.loads((earlier.OUT / "provenance.json").read_text())["models"]
@@ -260,7 +311,8 @@ def main():
     dest.mkdir(parents=True, exist_ok=True)
     if any(dest.iterdir()):
         raise ValueError("Use a fresh directory for export")
-    scores, names = source_arrays(args.grades)
+    scores, names, tokens = source_arrays(args.grades)
+    earlier.compressed(dest / TOKENS, [*QUESTION[:3], *names], encode_tokens(tokens, names))
     earlier.compressed(dest / RAW, [*QUESTION, *names], encode_grades(scores, names))
     print("All published grade and cap counts validated", flush=True)
     rows, links = source_openings(args.runs)

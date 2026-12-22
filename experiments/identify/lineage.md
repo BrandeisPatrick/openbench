@@ -1,0 +1,12 @@
+# A change of starting model under the same named recipe
+
+We have seen the full [two-factor test](limits.md). The combined classifier got the two directions right on 45 of 54 pairs. It also declared weight changes on 24 of the 62 other models whose output cap alone changed. This prompted a separate, exploratory check of another omitted variable. This plan precedes the cross-size calculations.
+
+Pair 2B with 4B, 4B with 9B, and 2B with 9B, always going from smaller to larger. Exclude **both** sizes from fitting. Fit the combined rule with the three student seeds at the remaining size. This matches the original 13-template construction including the zero change, except only one size supplies the templates.
+
+* Match training seed, number of updates and evaluation cap. Within each size pair use every combination of unit and adaptive weights, with three seeds and two caps. The 36 matched-rule contrasts ask how often the detector invents a change in weighting. The other 36 comparisons have different rules. Report the two directions separately. Score weighting alone, cap alone and joint accuracy. Keep the same score even if a subject belongs to multiple pairs.
+* For an additional control, compare the initial Qwen3.5 checkpoints across those size pairs at each cap. There was no specialist distillation between them in this study. These checkpoints may already have undergone other post-training.
+* As a check on calibration cost, test the 18 distinct-state contrasts per test size on the very same one-size fit. Report macro results over the six train/test size pairs. Each original contrast is reused twice.
+* If both starting checkpoints are observable, subtract their change from the change between their tuned endpoints at the same cap. This takes a difference of differences in accuracy and log mean length. Keep the original trained predictor fixed. Test this adjustment on all 72 contrasts and compare with the unadjusted calls, using the existing paired question resamples.
+
+These are comparisons among siblings. There is no implication that the later model was trained from the earlier one. Parameter count, initial checkpoint, specialist pool and possibly other implementation details change together. This is a stress test of attributing a performance jump to a change in the training strategy. It does not give an isolated effect of pretraining or establish the lineage of Opus.
