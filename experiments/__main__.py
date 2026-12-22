@@ -39,6 +39,7 @@ CHECKS = (
     ("confirm.stress",),
     ("confirm.scope",),
     ("confirm.fallback",),
+    ("identify",),
 )
 
 

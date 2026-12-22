@@ -1,5 +1,26 @@
 # OpenBench
 
+**Can a change in behavior reveal a change in post-training?** We test predictors on releases with documented training. A score jump could reflect a different starting model, an inference change, a change in how teachers contributed to training, or several of these at once.
+
+[Current study](experiments/identify/) · [All predictions](experiments/identify/results/) · [Manuscripts](https://github.com/BrandeisPatrick/manuscripts) · [Offline checks](#reproduce-the-results)
+
+### Distinguishing a new training rule from a change of model size
+
+We compared Qwen3.5 models trained with two ways of weighting the same teachers. In each test we learned the signature on one size and used it to diagnose the other two. The cases below are 36 constructed comparisons of 18 checkpoints. Each uses accuracy and mean response length at the same output limit of 16,384 tokens.
+
+| What the observer subtracts from the change | Correctly finds no switch / 18 | Correct switch direction / 18 |
+|---|---:|---:|
+| Nothing | 0 | 9 |
+| Difference between starting models | 12 | 14 |
+| Difference between two related students trained with a common recipe | 18 | 18 |
+| Difference between two related students, one trained with unit weights and one with adaptive weights | 1 | 9 |
+
+The common recipe added teacher imitation early in training. In a separate test, two nonadaptive weighting rules reproduced the signal. On other projects the method did poorly distinguishing mixed reinforcement learning from distillation. Treat the result as a controlled example of identifying a shift in emphasis. The data do not reveal how a private model was trained.
+
+The [new analysis](experiments/identify/) combines earlier OpenBench measurements with a reanalysis of [Li et al.](https://arxiv.org/abs/2609.35347v1). It acquired no new responses. Run `uv run python -m experiments.identify` for this study alone.
+
+## Separate study of code extraction
+
 **Which code block counts?** Selecting the first complete Python or unlabeled block favored Opus 4.8 over 5. Selecting the last favored Opus 5 on the same sets of replies. This pooled reversal depends on which blocks and prompts qualify. The [alternate-position check](experiments/confirm/stress.md) measured a **61.72 percentage point change** between those two comparisons.
 
 [Working paper](https://github.com/BrandeisPatrick/manuscripts/blob/main/openbench/paper.pdf) · [Block selection](experiments/confirm/#when-does-block-choice-matter) · [Checked outcomes](experiments/confirm/results/stress_decision.json) · [Reproduce offline](#reproduce-the-results)
@@ -104,7 +125,7 @@ We [fixed a separate test](https://github.com/BrandeisPatrick/openbench/blob/2b9
 
 ## Reproduce the results
 
-From the repository root with Python 3.12, verify all public numerical analyses offline. This includes the three Opus studies, code extraction statistics, the earlier reporting and question-order studies, the six calibration panels and the separate [reanalysis of published grades](experiments/weighting/).
+From the repository root with Python 3.12, verify all public numerical analyses offline. This includes the new recipe comparisons, the three Opus studies, code extraction statistics, the earlier reporting and question-order studies, the six calibration panels and the separate [reanalysis of published grades](experiments/weighting/).
 
 ```sh
 uv sync

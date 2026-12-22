@@ -285,3 +285,27 @@ def test_allocation_separate_endpoint_columns():
     assert (few[:, :, :, 0] == 0).all() and (many[:, :, :, 0] == 0).all()
     assert np.allclose(few[:, :, :, 1], 100) and np.allclose(many[:, :, :, 1], 100)
     assert np.allclose(few[:, :, :, 2], 0)
+
+
+def test_stopping_is_not_the_same_as_correctness():
+    from experiments.identify import science
+
+    values = dict(science.science_inputs(boot=3))
+    assert len(values) == 14
+    for data in values.values():
+        assert data.shape == (4, 40, 4)
+        assert np.all(data[:, :, 0] <= data[:, :, 1])
+        assert np.all(data[:, :, 3] + data[:, :, 0] <= 1 + 1e-10)
+        assert np.all(data[:, :, 2] > 0)
+
+
+def test_bootstrap_always_uses_paired_items_for_both_channels():
+    from experiments.identify import limits
+
+    names, x = records.read_grades(d.RESULTS / records.RAW)
+    tok = {s: v[:, :, 0, :] + 1 for s, v in x.items()}
+    y = predict.suite_means(x, 17)
+    z = limits.token_means(tok, 17)
+    assert len(names) == 80
+    for k, (_, draws) in enumerate(d.SUITES.values()):
+        np.testing.assert_allclose(z[:, :, :, k], y[:, :, :, 0, k] / 100 + 1 / draws)

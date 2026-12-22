@@ -16,6 +16,7 @@ from . import (
     practical,
     predict,
     records,
+    science,
     specificity,
     transfer,
     tuning,
@@ -64,7 +65,10 @@ def run(folder):
         raise ValueError("Unexpected transfer plan")
     if records.src.digest(design.ROOT / "allocation.md") != allocation.PLAN_HASH:
         raise ValueError("Unexpected allocation plan")
+    if records.src.digest(design.ROOT / "science.md") != science.PLAN_HASH:
+        raise ValueError("Unexpected science check plan")
     sample = practical.sample(names, blocks)
+    report, report_summary = science.evaluate()
     math_predictions, math_summary = transfer.math_checks(folder / transfer.MATH, names, data)
     print(
         "Verified",
@@ -78,6 +82,9 @@ def run(folder):
         "opening_summary.csv": list(predict.opening_summary(predictions)),
         "predictions.csv": guesses,
         "accuracy.csv": accuracy,
+        "science.csv": report,
+        "science_summary.csv": report_summary,
+        "stopping.csv": list(science.stopping(names, data)),
         "allocation.csv": list(allocation.score(names, blocks, tokens, data, lengths)),
         "volume.csv": list(allocation.volume(names, lengths)),
         "companion_predictions.csv": controls,
