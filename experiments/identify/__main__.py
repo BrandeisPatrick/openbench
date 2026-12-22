@@ -8,6 +8,7 @@ from pathlib import Path
 
 from . import (
     access,
+    allocation,
     companions,
     design,
     limits,
@@ -61,6 +62,8 @@ def run(folder):
     controls, reference_stats, gains = companions.run(names, data, lengths)
     if records.src.digest(design.ROOT / "transfer.md") != transfer.PLAN_HASH:
         raise ValueError("Unexpected transfer plan")
+    if records.src.digest(design.ROOT / "allocation.md") != allocation.PLAN_HASH:
+        raise ValueError("Unexpected allocation plan")
     sample = practical.sample(names, blocks)
     math_predictions, math_summary = transfer.math_checks(folder / transfer.MATH, names, data)
     print(
@@ -75,6 +78,8 @@ def run(folder):
         "opening_summary.csv": list(predict.opening_summary(predictions)),
         "predictions.csv": guesses,
         "accuracy.csv": accuracy,
+        "allocation.csv": list(allocation.score(names, blocks, tokens, data, lengths)),
+        "volume.csv": list(allocation.volume(names, lengths)),
         "companion_predictions.csv": controls,
         "companions.csv": reference_stats,
         "reference_gains.csv": gains,

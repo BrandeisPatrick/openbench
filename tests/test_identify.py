@@ -258,3 +258,30 @@ def test_math_bootstrap_uses_items_not_models():
         for j, c in enumerate(d.CAPS):
             actual = sum(int(r[m]) for r in cells if int(r["cap"]) == c) * 100 / (16 * 500)
             assert scores[0, column, j] == pytest.approx(actual)
+
+
+def test_equal_call_design():
+    from experiments.identify import allocation
+
+    n = allocation.subset(np.random.default_rng(133), 13)
+    assert n.shape == (13, 6, 25)
+    assert set(n.ravel()) == {5, 6}
+    assert np.all(n.sum(axis=(1, 2)) == 860)
+    assert 5 * sum(k for _, k in d.SUITES.values()) == 860
+    assert 5 * sum(d.SUITES[s][1] for s in ["aime25", "aime26"]) == 640
+
+
+def test_allocation_separate_endpoint_columns():
+    from experiments.identify import allocation
+
+    names, x = records.read_grades(d.RESULTS / records.RAW)
+    tok = records.read_tokens(d.RESULTS / records.TOKENS, names)
+    for k in x:
+        x[k][:, :, 0, :] = 0
+        tok[k][:] = d.SUITES[k][1]
+        x[k][:, :, 1, :] = d.SUITES[k][1]
+    _, many, few = allocation.measurements(names, x, tok, 3)
+    assert many.shape == (3, 24, 6, 2) and few.shape == (3, 24, 6, 3)
+    assert (few[:, :, :, 0] == 0).all() and (many[:, :, :, 0] == 0).all()
+    assert np.allclose(few[:, :, :, 1], 100) and np.allclose(many[:, :, :, 1], 100)
+    assert np.allclose(few[:, :, :, 2], 0)
