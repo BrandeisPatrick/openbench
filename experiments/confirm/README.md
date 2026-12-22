@@ -28,6 +28,12 @@ Counts are out of 384 coding replies per release. The primary parser requires an
 
 The estimated primary losses on the three updates were 2.60, 15.10 and 23.70 points. The first two define L. The last two are difficult to order (middle minus last −8.59 points, descriptive 95% interval −18.75 to 1.82). All four [placement combinations](results/intervals.csv) show positive D and L estimates on the same 96 problems. They reuse replies and cannot count as separate replications.
 
+## How stable is the estimate?
+
+The directional result held across the four placements after pooling both instructions. [Separating them](results/wording.csv) reveals a weaker case. When the first instruction followed the facts, L was 3.65 points (pointwise 95% interval −2.60 to 9.38). All 628 normally completed coding replies on the assigned prompts yielded a function. Of 249 misses, 240 reached the limit and nine were refusals. [These counts](results/stops.csv) cannot tell us what a longer generation would contain.
+
+In the [comparison between the two 96-problem studies](results/panels.csv), D increased by 9.34 units (2.92 to 15.84), L changed by −2.34 points (−10.16 to 5.47) and P by −0.26 (−9.38 to 8.59). We resampled the panels separately within topic, using seeds 22122026 and 22122029. These descriptive comparisons and the wording breakdown followed the planned tests.
+
 ## Reproduce
 
 From the repository root with Python 3.12 and the development dependencies installed, run
@@ -36,6 +42,7 @@ From the repository root with Python 3.12 and the development dependencies insta
 python -m experiments.confirm.analysis
 python -m experiments.confirm.boundary
 python -m experiments.confirm.diagnostics
+python -m experiments.confirm.components
 ```
 
 - [Design](design.py) and [request manifest](results/inputs.json) fix the assigned positions, instructions, settings and shuffled order. The [collector](run.py) previews the plan with `python -m experiments.confirm.run`. Ordering and collecting batches are separate, explicit operations. A paid order requires `--submit` with a stage index and a valid budget check. Never repeat an uncertain submission.
@@ -44,4 +51,10 @@ python -m experiments.confirm.diagnostics
 - [Window check](boundary.py) addresses a preprocessing difference identified during acquisition. The frozen implementation strips whitespace again after truncating to 128 characters. The original implementation trims only before truncation. Applying that original path to the same replies gives D = 22.19 and E = −3.96. See [paired results](results/boundary_intervals.csv), [inputs](results/boundary_inputs.json) and [problem values](results/boundary_items.csv). The interval levels match those of the corresponding frozen statistics.
 - [Post hoc checks](diagnostics.py) report [full windows, topics and batches](results/slices.csv), [signs by problem](results/signs.csv) and [further contrasts](results/additional.csv). On 54 problems the two extraction losses tied. Both directional estimates were positive on 29 of 96. A contrast of averages cannot classify individual problems.
 
-The frozen code and [tests](../../tests/test_confirm.py) remain at their original content. The two supplemental modules and their tests were added separately. The supplementary checks do not alter any decision.
+## Auditing the opening scores
+
+[Kernel summaries](components.py) reconstruct every 128-character opening comparison. For [coding](results/code_kernels.csv), multiply the sum of two within-release similarities minus twice the corresponding cross-release similarity by 50. For the [three-task calculation](results/task_products.csv), each row gives a three by three matrix. Its entries are inner products between the mean changes for a task under instruction 1 and a task under instruction 2. Multiply the difference between the mean diagonal and the mean of all nine entries by 50 to obtain J. The [decomposition](results/decomposition.csv) uses descriptive 95% intervals. Refer to [the frozen decision](results/decision.json) for the adjusted test.
+
+The row indices for problem, specification, task, update and draw start at zero. Task order is solve, code and rewrite. Update order is 4.7 to 4.8, 4.8 to 5 and 5 to 5.5. `after` is one when the instruction follows the problem. `flip` marks the extra reversed-position requests. In `wording.csv`, instruction labels 1 and 2 correspond to Code 1 and Code 2 and label 0 denotes their difference in after-minus-before changes. All recorded numeric changes in the main analysis use the same scale in both panels.
+
+The frozen code and [tests](../../tests/test_confirm.py) remain at their original content. The supplemental modules and their tests were added separately. The supplementary checks do not alter any decision.

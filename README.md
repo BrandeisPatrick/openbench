@@ -95,7 +95,7 @@ uv sync
 uv run python -m experiments --check
 ```
 
-To check only the new matched study from the published numeric inputs, run `uv run python -m experiments.confirm.analysis`, `uv run python -m experiments.confirm.boundary` and `uv run python -m experiments.confirm.diagnostics`. All three run locally without model weights or API calls.
+To check only the new matched study from the published numeric inputs, run `uv run python -m experiments.confirm.analysis`, `uv run python -m experiments.confirm.boundary`, `uv run python -m experiments.confirm.diagnostics` and `uv run python -m experiments.confirm.components`. All four run locally without model weights or API calls.
 
 ### Run all calibration checkpoints
 

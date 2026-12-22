@@ -1,0 +1,13 @@
+model,stop,n,function,strict,fence_only
+47,end_turn,338,338,331,0
+47,max_tokens,46,43,29,6
+47,refusal,0,0,0,0
+48,end_turn,162,162,159,0
+48,max_tokens,222,209,177,14
+48,refusal,0,0,0,0
+5,end_turn,77,77,77,0
+5,max_tokens,298,236,81,57
+5,refusal,9,0,0,0
+55,end_turn,51,51,51,0
+55,max_tokens,333,171,70,44
+55,refusal,0,0,0,0

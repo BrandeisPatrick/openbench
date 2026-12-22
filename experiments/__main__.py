@@ -33,6 +33,7 @@ CHECKS = (
     ("confirm.analysis",),
     ("confirm.boundary",),
     ("confirm.diagnostics",),
+    ("confirm.components",),
 )
 
 

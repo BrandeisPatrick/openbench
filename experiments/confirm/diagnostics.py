@@ -8,8 +8,12 @@ from collections import Counter
 
 import numpy as np
 
+from experiments.delivery import assess
+from experiments.delivery import design as old
+from experiments.delivery.heldout import by_item
 from experiments.replication.aggregate import fmt
-from experiments.shift import calibrate, measure
+from experiments.shift import calibrate, measure, release
+from experiments.shift import design as original
 
 from . import analysis, observations
 from . import design as d
@@ -71,9 +75,123 @@ def comparisons(data, stats):
     return [[name, *fmt(x)] for name, x in zip(changes, estimates, strict=True)]
 
 
+def detail(data, vectors, scores):
+    """Hold one instruction and its position fixed on all 96 problems."""
+    flags = analysis.tensor(data)
+    distances = np.stack([vectors[i, 128][3:] for i in range(96)]).reshape(96, 2, 2, 3)
+    keys = ("D", "L", "P", "loss_earlier", "loss_selected", "loss_later", "strict_selected")
+    contrasts = {}
+    for s in range(2):
+        for pos, side in enumerate(("before", "after")):
+            rates = flags[:, :, s, pos].mean(axis=2) * 100
+            values = analysis.paired_metrics(distances[:, s, pos], rates)
+            for k in keys:
+                contrasts[s + 1, side, k] = values[k]
+        for k in keys:
+            contrasts[s + 1, "after_minus_before", k] = (
+                contrasts[s + 1, "after", k] - contrasts[s + 1, "before", k]
+            )
+    for k in keys:
+        contrasts[0, "interaction", k] = (
+            contrasts[1, "after_minus_before", k] - contrasts[2, "after_minus_before", k]
+        )
+        for a in ("before", "after"):
+            for b in ("before", "after"):
+                x = (contrasts[1, a, k] + contrasts[2, b, k]) / 2
+                if not np.allclose(x, scores[f"{a}_{b}"][k], atol=1e-9, rtol=0):
+                    raise ValueError("Placement cells do not recover paired means")
+    weights = measure.weights(96)
+    intervals = measure.bootstrap(np.column_stack(list(contrasts.values())), weights)
+    return [[*key, *fmt(x)] for key, x in zip(contrasts, intervals, strict=True)]
+
+
+def stops(data):
+    """All assigned coding replies, cross-classified by termination and rule."""
+    rows = []
+    for v in d.VERSIONS:
+        for stop in ("end_turn", "max_tokens", "refusal"):
+            subset = [
+                r
+                for (model, _, task, _, _, flip), r in data.items()
+                if model == v and task == 1 and flip == 0 and r["stop"] == stop
+            ]
+            rows.append(
+                [
+                    v,
+                    stop,
+                    len(subset),
+                    *(
+                        sum(r[name] for r in subset)
+                        for name in ("function", "closed_function", "fence_only")
+                    ),
+                ]
+            )
+    return rows
+
+
+def difference(first, second, draws=20_000, chunk=256):
+    """Independent within-topic resampling of two different 96-problem panels."""
+    a, b = np.asarray(first), np.asarray(second)
+    if a.shape != b.shape or a.ndim != 2 or len(a) != 96:
+        raise ValueError("Two panels with matching columns required")
+    samples = np.empty((draws, a.shape[1]))
+    left, right = (np.random.default_rng(s) for s in (22122026, 22122029))
+
+    def resample(x, rng, n):
+        j = rng.integers(24, size=(n, 4, 24)) + 24 * np.arange(4)[None, :, None]
+        return x[j].mean((1, 2))
+
+    for start in range(0, draws, chunk):
+        n = min(draws - start, chunk)
+        samples[start : start + n] = resample(b, right, n) - resample(a, left, n)
+    x, y = a.mean(axis=0), b.mean(axis=0)
+    return np.column_stack((x, y, y - x, *np.quantile(samples, [0.025, 0.975], axis=0)))
+
+
+def panels(new):
+    """Keep the frozen coding statistics for each panel and contrast the two means."""
+    old_data = assess.load(assess.A, old.OUT)
+    items = release.load_items(original.OUT / release.NAMES[1])[release.MAIN]
+    edges = ("47_48", "48_5", "5_55")
+    first = {}
+    for step, edge in zip(("earlier", "selected", "later"), edges, strict=True):
+        a, b = edge.split("_")
+        for metric, source in (("J", "j"), ("distance", "mmd_code")):
+            first[metric + "_" + step] = np.array([r[source + "_" + edge] for r in items])
+        for metric, source in (("loss", "function"), ("strict", "closed_function")):
+            first[metric + "_" + step] = 100 * by_item(old_data, source, a, b)
+    first["D"] = first["distance_earlier"] - first["distance_selected"]
+    first["L"] = first["loss_selected"] - first["loss_earlier"]
+    first["P"] = first["strict_selected"] - first["loss_selected"]
+    first["E"] = first["J_selected"] - (first["J_earlier"] + first["J_later"]) / 2
+    result = difference(
+        np.column_stack(list(first.values())), np.column_stack([new[k] for k in first])
+    )
+    return [[name, *fmt(z)] for name, z in zip(first, result, strict=True)]
+
+
 def check(out=d.OUT, write=False):
     data, vectors, _ = observations.read(out)
-    stats = analysis.assemble(data, vectors)[0]["assigned"]
+    scores = analysis.assemble(data, vectors)[0]
+    stats = scores["assigned"]
+    calibrate.save_csv(
+        out / "panels.csv",
+        ("measure", "first", "matched", "mean", "low", "high"),
+        panels(stats),
+        write,
+    )
+    calibrate.save_csv(
+        out / "wording.csv",
+        ("instruction", "position", "measure", "mean", "low", "high"),
+        detail(data, vectors, scores),
+        write,
+    )
+    calibrate.save_csv(
+        out / "stops.csv",
+        ("model", "stop", "n", "function", "strict", "fence_only"),
+        stops(data),
+        write,
+    )
     calibrate.save_csv(
         out / "slices.csv", ("sample", "n", *analysis.PRIMARY), slices(data, stats), write
     )
@@ -85,6 +203,6 @@ def check(out=d.OUT, write=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write", action="store_true", help="Rebuild three public tables offline")
+    parser.add_argument("--write", action="store_true", help="Rebuild six public tables offline")
     check(write=parser.parse_args().write)
     print("Verified post hoc checks.")
