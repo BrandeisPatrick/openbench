@@ -179,3 +179,31 @@ def test_recipient_comparisons_share_seeds_and_hold_out_both_sizes():
         assert (key[0] == 0) == (names[left[0]][7:] == names[right[0]][7:])
     with pytest.raises(ValueError):
         list(lineage.contrasts(names, "2B", "2B"))
+
+
+def test_access_nearest_switch_respects_direction():
+    from experiments.identify import access
+
+    centers = [np.zeros((3, 6)), np.ones((3, 6))]
+    pos = centers[1] - centers[0]
+    keys = access.recode(["a", "b"])
+    assert keys == ["a_to_b", "b_to_a", "same"]
+    for i, label in zip(
+        access.forecast(centers, [pos, -pos, pos * 0, pos * 0.5], True), [0, 1, 2, -1], strict=True
+    ):
+        assert list(i) == [label] * 3
+
+
+def test_access_pairs_cannot_learn_from_either_target_size():
+    from experiments.identify import access, limits
+
+    names, x = records.read_grades(d.RESULTS / records.RAW)
+    tok = records.read_tokens(d.RESULTS / records.TOKENS, names)
+    raw = predict.suite_means(x, boot=2)
+    lengths = limits.token_means(tok, boot=2)
+    seen = set()
+    for row, _, _ in access.grade_results(names, limits.observations(names, raw, lengths)):
+        assert len({row["source"], row["left"], row["right"]}) == 3
+        if row["task"] == "weight" and row["access"] == "raw":
+            seen.add((row["first"], row["second"], row["seed"], row["source"]))
+    assert len(seen) == 36
