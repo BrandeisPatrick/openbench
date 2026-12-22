@@ -66,14 +66,18 @@ def observations(names, grades, lengths):
 
 def prototypes(names, get, size):
     """All four states have the same six training blocks. Average before differencing."""
+    if size not in d.SIZES:
+        raise ValueError("Unknown size")
+    return fit(names, get, [s for s in d.SIZES if s != size])
+
+
+def fit(names, get, sizes):
+    if not sizes or len(set(sizes)) != len(sizes) or not set(sizes) < set(d.SIZES):
+        raise ValueError("Use a nonempty, proper subset of sizes")
     states = []
-    for s in d.SIZES:
-        if s == size:
-            continue
+    for s in sizes:
         for seed in range(3):
             states.append(np.stack([get(pt) for pt in quartet(names, s, seed)], axis=1))
-    if len(states) != 6:
-        raise ValueError("Test size must be excluded")
     means = np.mean(states, axis=0)
     pairs = list(itertools.permutations(range(4), 2))
     template = np.stack([means[:, j] - means[:, i] for i, j in pairs], axis=1)

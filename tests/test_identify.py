@@ -162,3 +162,20 @@ def test_template_ties_are_resolved_only_at_the_change_level():
     assigned = limits.full_predict(obs, base, [(1, 0), (1, 0)])
     assert assigned.tolist() == [limits.DIRECTIONS.index((1, 0))]
     assert limits.full_predict(obs, base, [(0, 1), (1, 0)]).tolist() == [-1]
+
+
+def test_recipient_comparisons_share_seeds_and_hold_out_both_sizes():
+    from experiments.identify import lineage
+
+    names, _ = records.read_grades(d.RESULTS / records.RAW)
+    ordered = list(lineage.contrasts(names, "2B", "9B"))
+    assert sum(x[0] == "within" for x in ordered) == 36
+    assert sum(x[1] == "unchanged" for x in ordered) == 12
+    across = [x for x in ordered if x[0] == "across"]
+    assert len(across) == 24
+    for _, _, left, right, key in across:
+        assert left[1] == right[1]
+        assert names[left[0]].startswith("q35_2b_") and names[right[0]].startswith("q35_9b_")
+        assert (key[0] == 0) == (names[left[0]][7:] == names[right[0]][7:])
+    with pytest.raises(ValueError):
+        list(lineage.contrasts(names, "2B", "2B"))

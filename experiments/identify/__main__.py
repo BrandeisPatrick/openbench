@@ -6,7 +6,7 @@ import io
 import math
 from pathlib import Path
 
-from . import design, limits, practical, predict, records, specificity, tuning
+from . import design, limits, lineage, practical, predict, records, specificity, tuning
 
 
 def encode(rows):
@@ -38,6 +38,9 @@ def run(folder):
     tokens = records.read_tokens(folder / records.TOKENS, names)
     lengths = limits.token_means(tokens)
     changes, summary_limits = limits.run(names, data, lengths)
+    if records.src.digest(design.ROOT / "lineage.md") != lineage.PLAN_HASH:
+        raise ValueError("Unexpected stress-test plan")
+    crossings, crossing_summary = lineage.run(names, data, lengths)
     print(
         "Verified",
         info["grades"]["models"],
@@ -50,6 +53,8 @@ def run(folder):
         "opening_summary.csv": list(predict.opening_summary(predictions)),
         "predictions.csv": guesses,
         "accuracy.csv": accuracy,
+        "lineage.csv": crossings,
+        "lineage_summary.csv": crossing_summary,
         "limits.csv": changes,
         "limits_summary.csv": summary_limits,
         "controls.csv": checks,
