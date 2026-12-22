@@ -29,6 +29,7 @@ CHECKS = (
     ("delivery.readers",),
     ("shift.windows",),
     ("shift.placement",),
+    ("delivery.steps",),
 )
 
 

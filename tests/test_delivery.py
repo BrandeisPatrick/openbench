@@ -176,3 +176,57 @@ def test_placement_reconstructs_pooled_estimates():
             assert total / n == pytest.approx(mean, abs=1e-9)
         else:
             assert n == 24
+
+
+def test_binary_distance_matches_kernel_definition():
+    from itertools import product
+
+    import numpy as np
+    from experiments.delivery import steps
+
+    for a, b, c, d in product((0, 1), repeat=4):
+        x, y = [a, b], [c, d]
+        cross = sum(u == v for u in x for v in y)
+        expected = 50 * ((a == b) + (c == d) - cross / 2)
+        assert steps.binary_distance(x, y) == expected
+        assert steps.binary_distance(x, y) == steps.binary_distance(y, x)
+    assert steps.binary_distance([0, 1], [0, 1]) < 0
+    with pytest.raises(ValueError, match="two draws"):
+        steps.binary_distance([1], [0])
+    with pytest.raises(ValueError, match="binary flags"):
+        steps.binary_distance([0, np.nan], [0, 0])
+
+
+def test_resampling_is_paired_stratified_and_invariant_to_block_size():
+    import numpy as np
+    from experiments.delivery import steps
+    from experiments.shift import design as original
+
+    a = np.arange(96)
+    z = np.column_stack((a // 24, a, a + 4))
+    rng = np.random.default_rng(original.SEED)
+    idx = rng.integers(24, size=(73, 4, 24)) + 24 * np.arange(4)[None, :, None]
+    expected = z[idx].mean(axis=(1, 2))
+    for block in (1, 11, 73, 100):
+        vals = steps.resample(z, 73, block)
+        np.testing.assert_allclose(vals, expected, rtol=0, atol=1e-12)
+        np.testing.assert_allclose(vals[:, 0], 1.5)
+        np.testing.assert_allclose(vals[:, 2] - vals[:, 1], 4)
+    with pytest.raises(ValueError):
+        steps.resample(z[:90], 5)
+
+
+def test_step_differences_and_panel_coverage():
+    import numpy as np
+    from experiments.delivery import steps
+
+    effects = steps.effects(np.array([[1, 8], [2, 3], [6, 4]]))
+    np.testing.assert_array_equal(effects["middle_minus_earlier"], [1, -5])
+    np.testing.assert_array_equal(effects["middle_minus_later"], [-4, -1])
+    np.testing.assert_array_equal(effects["middle_excess"], [-1.5, -3])
+    for panel in (assess.A, assess.B):
+        data = assess.load(panel, design.OUT)
+        rows = list(steps.step_rows(panel, data))
+        assert len(rows) == (60 if panel == assess.A else 30)
+        assert all(r[2] == "loss" for r in rows) == (panel == assess.B)
+        assert all(r[4] == (96 if panel == assess.A else 48) for r in rows)
