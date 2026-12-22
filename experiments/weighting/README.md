@@ -27,6 +27,10 @@ The [paired analysis](sensitivity.md) compares the same target with both referen
 
 Only one project supplies this calibration. The student runs share a pool of teachers at each size. Evaluation uses the same questions and common generation settings. Difficulty, truncation and generic changes in competence can affect alignment. Failure to distinguish two rules leaves open differences in behavior.
 
+## Sample position
+
+All runs used a common evaluation seed. [Excluding products at matching sample positions](positions.md) reduced the same-size estimate from +2.73 to +1.81 [0.84, 2.73] and gave +0.15 [−0.45, 0.77] for the other sizes. The constant rule also gave +1.81 against Label. This post hoc check cannot establish that the remaining draws are independent.
+
 ## Reproduce locally
 
 From the OpenBench root, run the following commands. No model weights or access tokens are required.
@@ -35,6 +39,7 @@ From the OpenBench root, run the following commands. No model weights or access 
 uv sync
 uv run python -m experiments.weighting
 uv run python -m experiments.weighting.sensitivity
+uv run python -m experiments.weighting.positions
 ```
 
 To derive all paired counts from the original authors' numerical files, use a fresh checkout with their pinned revision and a separate output directory.
@@ -44,10 +49,11 @@ git clone --no-checkout https://github.com/LiXin97/DN-MOPD.git ../DN-MOPD
 git -C ../DN-MOPD checkout --detach 7a973203a765f6d54ec6e5457debd5015f90b667
 uv run python -m experiments.weighting --source ../DN-MOPD --root runs/weighting --write
 uv run python -m experiments.weighting.sensitivity --root runs/weighting --write
+uv run python -m experiments.weighting.positions --source ../DN-MOPD --root runs/weighting --write
 ```
 
 The importer checks the question identity, draws and mean correctness of all 960 model, benchmark and cap combinations. The projection uses 31 of 80 checkpoints on all 1,243 questions at both caps. In [differences.csv.gz](results/differences.csv.gz), rows are sorted by question ID and input hash within suite, size and cap. Each column is an integer difference in correct answer counts from the corresponding seed's Label checkpoint. A blank indicates a single-component control unavailable at 9B. The score code divides by the original sample count and multiplies by 100. The [provenance record](results/provenance.json) gives the exact model mapping, hashes, question count and source revision.
 
 ## Attribution
 
-The records underlying this analysis are by Xin Li, Hao Jiang, Xin Gao, Annan Wang, Yuchen Xie, Jinghao Guo, Xingwei Qu, Yichi Zhang and Chau Yuen, [Beyond Teacher Assignment](https://arxiv.org/abs/2609.35347v1) (2026). Copyright 2026 The DN-MOPD Authors. Their [evaluation records](https://github.com/LiXin97/DN-MOPD/blob/7a973203a765f6d54ec6e5457debd5015f90b667/reproduce/LICENSE) are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The derived numerical data in this folder retain that license. We selected and paired checkpoints, removed problem identifiers and individual sample sequences and computed new comparisons. No benchmark question text or generated answers are included.
+The records underlying this analysis are by Xin Li, Hao Jiang, Xin Gao, Annan Wang, Yuchen Xie, Jinghao Guo, Xingwei Qu, Yichi Zhang and Chau Yuen, [Beyond Teacher Assignment](https://arxiv.org/abs/2609.35347v1) (2026). Copyright 2026 The DN-MOPD Authors. Their [evaluation records](https://github.com/LiXin97/DN-MOPD/blob/7a973203a765f6d54ec6e5457debd5015f90b667/reproduce/LICENSE) are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The derived numerical data in this folder retain that license. We selected and paired checkpoints, removed problem identifiers and computed new comparisons from paired grade differences by question and sample position. No benchmark question text or generated answers are included.
