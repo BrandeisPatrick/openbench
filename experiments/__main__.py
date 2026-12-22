@@ -28,6 +28,7 @@ CHECKS = (
     ("delivery.heldout",),
     ("delivery.readers",),
     ("shift.windows",),
+    ("shift.placement",),
 )
 
 

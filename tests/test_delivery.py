@@ -111,3 +111,68 @@ def test_synthetic_extraction_examples():
         yes, strict = parse.flags(row["reply"], "max_tokens")[:2]
         assert (yes, strict) == (row["extract"], row["closed"]), row["name"]
         assert inspection.potential_cut(row["reply"])[1] == row["suffix"]
+
+
+def test_frozen_parser_scope_and_language_tags():
+    """Lock the original measurement, including its treatment of spaces before a tag."""
+    block = "\ndef subtotal(price, count):\n    return price * count\n```"
+    assert check("``` javascript" + block)["closed_function"]
+    assert not check("```javascript" + block)["closed_function"]
+    method = check("```python\nclass Cart:\n    def cost(self, n):\n        return n\n```")
+    assert method["function"] and not method["closed_function"]
+
+
+def test_instruction_groups_follow_the_prompt_bank():
+    from experiments.shift import design as primary
+    from experiments.shift import placement
+
+    all_cases, *groups = placement.groups(primary.layout())
+    assert all_cases == ("all", "all", list(range(96)))
+    assert sorted(i for _, _, group in groups for i in group) == list(range(96))
+    for spec1, spec2, cases in groups:
+        assert len(cases) == 24
+        for i in cases:
+            for s, side in enumerate((spec1, spec2)):
+                parts = primary.prompt(i, 1, s).split("\n\n")
+                assert parts[0 if side == "before" else 1] == bank.INSTRUCTIONS[s][1]
+    broken = list(primary.layout())
+    broken[0] = next(x for x in broken if x[:2] != broken[0][:2])
+    with pytest.raises(ValueError, match="balanced"):
+        list(placement.groups(broken))
+
+
+def test_code_distance_components():
+    from experiments.shift import placement
+
+    # A fixed example where the within- and across-release terms have opposite signs.
+    record = {
+        "mmd_code_47_48": 15,
+        "mmd_code_48_5": 10,
+        "mmd_code_5_55": 17,
+        "a_code_47": 80,
+        "a_code_5": 66,
+        "excess": -1,
+    }
+    q = placement.contrasts([record], [20])
+    assert q["code_excess"][0] == -6
+    assert q["earlier_minus_selected"][0] == 5
+    assert q["within_term"][0] == 7
+    assert q["cross_term"][0] == -2
+    assert q["task_excess"][0] == -1
+    assert q["extraction_loss"][0] == 20
+
+
+def test_placement_reconstructs_pooled_estimates():
+    from experiments.shift import placement
+
+    rows = {(s, t, k): (n, float(m)) for s, t, n, k, m, _, _ in placement.results()}
+    assert len(rows) == 45
+    for (s, t, k), (n, mean) in rows.items():
+        if s == t == "all":
+            assert n == 96
+            total = sum(
+                v * count for (a, _, label), (count, v) in rows.items() if a != "all" and label == k
+            )
+            assert total / n == pytest.approx(mean, abs=1e-9)
+        else:
+            assert n == 24
