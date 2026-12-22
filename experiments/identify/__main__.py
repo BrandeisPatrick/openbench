@@ -9,6 +9,7 @@ from pathlib import Path
 from . import (
     access,
     allocation,
+    bounds,
     calibration,
     companions,
     design,
@@ -18,6 +19,7 @@ from . import (
     predict,
     records,
     science,
+    selection,
     specificity,
     transfer,
     tuning,
@@ -70,8 +72,12 @@ def run(folder):
         raise ValueError("Unexpected science check plan")
     sample = practical.sample(names, blocks)
     report, report_summary = science.evaluate()
-    bounds, panel_checks, single_domain = calibration.run(names, data, lengths)
+    windows, panel_checks, single_domain = calibration.run(names, data, lengths)
     math_predictions, math_summary = transfer.math_checks(folder / transfer.MATH, names, data)
+    if records.src.digest(design.ROOT / "bounds.md") != bounds.PLAN_HASH:
+        raise ValueError("Unexpected calibration plan")
+    math_limits, paired_loss = bounds.math_contrasts(folder, names, data)
+    panel, choices, coverage, seed_check = selection.run(names, data, lengths)
     print(
         "Verified",
         info["grades"]["models"],
@@ -84,7 +90,14 @@ def run(folder):
         "opening_summary.csv": list(predict.opening_summary(predictions)),
         "predictions.csv": guesses,
         "accuracy.csv": accuracy,
-        "offsets.csv": bounds,
+        "offsets.csv": windows,
+        "math_limits.csv": math_limits,
+        "math_difference.csv": paired_loss,
+        "pretraining.csv": list(bounds.pretraining()),
+        "reference_offsets.csv": panel,
+        "reference_choice.csv": choices,
+        "agreement.csv": coverage,
+        "seed_reuse.csv": seed_check,
         "centering.csv": panel_checks,
         "math_features.csv": single_domain,
         "science.csv": report,

@@ -106,7 +106,17 @@ def run(names, grades, lengths):
                 groups.setdefault(k, []).append(hits)
         for k, z in groups.items():
             all_hits = np.concatenate(z)
-            panel.append(dict(cap=cap, case=k, n=len(all_hits), **interval(all_hits.sum(axis=0))))
+            unchanged = np.tile(np.repeat([True, False, False, True], 3), len(z))
+            panel.append(
+                dict(
+                    cap=cap,
+                    case=k,
+                    n=len(all_hits),
+                    no_alarm=int(all_hits[unchanged, 0].sum()),
+                    direction=int(all_hits[~unchanged, 0].sum()),
+                    **interval(all_hits.sum(axis=0)),
+                )
+            )
         for domain, view in itertools.product(
             ("all", "math"), ("combined", "accuracy", "length", "capped")
         ):

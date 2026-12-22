@@ -38,6 +38,29 @@ Post hoc [calibration checks](calibration.py) use the same measurements. They we
 
 A stronger single-pair baseline uses just the proportion of AIME samples that hit the cap. It requires a labeled training size and no reference at the target sizes. This post hoc check gave [32/36 at 16K and 27/36 at 8K](results/math_features.csv). It uses 60 math questions and 64 responses per question. We did not establish that a companion is necessary.
 
+## Can any correction work?
+
+For a single seed, project the change from the first rule to the second onto a common scale. Call these effects x and y at the two test models and t at the calibration model. Orient the scale so t is positive. The no-switch region extends half of t to each side of zero. One offset per size pair can recover all four assignments if and only if **|x − y| < t < x + y**. If the offset already centers the first rule at zero, some symmetric cutoff works only if |x − y| < min(x,y). All inequalities are strict. A boundary tie is unresolved.
+
+The [single-seed math check](results/math_limits.csv) gives an example. The largest MATH-500 effect at 16K exceeds the other two effects combined. Even choosing the best offset after reading the answers gives at most 9/12 on percentage points. On log odds that ceiling rises to 12 for a direct fit. The actual score using the initial models rises from 6 to 10. These are limits of a specific score and rule on observed effects.
+
+To check your own estimates, supply two endpoint effects and one calibration effect in that order. The command assumes a controlled experiment in which both rules were evaluated at each endpoint. In each example the numbers use percentage points.
+
+```sh
+uv run python -m experiments.identify.bounds 5.95 1.25 0.7375
+uv run python -m experiments.identify.bounds 25.3 10.5 32.2
+```
+
+The second example uses the overall refusal decreases under preference training from [Lu, Tang and Cavallaro, Tables 11 and 13](https://arxiv.org/abs/2607.25063v1). The same update produces different responses on two Pythia pretraining branches. Their effects differ by 14.8 points, more than the smaller effect of 10.5. Centering on the supervised checkpoints makes perfect decisions impossible with any symmetric cutoff on this measure. A different offset could work at the supplied OLMo calibration scale of 32.2. [All benchmarks and scales](results/pretraining.csv) use the published three-seed means. These comparisons illustrate the algebra on a different intervention.
+
+The command returns the best count out of four over offsets, the open interval of successful offsets relative to centering on the first rule and the open interval of successful half-widths if the first rule stays centered. A null interval means no feasible value. The fourth result states whether t/2 works with that centering. Results describe point estimates, with no guarantee on new runs.
+
+## Choosing a reference
+
+An exploratory [selection rule](results/reference_choice.csv) chooses the reference whose projection is closest to the midpoint between weighting rules at the labeled calibration size. It uses the same reference role at both test sizes, requiring no target labels. It scored 35/36 at 16K and 34/36 at 8K. The rule can select a teacher and requires 18 calibration references. The comparison also includes the median of all test-side projections and the reference nearest that median. All three rules used the same observed training project.
+
+At 16K the 18 references were [unanimous](results/agreement.csv) on 12/36 targets. They agreed on the correct direction in all 12, including unchanged pairs. Replacing the adaptive student with a fixed alternative leaves 17 eligible references. All 17 still agreed on three of six switches for each alternative. Agreement alone does not demonstrate adaptive training.
+
 ## Reproduction
 
 Use Python 3.12 with the development dependencies from this repository. From its root run
@@ -48,7 +71,7 @@ uv run python -m experiments.identify
 uv run python -m pytest -q tests/test_identify.py
 ```
 
-The analysis reads only public numerical inputs, checks their hashes and compares freshly generated results with 36 committed tables. It never downloads model weights or queries a model. To save a separate copy use `uv run python -m experiments.identify --export /path/to/empty-folder`. The wider project verifier is `uv run python -m experiments --check`.
+The analysis reads only public numerical inputs, checks their hashes and compares freshly generated results with 43 committed tables. It never downloads model weights or queries a model. To save a separate copy use `uv run python -m experiments.identify --export /path/to/empty-folder`. The wider project verifier is `uv run python -m experiments --check`.
 
 For maintainers who hold the two private arrays of saved responses, a separate export command can regenerate the numeric inputs. It requires the unmodified [DN-MOPD checkout](https://github.com/LiXin97/DN-MOPD/tree/7a973203a765f6d54ec6e5457debd5015f90b667) at that revision, including the reproduction folder. The original OpenBench folders are named `evidence-routing-v1` and `dn-rewrite-v1`.
 
@@ -82,3 +105,4 @@ These links preserve when the questions were written. Every extension follows in
 | [Math transfer and sample size](https://github.com/BrandeisPatrick/openbench/blob/1c30c9c74f5c3b7b654e7b98dcec1fdd7aecce0f/experiments/identify/transfer.md) | [Math transfer](results/math_summary.csv), [150 questions](results/paired_budget.csv) |
 | [Equal calls](https://github.com/BrandeisPatrick/openbench/blob/5ee7aac85a1e1b9d83c98e71cf334d9a2dce93c1/experiments/identify/allocation.md) | [Sampling](results/allocation.csv), [expected tokens](results/volume.csv) |
 | [Science questions](https://github.com/BrandeisPatrick/openbench/blob/6974bf3f1f730dda63c6d9df1f9cd95725873f92/experiments/identify/science.md) | [Stopping](results/stopping.csv), [science comparisons](results/science.csv) |
+| [Conditions for successful calibration](https://github.com/BrandeisPatrick/openbench/blob/ea59e92a6ed02057bf018a3b88bf2a457ab0f1f1/experiments/identify/bounds.md) | [Offset geometry](results/math_limits.csv), [resampling difference](results/math_difference.csv), [pretraining](results/pretraining.csv), [reference offsets](results/reference_offsets.csv), [selection](results/reference_choice.csv), [agreement](results/agreement.csv), [training seeds](results/seed_reuse.csv) |

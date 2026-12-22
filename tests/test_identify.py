@@ -377,3 +377,98 @@ def test_reported_offsets_match_every_individual_decision():
                     v = (get(b, right) - get(a, left)).reshape(-1, 12)
                     checks.append(companions.decide(t, v - t * z, "full")[0] == j - i)
                 assert all(checks) == (lo < z < hi)
+
+
+def test_offset_cell_search_and_anchored_band():
+    from experiments.identify import bounds
+
+    for x, y, t in itertools.product(range(-4, 6), range(-4, 6), range(1, 7)):
+        r = bounds.explain(x, y, t)
+        # Integer effects have cuts on the half-unit grid. Include open cells.
+        v = np.array([0, y, -x, y - x])
+        z = v[None, :] - np.arange(-15, 15.25, 0.25)[:, None]
+        ok = (abs(z) < t / 2) & (bounds.LABELS == 0)
+        ok |= (z > t / 2) & (bounds.LABELS == 1)
+        ok |= (z < -t / 2) & (bounds.LABELS == -1)
+        assert r["best_correct_out_of_four"] == int(ok.sum(axis=1).max())
+        assert r["first_rule_works_at_half_calibration"] == ok[60].all()
+        if r["offset_interval_relative_to_first_rule"]:
+            lo, hi = r["offset_interval_relative_to_first_rule"]
+            grid = np.arange(-15, 15.25, 0.25)
+            assert np.array_equal(ok.all(axis=1), (grid > lo) & (grid < hi))
+    with pytest.raises(ValueError):
+        bounds.explain(1.0, 1.0, 0.0)
+
+
+def test_reference_choice_sees_only_references_at_target_sizes():
+    from experiments.identify import companions, selection
+
+    def get(size, role):
+        if size == "9B":
+            v = 0 if role in selection.UNIT else 1 if role in selection.ADAPT else 0.5
+        else:
+            assert role in (companions.PRIMARY, "base")
+            v = 1
+        return np.full((1, 2, 6), v, dtype=float)
+
+    roles = [companions.PRIMARY, "base"]
+    _, _, picked, m, _ = selection.selection(get, "9B", "2B", "4B", roles)
+    assert m == 0.0 and picked["calibration"] == "base" and picked["central"] == "base"
+
+
+def test_math_limits_reproduce_all_original_comparisons():
+    from experiments.identify import bounds, transfer
+
+    names, x = records.read_grades(d.RESULTS / records.RAW)
+    data = predict.suite_means(x, boot=10)
+    cases, loss = bounds.math_contrasts(d.RESULTS, names, data)
+    _, scores = transfer.math_checks(d.RESULTS / transfer.MATH, names, data)
+    assert len(cases) == 48 and len(loss) == 2
+    for row in scores:
+        if row["reference"] == "none":
+            continue
+        ref = "initial" if row["reference"] == "base" else "math"
+        same = [
+            v
+            for v in cases
+            if v["units"] == "points" and all(v[k] == row[k] for k in ("cap", "train", "test"))
+        ]
+        assert len(same) == 3
+        assert sum(v[ref] for v in same) == row["estimate"]
+
+
+def test_reference_enumeration_and_controls():
+    from experiments.identify import companions, limits, selection
+
+    names, x = records.read_grades(d.RESULTS / records.RAW)
+    data = predict.suite_means(x, boot=2)
+    lengths = limits.token_means(records.read_tokens(d.RESULTS / records.TOKENS, names), boot=2)
+    long, short, summary, seeds = selection.run(names, data, lengths)
+    assert len(summary) == 18 and len(short) == 72
+    assert len(long) == 6 * (18 + 17 * 2)
+    assert all(r["reference"] != r["contrast"] for r in long)
+    assert all(len({r["fit"], r["left"], r["right"]}) == 3 for r in short)
+    assert [(r["test"], r["n"]) for r in seeds[:4]] == [("matched", 36)] * 3 + [("unmatched", 72)]
+    refs = companions.eligible(names)
+    get = limits.observations(names, data, lengths)
+    for c, cap in enumerate(d.CAPS):
+        for k in refs:
+            _, s, m = companions.experiment(names, get, c, "reference", k)
+            total = sum(
+                r["correct"]
+                for r in long
+                if r["cap"] == cap and r["contrast"] == "adaptive" and r["reference"] == k
+            )
+            assert total == s[0] + m[0]
+
+
+def test_bounds_decimal_ties_and_small_scales():
+    from experiments.identify import bounds
+
+    assert bounds.explain(0.1, 0.2, 0.3)["offset_interval_relative_to_first_rule"] is None
+    assert bounds.explain(1e-15, 1e-15, 1e-15)["best_correct_out_of_four"] == 4
+    assert bounds.explain(25.3, 10.5, 32.2)["offset_interval_relative_to_first_rule"] == (
+        -9.2,
+        -5.6,
+    )
+    assert bounds.explain(25.3, 10.5, 24.0)["first_rule_cutoff_interval"] is None

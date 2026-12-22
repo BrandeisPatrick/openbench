@@ -15,9 +15,13 @@ We compared Qwen3.5 models trained with two ways of weighting the same teachers.
 | Difference between two related students trained with a common recipe | 18 | 18 |
 | Difference between two related students, one trained with unit weights and one with adaptive weights | 1 | 9 |
 
-The common recipe added teacher imitation early in training. In a separate test, two nonadaptive weighting rules reproduced the signal. On other projects the method did poorly distinguishing mixed reinforcement learning from distillation. Treat the result as a controlled example of identifying a shift in emphasis. The data do not reveal how a private model was trained.
+The common recipe added teacher imitation early in training. Subtracting a balanced panel mean also worked when the observer could access all twelve comparisons per pair of sizes. In a separate test, two nonadaptive weighting rules reproduced the signal. On other projects the method did poorly distinguishing mixed reinforcement learning from distillation. Treat the result as a controlled example of identifying a shift in emphasis. The data do not reveal how a private model was trained.
 
 The [new analysis](experiments/identify/) combines earlier OpenBench measurements with a reanalysis of [Li et al.](https://arxiv.org/abs/2609.35347v1). It acquired no new responses. Run `uv run python -m experiments.identify` for this study alone.
+
+### A check for model developers
+
+If the same intervention has very different effects on two starting models, even a known baseline may fail to separate a change in training from a change in the model. The [calibration check](experiments/identify/#can-any-correction-work) takes three measured effects and reports whether a common correction can work on the observed scores. It requires labeled control runs.
 
 ## Separate study of code extraction
 

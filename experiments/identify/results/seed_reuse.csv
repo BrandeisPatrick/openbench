@@ -1,0 +1,9 @@
+cap,fit,test,n,correct
+16384,42,matched,36,36
+16384,43,matched,36,36
+16384,44,matched,36,36
+16384,all,unmatched,72,72
+8192,42,matched,36,34
+8192,43,matched,36,33
+8192,44,matched,36,32
+8192,all,unmatched,72,69
