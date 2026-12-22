@@ -62,3 +62,16 @@ def test_reduction_requires_replication():
     assert positive["function"]["initial"][0] == pytest.approx(100 / 3)
     negative = simulated(False)
     assert not (negative["repeated"] or negative["first_recovery"] or negative["limit_recovery"])
+
+
+def test_direction_of_change():
+    import numpy as np
+    from experiments.delivery import timing
+
+    a = np.array([1.0, 5.0, 9.0])
+    b = np.zeros(3)
+    c = np.array([4.0, 3.0, 2.0])
+    z = timing.operations({"47_48": a, "48_5": b, "5_55": c}, "function")
+    assert np.array_equal(z["earlier_minus_target"], a)
+    assert np.array_equal(z["target_minus_later"], -c)
+    assert np.array_equal(z["target_minus_flanks"], -(a + c) / 2)

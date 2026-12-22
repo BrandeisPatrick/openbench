@@ -23,6 +23,7 @@ CHECKS = (
     ("shift.release",),
     ("shift.reference",),
     ("delivery.assess",),
+    ("delivery.timing",),
 )
 
 
