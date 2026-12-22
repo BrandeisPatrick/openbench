@@ -607,3 +607,46 @@ def test_transfer_controls_are_unseen_rules():
     assert sum(r["alternative"] == "trust" for r in labels) == 6
     assert sum(r["alternative"] == "router" and r["mixture"] == "single" for r in labels) == 1
     assert len({(r["group"], r["mixture"], r["alternative"]) for r in labels}) == 15
+
+
+def test_scalar_suite_counts_and_triangle():
+    from experiments.identify import stress
+
+    names, blocks = records.read_grades(d.RESULTS / records.RAW)
+    results = list(stress.individual_suites(names, predict.suite_means(blocks, boot=4)))
+    assert len(results) == 2 * 2 * len(d.SUITES)
+    for r in results:
+        arr = blocks[r["suite"]][:, d.CAPS.index(r["cap"]), 0, :]
+        effect = []
+        for s in d.SIZES:
+            for label, role in (("fixed", r["rival"]), ("adaptive", specificity.ADAPT[0])):
+                assert r[s + "_" + label] == arr[:, names.index(d.model(s, role))].sum()
+            effect.append(r[s + "_adaptive"] - r[s + "_fixed"])
+        same_sign = min(effect) > 0 or max(effect) < 0
+        feasible = same_sign and 2 * max(map(abs, effect)) < sum(map(abs, effect))
+        assert (r["best"] == 12) == feasible
+        assert r["best"] >= r["companion"]
+        assert r["best_perfect"] <= 4 - r["empty_samples"]
+
+
+def test_common_perturbation_moves_every_occurrence():
+    from experiments.identify import stress, sun
+    from experiments.identify import sun_controls as sc
+
+    names, blocks = records.read_grades(d.RESULTS / records.RAW)
+    grades = predict.suite_means(blocks, boot=2)
+    t = np.array(list(map(float, sun.qwen(names, grades))))
+    records0 = list(sc.judgments())
+    results = list(stress.shared_input(names, grades))
+    assert len(results) == 72
+    for row in results:
+        key = row["profile"]
+        i = sc.DOMAINS.index(row["domain"])
+        values = {p: np.asarray(v[:3], dtype=float) / 100 for p, v in sun.SCORES.items()}
+        values[key][i] += row["sign"] * sc.SD[key][i] / (100 * np.sqrt(5))
+        correct = 0
+        for meta, expr, _ in records0:
+            x = sum(values[k] * n for k, n in expr.items())
+            correct += sc.call((x @ t) / (t @ t), 0.5) == meta["truth"]
+        assert correct == row["total"]
+        assert row["affected"] == sum(key in expr for _, expr, _ in records0)
