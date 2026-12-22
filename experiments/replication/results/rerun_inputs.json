@@ -1,0 +1,25 @@
+{
+  "code": "87af69c0ebc325dbe3cd2dfb3b65f10198407196cdc32cfeecdcb571e955082a",
+  "earlier": {
+    "q4_merge": "2d69d7e73fcd9d0dd55f9a310491c370f8f23de10b9cd14d76f4dd06dc264757",
+    "q4_mopd": "cff50b7ed612c07950f2dd33e80e36235344e0d9ad01ec1f6a9eba84871d82c8",
+    "q8_merge": "86446cc1fbe979fdf8d060b6987f106127d7dc1571c8d7999059720cfb9a8e7d",
+    "q8_mopd": "281b40197c601eecbf9ff126d1293f2435e1302c19c42c0bc1f208beb7ebf4b4",
+    "q9_parent": "aba879127c4a1bb60dcfe1248d46747ffc9ba4b74d6d7259507f6264456ba17a",
+    "sm_merge": "86b0ffee11231b2e18d401e6a0a8f7e0d4fea5cbf7bbc9915dad0644a2446306",
+    "sm_mopd": "d20b8a10447c118c6664dc3310c0355df11dd7fd6d98d1666ac2f8b5d00ecd30"
+  },
+  "items": "89a9eafd9403f47bce558d9bb5f66dcfaae17b4c5c6b986e99e15a0d1dac3469",
+  "later": {
+    "q9_base": "fd15f9911d4cf144a823718cd80f316e611d482df9128ff8be0c973321444baf",
+    "q9_code": "e0046193e6e4fa3bcaa763c15646d9a955893e17df529b6988d70efbd199044d",
+    "q9_if": "ef51d7c4d3d9f133b870d6b34231336a4ecfdc1d161454d53b79ce6d3bcb8582",
+    "q9_math": "875932ffbacbed2a941cea8ba435f07c9267ce4dd5429e96215c749ce9a2b3b8"
+  },
+  "model": [
+    "Qwen/Qwen3.5-9B",
+    "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+  ],
+  "plan": "6b2908c298ccac2d43aee8977f0308102bf9d388d13c03b3699b01b5abf82852",
+  "responses_per_run": 1152
+}

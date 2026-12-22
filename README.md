@@ -1,8 +1,14 @@
 # OpenBench
 
-Can we tell whether an update combined specialists through multi-teacher on-policy distillation (MOPD) or mixed reinforcement learning (RL)? We test that inference on open checkpoints with documented histories. No Claude Opus releases were evaluated.
+Can we tell whether an update combined specialists through multi-teacher on-policy distillation (MOPD), mixed reinforcement learning (RL) or merging weights directly? We test that inference on open checkpoints with documented histories. No Claude Opus releases were evaluated.
 
-[Read the working paper](https://github.com/BrandeisPatrick/manuscripts/blob/main/openbench/paper.pdf) · [Probe set](experiments/evidence/cases.tsv) · [Training comparisons](experiments/evidence/protocol.md) · [Results](experiments/evidence/results/)
+[Read the working paper](https://github.com/BrandeisPatrick/manuscripts/blob/main/openbench/paper.pdf) · [Probe set](experiments/evidence/cases.tsv) · [Training comparisons](experiments/evidence/protocol.md) · [Replication results](experiments/replication/results/)
+
+## A change in the merge reverses the result
+
+We [predicted](https://github.com/BrandeisPatrick/openbench/blob/877d38de9b020a0a6ae1588cc7959816aeece9a9/experiments/replication/protocol.md) that a distilled student would resemble its instruction teacher more than two merges when asked to rewrite a problem. Across 96 new situations the student scored 1.40 points above the mean of the three specialists and 1.12 points below the model that added their full weight changes to the parent. This order held at 2B, 4B and 9B. The same teachers produced both merges. The [replication](experiments/replication/) collected 172,800 openings from 30 configurations.
+
+The student scored 1.89 points above its parent, yet changing how much weight each teacher received during distillation gave an inconclusive −0.12-point difference. A score built from other projects without using teacher responses [missed all six student comparisons](experiments/replication/results/transfer.csv). These results limit what we can infer about training history from a positive change in teacher resemblance.
 
 ## Do the same questions improve across training seeds?
 
@@ -38,7 +44,7 @@ We [specified a separate study](https://github.com/BrandeisPatrick/openbench/blo
 
 The [8B student exceeded mixed RL](experiments/evidence/routing/) by 3.16 points in relative agreement with the assigned teacher (95% interval +1.53 to +4.89). At 4B this difference was −1.00. One of seven controls passed the teacher test. Without teacher access the 8B contrast passed, as did six of twelve controls.
 
-The clearest pattern appeared on rewriting, a task selected after seeing the breakdown. Each of three students ranked above all its alternatives, producing eight positive gaps. These results depended on the reference models. For the 8B student against mixed RL, the [rewrite gap](experiments/evidence/routing/reference.md) fell from +6.97 with its own teachers to +0.14 with the project's 4B specialists and −0.68 with another project's specialists. Two merges also outranked their parents with the original teachers. This finding needs independent replication.
+The clearest pattern appeared on rewriting, a task selected after seeing the breakdown. Each of three students ranked above all its alternatives, producing eight positive gaps. These results depended on the reference models. For the 8B student against mixed RL, the [rewrite gap](experiments/evidence/routing/reference.md) fell from +6.97 with its own teachers to +0.14 with the project's 4B specialists and −0.68 with another project's specialists. Under the original references, three merges outranked their parents on average and two did so under both wordings. This observation motivated the [replication](experiments/replication/).
 
 ## Explicit length requests
 
@@ -46,22 +52,24 @@ We [fixed a separate test](https://github.com/BrandeisPatrick/openbench/blob/2b9
 
 [L1-Exact](experiments/evidence/budgets/) gained 72.9 points over its parent at 1.5B and 75.0 at 7B with the published request. With a paraphrase, the gains were −3.1 and 43.2. The ordinary math RL control passed on neither wording. The original test passed at 1.5B, but the prespecified transfer requirement across wordings and sizes failed.
 
-## Reproduce the calibration
+## Reproduce the results
 
-Use Python 3.12. Verify all new results offline from the public counts.
+From the repository root with Python 3.12, verify all public numerical analyses offline. This includes the previous reporting and question-order studies, the six calibration panels and the separate [reanalysis of published grades](experiments/weighting/).
 
 ```sh
 uv sync
-uv run python -m experiments.evidence --check
+uv run python -m experiments --check
 ```
 
-One command runs all five studies on a prepared GPU. The 36 original configurations and six additional checkpoints use a common weights cache.
+### Run all calibration checkpoints
+
+Use the [inference environment](experiments/evidence/README.md) with an 80 GB GPU and space for the combined weight cache. The two panel guides separately allow 550 GB and 420 GB of working space. For a single combined run, allow roughly 1 TB. The following command starts or resumes all six calibration panels in sequence.
 
 ```sh
-python -m experiments.evidence --run
+python -m experiments --run
 ```
 
-The [run guide](experiments/evidence/README.md) covers the vLLM environment, model pins, data files, independent checks and output interpretation. The command does not start a rental or upload any files. Raw responses and generated calculations stay private. The public files contain numerical outcomes, summaries and checksums. The five studies add 1,401,984 responses, counting reused choices once. The two earlier studies add 76,032.
+With no flag, the command previews the plan without inference. Use `--verify` to check existing private records. Pass `--out /path/to/runs` to select a different parent directory for the six run folders. This entry point does not rent hardware, upload results or overwrite the public summaries. For only the [new replication](experiments/replication/), use `python -m experiments.replication --run`. The earlier pilot and reporting studies have separate acquisition commands below.
 
 ## Earlier reporting studies
 
