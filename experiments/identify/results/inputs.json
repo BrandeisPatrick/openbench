@@ -1,0 +1,61 @@
+{
+  "grades": {
+    "credit": "Adapted from Xin Li et al. (2026), Beyond Teacher Assignment, per-question evaluation records. CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Converted to counts for correctness and cap hits.",
+    "draws": 3095680,
+    "items": 1243,
+    "models": 80,
+    "source": "https://github.com/LiXin97/DN-MOPD/tree/7a973203a765f6d54ec6e5457debd5015f90b667/reproduce",
+    "source_sha256": "c467138b30c96082c8d2f14fb289c557b9ea4f17d249b8d0d91c6f2bc7d470c5",
+    "suites": [
+      "aime25",
+      "aime26",
+      "lcb_v5",
+      "lcb_v6",
+      "ifeval",
+      "ifbench"
+    ]
+  },
+  "openings": {
+    "sources": {
+      "d2_base": "fd6acc579b51b6150d7e0af2a2a0181c0c078087d08178aa136051f95220e58c",
+      "d2_label80": "69f303cba5f300222e1bd57925e993c5b44d42e949d48106fb2637741ff8d17e",
+      "d2_mean": "3346dbcd8d1575b849e78855f9f95ad96106b5135b8d336daf16ff747e718198",
+      "d2_sum": "ecae0a3efb344f7bcd649beaff28c621d4e438d6881f1c2bd3d4004a3b86a8cf",
+      "d4_base": "e347cd6bf06ca5baee02016cf7f406517a11fb8e05f7ed6cca1f92e523994588",
+      "d4_label80": "f6d789456f075e10bb2b20ed56ad6cd395930a2d5b40a96d565865e0797ac51c",
+      "d4_mean": "f6cc0f631792495fe18446d7fa839daae8ec1e5156d989621c46958025b3f7fa",
+      "d4_sum": "76fcd3084160efc2638b7c505f12918fb389cf744571923f76076ea522fd7b3a",
+      "d9_base": "fd15f9911d4cf144a823718cd80f316e611d482df9128ff8be0c973321444baf",
+      "d9_label80": "69c9099fd614c88322074d0df6d75a799693012167dbc456024d03d8569cdc45",
+      "d9_mean": "fa92f53ee683670fe1f81011ac4dfd3a0df8dd2ecc43fb27e9f07bf675946eea",
+      "d9_sum": "88b7a5b0096d6da180cd483a7204e161fe74314821d3c6c8c2b0a51a94a8b627",
+      "ol_dpo": "548780b5379eb6f2f85f40e13fbcf313453a3a961b2ea13faf8a2e5aa68039f6",
+      "ol_rlvr": "047428f6b81269469d0b2009cac12c9b33d3a001e0c1a028c246bd553aca7bff",
+      "ol_sft": "f74f1d255a8b1d0f57cc67d9fc2d5393dadcbe681a2b142dab1150dcb20680e8",
+      "q4_merge": "2d69d7e73fcd9d0dd55f9a310491c370f8f23de10b9cd14d76f4dd06dc264757",
+      "q4_mix": "1caf47df58f2dc0c3d99a523b77d1694956af6b0c6ef3602f62600713af4a0c8",
+      "q4_mopd": "cff50b7ed612c07950f2dd33e80e36235344e0d9ad01ec1f6a9eba84871d82c8",
+      "q4_parent": "fe31c48bf58ccde59fc9c92d120951140eb37599d8a12448a7f71fa8007527a8",
+      "q8_merge": "86446cc1fbe979fdf8d060b6987f106127d7dc1571c8d7999059720cfb9a8e7d",
+      "q8_mix": "044c92f59ac91d7f800f5b64b3b7d643b9d7bf97b5e3d3c496928470c822b718",
+      "q8_mopd": "281b40197c601eecbf9ff126d1293f2435e1302c19c42c0bc1f208beb7ebf4b4",
+      "q8_parent": "edd1da2b39b7496540d0b5378993e442de90ff9aa9d2bb78b32c0ce5b366621d",
+      "q9_mix": "452d0a8fe08be1913c7ae6d280873344352f395190a4ef629873c78bb2a7e594",
+      "q9_mopd": "837b07efe87fe9da56797628c1261fcbaca58e2709b0eb599d3250cb84f44266",
+      "q9_parent": "aba879127c4a1bb60dcfe1248d46747ffc9ba4b74d6d7259507f6264456ba17a",
+      "sm_merge": "86b0ffee11231b2e18d401e6a0a8f7e0d4fea5cbf7bbc9915dad0644a2446306",
+      "sm_mopd": "d20b8a10447c118c6664dc3310c0355df11dd7fd6d98d1666ac2f8b5d00ecd30",
+      "sm_parent": "db8bb270c570d799d2d14393ffd281846a2ecd572d00aecd4c4f6794c03a5996",
+      "tu_dpo": "b5b6906ddff7b97723af1cd620b60af89e03905a6132bbdde678aa0b3e0cb6bb",
+      "tu_rlvr": "96f9bc5aa9b03de1fb78ae17b7b7673b4d6ed1cd86c1fb79d38bc47d9ff1a400",
+      "tu_sft": "3bb0ea870a222d14718210ab879dc9a0735d5e57f6d0c33414b47754b08b1f7d"
+    },
+    "unique_replies": 36864
+  },
+  "plan": "26a67e714ff430ea4f66ce5588828cfadbf9e53a",
+  "protocol_sha256": "6b3171d1779d8fdfd2c4e94fe9a09a1b4922a5c4aab97217367df4af1a24a832",
+  "sha256": {
+    "counts.csv.gz": "44400b923cfc85debcba81e93faf8efcbd41b1b53af49c107a625793e81e375e",
+    "openings.csv": "c5d3b42c7171cdb47c10d8487a95c6d882f28ade8d202516c30211fe4697af92"
+  }
+}

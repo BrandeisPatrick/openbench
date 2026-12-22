@@ -1,0 +1,86 @@
+"""Rebuild the exploratory identification and forecasting studies from numerical inputs."""
+
+import argparse
+import csv
+import io
+import math
+from pathlib import Path
+
+from . import design, practical, predict, records, specificity, tuning
+
+
+def encode(rows):
+    rows = list(rows)
+    if not rows:
+        raise ValueError("Empty release")
+    text = io.StringIO()
+    writer = csv.DictWriter(text, fieldnames=list(rows[0]), lineterminator="\n")
+    writer.writeheader()
+    for r in rows:
+        for x in r.values():
+            if isinstance(x, float) and not math.isfinite(x):
+                raise ValueError("Nonfinite estimate")
+        writer.writerow({k: (f"{v:.10f}" if isinstance(v, float) else v) for k, v in r.items()})
+    return text.getvalue()
+
+
+def run(folder):
+    info = records.verify(folder)
+    names, blocks = records.read_grades(folder / records.RAW)
+    text = records.read_openings(folder / records.OPEN)
+    predictions = predict.openings(text)
+    data = predict.suite_means(blocks)
+    guesses, accuracy, checks = predict.controlled(data, names)
+    f, s, summary = tuning.evaluate(names, data)
+    utility = list(practical.benchmark_resampling(data, names))
+    practical.consistency(utility, summary)
+    extended, components, direct = specificity.expanded(data, names)
+    print(
+        "Verified",
+        info["grades"]["models"],
+        "published configurations and",
+        info["openings"]["unique_replies"],
+        "local-study openings using numeric inputs.",
+    )
+    return {
+        "opening_predictions.csv": predictions,
+        "opening_summary.csv": list(predict.opening_summary(predictions)),
+        "predictions.csv": guesses,
+        "accuracy.csv": accuracy,
+        "controls.csv": checks,
+        "forecast.csv": f,
+        "selection.csv": s,
+        "tuning.csv": summary,
+        "alternatives.csv": extended,
+        "factors.csv": components,
+        "specialty_baseline.csv": direct,
+        "permutations.csv": list(specificity.permutation_reference(data, names)),
+        "transitions.csv": specificity.transitions(data, names),
+        "budget.csv": list(practical.small_budget(names, blocks, data)),
+        "utility.csv": utility,
+        "opening_stability.csv": list(practical.opening_resampling(text)),
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--export", type=Path, help="Export recomputed estimates to an empty directory"
+    )
+    args = parser.parse_args()
+    files = run(design.RESULTS)
+    if args.export:
+        args.export.mkdir(parents=True, exist_ok=True)
+        if any(args.export.iterdir()):
+            raise ValueError("Use a fresh export directory")
+    for f, rows in files.items():
+        out = encode(rows)
+        if args.export:
+            (args.export / f).write_text(out)
+        elif out != (design.RESULTS / f).read_text():
+            raise ValueError("Changed results for " + f)
+    print("Exported" if args.export else "Verified", len(files), "analyses.")
+
+
+if __name__ == "__main__":
+    main()

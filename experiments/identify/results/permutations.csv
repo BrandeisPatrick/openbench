@@ -1,0 +1,5 @@
+task,observed,at_least,permutations,min_correct,max_correct
+teacher,8,6,216,1,8
+integration,6,12,216,1,6
+routing,4,84,216,1,5
+weight,16,2,8,4,16
