@@ -98,3 +98,16 @@ def test_lengths_do_not_peek_past_window():
     assert measure(x, 128)[3] == pytest.approx(measure(x, 64)[3])
     with pytest.raises(ValueError):
         measure(x, 31)
+
+
+def test_synthetic_extraction_examples():
+    import json
+
+    from experiments.delivery import inspection
+
+    records = json.loads((design.ROOT / "examples.json").read_text())
+    assert len(records) == 8
+    for row in records:
+        yes, strict = parse.flags(row["reply"], "max_tokens")[:2]
+        assert (yes, strict) == (row["extract"], row["closed"]), row["name"]
+        assert inspection.potential_cut(row["reply"])[1] == row["suffix"]

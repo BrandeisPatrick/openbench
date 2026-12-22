@@ -1,0 +1,58 @@
+[
+  {
+    "name": "main return before a cut-off example",
+    "reply": "```python\ndef subtotal(price, count):\n    return price * count\n\nprint(subtotal(3,",
+    "extract": true,
+    "closed": false,
+    "suffix": false
+  },
+  {
+    "name": "complete block followed by a cut-off explanation",
+    "reply": "```python\ndef subtotal(price, count):\n    return price * count\n```\nThe function above returns a",
+    "extract": true,
+    "closed": true,
+    "suffix": false
+  },
+  {
+    "name": "partial expression",
+    "reply": "```python\ndef subtotal(price, count):\n    return price *",
+    "extract": false,
+    "closed": false,
+    "suffix": false
+  },
+  {
+    "name": "identifier cut inside a return expression",
+    "reply": "```python\ndef subtotal(price, count):\n    return price * coun",
+    "extract": true,
+    "closed": false,
+    "suffix": true
+  },
+  {
+    "name": "helper but no requested subtotal",
+    "reply": "```python\ndef is_valid(price):\n    return price >= 0\n\ndef subtotal(price, count):\n    if not is_valid(price):",
+    "extract": true,
+    "closed": false,
+    "suffix": false
+  },
+  {
+    "name": "conditional return alone",
+    "reply": "def subtotal(price, count):\n    if count == 0:\n        return 0",
+    "extract": true,
+    "closed": false,
+    "suffix": false
+  },
+  {
+    "name": "complete plain definition",
+    "reply": "def subtotal(price, count):\n    return price * count",
+    "extract": true,
+    "closed": false,
+    "suffix": false
+  },
+  {
+    "name": "incorrect arithmetic inside a complete block",
+    "reply": "```python\ndef subtotal(price, count):\n    return price + count\n```",
+    "extract": true,
+    "closed": true,
+    "suffix": false
+  }
+]

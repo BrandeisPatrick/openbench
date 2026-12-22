@@ -72,3 +72,16 @@ def test_integer_sign_flips():
     assert paired_tail([1, -1, 2, -2]) == 1
     with pytest.raises(ValueError):
         paired_tail([1.0, 0.5, 0])
+
+
+def test_two_readers_score_the_same_replies():
+    from experiments.delivery import readers
+
+    rows = list(readers.exclusions())
+    assert len(rows) == 20
+    for row in rows:
+        n, primary, strict, extra, reach, open_block, both = row[4:]
+        assert n in (96, 384)
+        assert primary - strict == extra
+        assert both <= min(reach, open_block) <= extra
+        assert 0 <= reach + open_block - both <= extra
