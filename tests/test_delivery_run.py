@@ -61,3 +61,14 @@ def test_reject_bad_result_sets():
     rows[0]["result"]["message"]["model"] = "unplanned"
     with pytest.raises(ValueError):
         run.reduce_results(rows)
+
+
+def test_integer_sign_flips():
+    from experiments.delivery.heldout import paired_tail
+
+    assert paired_tail([0, 0, 0]) == 1
+    assert paired_tail([1, 2, 0]) == 0.5
+    assert paired_tail([1, 1, 1, 1]) == 0.125
+    assert paired_tail([1, -1, 2, -2]) == 1
+    with pytest.raises(ValueError):
+        paired_tail([1.0, 0.5, 0])

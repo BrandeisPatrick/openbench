@@ -25,6 +25,7 @@ CHECKS = (
     ("delivery.assess",),
     ("delivery.timing",),
     ("delivery.inspection",),
+    ("delivery.heldout",),
     ("shift.windows",),
 )
 

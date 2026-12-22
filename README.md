@@ -16,6 +16,8 @@ The preselected update scored **3.23 points below** the average of its neighbors
 
 The same 512-token cap had different consequences for code. We could extract a Python function with an argument and a return expression in 378 of 384 replies for 4.8 and 317 for 5. [This exploratory check](experiments/delivery/) examines structure, without executing code or measuring correctness.
 
+**The gap did not meet our replication rule.** On 48 other problems, the 512-token extraction counts were 96/96 and 93/96. Both models reached 96/96 when asked for code first or given more tokens. This leaves too few misses to infer that either intervention reliably closed the primary gap. Requiring an intact code block made the difference larger, with 93 versus 75 successes in the original follow-up condition. See the [controlled comparison](experiments/delivery/), [protocol](experiments/delivery/protocol.md) and [decision](experiments/delivery/results/heldout_status.json). Across the two Opus experiments we obtained 9,024 responses, including refusals. The estimated Batch cost was $27.73.
+
 ## Earlier tests of training attribution
 
 We compared multi-teacher on-policy distillation (MOPD), mixed reinforcement learning (RL) and weight merging where matched checkpoints were available. The test with known specialists [passed in four of eight student comparisons and flagged one of seven controls](experiments/evidence/routing/results/decision.json). The objective required eight passes and no false alarms. The [new open replication](experiments/replication/) tests two merges. It lacks a matched mixed-RL checkpoint.

@@ -1,4 +1,25 @@
-# Did the reply include a Python function?
+# Python function extraction under a fixed budget
+
+## Did the initial gap repeat on 48 different problems?
+
+**The prespecified replication failed.** The initial 4.8-to-5 gap was 15.89 percentage points on 96 problems. With 48 different problems and two different coding instructions, the gap fell to 3.125 points under the same cap. The adjusted interval includes zero. The [protocol](https://github.com/BrandeisPatrick/openbench/blob/20a969802550807d0e11307510b942d468d42aaa/experiments/delivery/protocol.md), prompts, order and decision code preceded the new requests. All 1,536 follow-up requests returned results. One Opus 5 refusal counts as a failure.
+
+| Opus | 512 standard | 512 code first | 1,536 standard | 1,536 code first |
+|---|---:|---:|---:|---:|
+| 4.7 | 96 / 89 | 95 / 94 | 96 / 86 | 95 / 94 |
+| 4.8 | 96 / 93 | 96 / 96 | 96 / 95 | 96 / 96 |
+| 5 | 93 / 75 | 96 / 93 | 96 / 96 | 96 / 96 |
+| 5.5 | 86 / 65 | 96 / 90 | 96 / 96 | 96 / 94 |
+
+Each cell gives two counts out of 96, **extracted / extracted in a closed parseable code block**. The first is primary. At 512 tokens with the standard request, all three extra misses on Opus 5 came from two situations. The prespecified 4.8-minus-5 gap, its reduction with the code-first instruction and its reduction with a larger budget were all 3.125 points, with 98.33% intervals [0, 9.375]. None met the positive-lower-bound rule. The other three settings yielded 96 of 96 at both releases. These observations cannot establish equivalence. In the secondary closed-block check, the gap shrank from 18.75 points to 3.125 with the code-first instruction at 512 tokens.
+
+The [paired checks](results/paired_counts.csv) record only two unequal problems for the primary comparison and give an exploratory two-sided sign-flip probability of 0.50 under symmetry of the paired differences. The [comparison of panels](results/comparison_panels.csv) provides an extra check on the number of draws and instruction placement. It resamples the two problem sets independently within topics. The panels differ in problem content, wording, placement and sampling, so we cannot attribute their difference to just one factor.
+
+- [Every response indicator](results/heldout_items.csv), [cell estimates](results/heldout_levels.csv), [contrasts](results/heldout_gaps.csv), [decision](results/heldout_status.json) and [acquisition hashes](results/heldout_inputs.json).
+- From the repository root run `uv run python -m experiments.delivery.heldout` to verify the plan, all public numbers and the extra checks offline. The optional `--write` rewrites only the two exploratory diagnostic tables. `uv run python -m experiments.delivery.run` previews the exact schedule without a network call.
+- A new paid replication requires an authenticated ant CLI profile, model availability and a cost check. Only `--submit` on the run module creates a paid batch. The `--collect` option retrieves that job. The command guards against duplicate orders by reserving the run directory. Custodians with the private records can regenerate tables via `uv run python -m experiments.delivery.assess --panel heldout --export`. The observed 1,536 requests added $6.76 at posted Batch rates.
+
+## Discovery on the original 96 situations
 
 In the [six-release comparison](../shift/) we noticed that the number of closed Markdown code blocks dropped sharply. Closure alone can conceal a function which is complete inside a reply cut off during a later example. We therefore parsed the visible text without executing any generated code.
 
@@ -15,7 +36,7 @@ Counts are out of 384 replies per release. Every row uses the 512-token cap. Cod
 
 The exploratory difference between 4.8 and 5 was 15.89 percentage points [11.20, 20.57] for extraction and 46.09 [39.06, 52.86] for fence closure. These outcomes were selected after seeing the study. [Levels](results/discovery_levels.csv) and [paired gaps](results/discovery_gaps.csv) use the 96 situations as sampling units. The extra settings on a 24-situation subset (96 replies each) bring the [reused total](results/discovery_items.csv) to 2,496. This analysis adds no model calls.
 
-From the repository root, `uv run python -m experiments.delivery.assess` recomputes the statistics offline. Only a custodian with the original private outputs can run the parser anew using `--export`. The [protocol](protocol.md) separates discovery from a prospective test of the effect of a larger output budget or a request for code first.
+From the repository root, `uv run python -m experiments.delivery.assess` recomputes the statistics offline. Only a custodian with the original private outputs can run the parser anew using `--export`. The [protocol](protocol.md) separates discovery from the subsequent controlled test.
 
 ## When do the two changes occur?
 

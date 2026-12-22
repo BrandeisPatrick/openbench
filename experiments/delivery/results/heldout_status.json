@@ -1,0 +1,59 @@
+{
+  "first_recovery": false,
+  "function": {
+    "both_gain_5": [
+      3.125,
+      0.0,
+      8.333333333333332
+    ],
+    "both_gap": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "both_reduction": [
+      3.125,
+      0.0,
+      8.333333333333332
+    ],
+    "first_gain_5": [
+      3.125,
+      0.0,
+      8.333333333333332
+    ],
+    "first_gap": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "first_reduction": [
+      3.125,
+      0.0,
+      9.375
+    ],
+    "initial": [
+      3.125,
+      0.0,
+      9.375
+    ],
+    "limit_gain_5": [
+      3.125,
+      0.0,
+      8.333333333333332
+    ],
+    "limit_gap": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "limit_reduction": [
+      3.125,
+      0.0,
+      9.375
+    ]
+  },
+  "limit_recovery": false,
+  "n": 1536,
+  "repeated": false,
+  "subset_cost_usd": 6.7558395
+}
