@@ -23,6 +23,7 @@ from . import (
     selection,
     specificity,
     sun,
+    sun_controls,
     transfer,
     tuning,
 )
@@ -86,6 +87,9 @@ def run(folder):
     if records.src.digest(design.ROOT / "sun.md") != sun.PLAN_HASH:
         raise ValueError("Unexpected external transfer design")
     external_calls, external_effects, external_summary_sun = sun.run(names, data)
+    if records.src.digest(design.ROOT / "sun_controls.md") != sun_controls.PLAN_HASH:
+        raise ValueError("Unexpected external control design")
+    axes, robustness, replacements = sun_controls.run(names, data)
     print(
         "Verified",
         info["grades"]["models"],
@@ -101,6 +105,9 @@ def run(folder):
         "offsets.csv": windows,
         "sun_calls.csv": external_calls,
         "sun_effects.csv": external_effects,
+        "sun_axes.csv": axes,
+        "sun_perturbations.csv": robustness,
+        "sun_replacements.csv": replacements,
         "sun_summary.csv": external_summary_sun,
         "rival_order.csv": rival_rows,
         "rival_summary.csv": rival_summary,

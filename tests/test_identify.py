@@ -557,3 +557,53 @@ def test_external_comparison_accounts_for_every_case():
     for r in geometry:
         assert r["fit"] not in (r["left"], r["right"])
         assert r["ordered"] == (r["x"] > 0 and r["y"] > 0)
+
+
+def test_transfer_threshold_ties_and_hindsight():
+    from experiments.identify import sun_controls as s
+
+    records = [(dict(change="both", truth=label), None, None) for label in (-1, 0, 1)]
+    x = [-s.F(4), s.F(2), s.F(3)]
+    assert s.call(s.F(-3), 3) == -2
+    assert s.grid(records, x, 2)["total"] == 2
+    ideal = s.optimistic(records, x)
+    assert ideal["total"] == 3 and 2 < ideal["halfwidth"] < 3
+
+
+def test_transfer_perturbations_bound_observed_cases():
+    from experiments.identify import sun
+    from experiments.identify import sun_controls as s
+
+    names, blocks = records.read_grades(d.RESULTS / records.RAW)
+    grades = predict.suite_means(blocks, boot=1)
+    t = sun.qwen(names, grades)
+    rows = list(s.judgments())
+    stress = list(s.perturbations(rows, t))
+    results, _, _ = sun.run(names, grades)
+    projected = [r for r in results if r["view"] == "qwen_domains" and r["reference"] == "uniform"]
+    assert len(stress) == len(projected) == 24
+    for r, (meta, expr, v), p in zip(stress, rows, projected, strict=True):
+        assert all(p[k] == r[k] for k in meta)
+        assert p["predicted"] == r["predicted"]
+        assert len(expr) == 4 and set(expr.values()) == {-1, 1}
+        assert r["math_call"] == s.call(v[0], t[0] / 2)
+        radius = r["pp_to_cut"]
+        assert p["stable"] == (radius > 0.005)
+        side = 1 if abs(r["score"]) < 0.5 else -1
+        move = side * np.sign(r["score"]) * 4
+        z = np.array(list(map(float, v)))
+        axis = np.array(list(map(float, t)))
+        shifted = z + move * radius
+        assert abs(shifted @ axis / (axis @ axis)) == pytest.approx(0.5)
+        maximum = sum(np.array(s.SD[m]) @ axis for m in expr) / 100 / np.sqrt(5)
+        assert maximum / (axis @ axis) == pytest.approx(r["worst_shift"])
+
+
+def test_transfer_controls_are_unseen_rules():
+    from experiments.identify import sun_controls as s
+
+    labels = list(s.substitute([s.F(1), s.F(2), s.F(4)]))
+    assert len(labels) == 15
+    assert sum(r["alternative"] == "trust" for r in labels) == 6
+    assert sum(r["alternative"] == "router" and r["mixture"] == "single" for r in labels) == 1
+    assert len({(r["group"], r["mixture"], r["alternative"]) for r in labels}) == 15

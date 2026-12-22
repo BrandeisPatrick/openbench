@@ -1,0 +1,16 @@
+rule,measure,halfwidth,both,model,prompts,total
+fixed_axis,012,0.5000000000,8,8,7,23
+fixed_axis,021,0.5000000000,7,8,8,23
+fixed_axis,102,0.5000000000,7,7,7,21
+fixed_axis,120,0.5000000000,6,4,8,18
+fixed_axis,201,0.5000000000,6,5,8,19
+fixed_axis,210,0.5000000000,5,4,8,17
+source,math,1.8041087963,8,8,7,23
+oracle,math,1.1900000000,8,8,8,24
+source,code,0.8115515002,7,6,8,21
+oracle,code,0.7100000000,8,7,8,23
+source,instruction,0.1002890309,3,5,5,13
+oracle,instruction,1.5750000000,6,4,8,18
+source,mean,0.9053164425,6,6,8,20
+one_point,mean,1.0000000000,6,6,8,20
+oracle,mean,1.3783333333,7,7,8,22

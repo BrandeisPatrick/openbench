@@ -69,6 +69,22 @@ The [sensitivity results](results/rival_summary.csv) report every one of six mea
 
 The `best` columns allow a separate optimal offset in each question resample. The `ordered` columns count size pairs in which both projected effects are positive. Each table includes calibration failures, scored as unresolved for the affected pair. In the AIME cap-rate test against the constant alternative, six of 2,000 resamples at 16K and one at 8K had a zero calibration contrast on at least one pair. The `imitator` and `imitator42` rows count agreement with the movement from unit to unequal weights, using three calibration seeds and one calibration seed respectively. The `specific` rows score the direct algorithm contrast.
 
+## External study with different students, teachers and prompts
+
+We applied a related diagnostic to the five-seed means of [Sun et al., Table 11](https://arxiv.org/abs/2609.23697v4). Uniform gives every teacher the same weight on each token. TrustMOPD adapts teacher weights using the current prefix. The authors found aggregate gains from TrustMOPD. We ask whether an observer can tell which student received it. These experiments change the weighting algorithm and the setting. They provide a second application of the calibration idea.
+
+| Change across the test pair | No reference | Initial students | Uniform reference | Uniform reference with Qwen calibration |
+|---|---:|---:|---:|---:|
+| Family, teachers and prompt source | 2/8 | 3/8 | 6/8 | 8/8 |
+| Family and teachers | 2/8 | 4/8 | 5/8 | 8/8 |
+| Prompt source | 7/8 | 7/8 | 8/8 | 7/8 |
+
+For each row, the first three scores use the third Sun condition for calibration. Each condition has two prompt mixtures. The Uniform reference uses the other mixture at the same two test conditions. In the [first row](sun.md), the reference reduced false alarms from four to one and improved on the starting models. The final column uses the average Qwen3.5 accuracy change from unit to adaptive weighting in math, code and instruction following. The [24 classifications](results/sun_perturbations.csv) depend on only 12 trained mean vectors that also serve as references.
+
+**Three limits on transfer.** The Qwen math effect alone made identical decisions, including the one error. Each three-domain decision survived the precision of the printed numbers, but each could change under a separate worst-case perturbation of up to one reported standard error per input mean. This is a sensitivity check with unknown correlations. It estimates no probability of error. The same Qwen direction flagged adoption of TrustMOPD in a [label-routing control](results/sun_replacements.csv) where the trainer selected one teacher per prompt.
+
+The [transfer code](sun.py) contains differences in hundredths of a point from Sun's original initial student. The [supplementary checks](sun_controls.py) use standard deviations from Table 11 and contrasts from Table 1. These are new calculations on published numbers. The external comparison was recorded after reading the paper and before calculating the classifications. The subsequent baselines and sensitivity checks followed those results.
+
 ## Reproduction
 
 Use Python 3.12 with the development dependencies from this repository. From its root run
@@ -79,7 +95,7 @@ uv run python -m experiments.identify
 uv run python -m pytest -q tests/test_identify.py
 ```
 
-The analysis reads only public numerical inputs, checks their hashes and compares freshly generated results with 45 committed tables. It never downloads model weights or queries a model. To save a separate copy use `uv run python -m experiments.identify --export /path/to/empty-folder`. The wider project verifier is `uv run python -m experiments --check`.
+The analysis reads only public numerical inputs, checks their hashes and compares freshly generated results with 51 committed tables. It never downloads model weights or queries a model. To save a separate copy use `uv run python -m experiments.identify --export /path/to/empty-folder`. The wider project verifier is `uv run python -m experiments --check`.
 
 For maintainers who hold the two private arrays of saved responses, a separate export command can regenerate the numeric inputs. It requires the unmodified [DN-MOPD checkout](https://github.com/LiXin97/DN-MOPD/tree/7a973203a765f6d54ec6e5457debd5015f90b667) at that revision, including the reproduction folder. The original OpenBench folders are named `evidence-routing-v1` and `dn-rewrite-v1`.
 
@@ -115,3 +131,5 @@ These links preserve when the questions were written. Every extension follows in
 | [Science questions](https://github.com/BrandeisPatrick/openbench/blob/6974bf3f1f730dda63c6d9df1f9cd95725873f92/experiments/identify/science.md) | [Stopping](results/stopping.csv), [science comparisons](results/science.csv) |
 | [Conditions for successful calibration](https://github.com/BrandeisPatrick/openbench/blob/ea59e92a6ed02057bf018a3b88bf2a457ab0f1f1/experiments/identify/bounds.md) | [Offset geometry](results/math_limits.csv), [resampling difference](results/math_difference.csv), [pretraining](results/pretraining.csv), [reference offsets](results/reference_offsets.csv), [selection](results/reference_choice.csv), [agreement](results/agreement.csv), [training seeds](results/seed_reuse.csv) |
 | [Can any offset recover the weighting algorithm?](https://github.com/BrandeisPatrick/openbench/blob/0dd7932aae0678d77eeb0a131afcacc54847ab55/experiments/identify/rivals.md) | [All projected effects](results/rival_order.csv), [sensitivity to measurement and resampling](results/rival_summary.csv) |
+| [Transfer to a second study](https://github.com/BrandeisPatrick/openbench/blob/e4a4847c3d680e53b574780372b3e4af50433183/experiments/identify/sun.md) | [Decisions](results/sun_calls.csv), [effect sizes](results/sun_effects.csv), [summary](results/sun_summary.csv) |
+| [Alternative explanations for transfer](https://github.com/BrandeisPatrick/openbench/blob/7db9d7576713daab7d2873d1f45b4a846acb3ac7/experiments/identify/sun_controls.md) | [Baselines](results/sun_axes.csv), [sensitivity](results/sun_perturbations.csv), [substitutes](results/sun_replacements.csv) |
