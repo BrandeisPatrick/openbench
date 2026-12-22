@@ -6,7 +6,18 @@ import io
 import math
 from pathlib import Path
 
-from . import access, design, limits, lineage, practical, predict, records, specificity, tuning
+from . import (
+    access,
+    companions,
+    design,
+    limits,
+    lineage,
+    practical,
+    predict,
+    records,
+    specificity,
+    tuning,
+)
 
 
 def encode(rows):
@@ -44,6 +55,9 @@ def run(folder):
     if records.src.digest(design.ROOT / "access.md") != access.PLAN_HASH:
         raise ValueError("Unexpected access plan")
     external, external_summary = access.run(names, data, lengths, text)
+    if records.src.digest(design.ROOT / "companions.md") != companions.PLAN_HASH:
+        raise ValueError("Unexpected reference plan")
+    controls, reference_stats, gains = companions.run(names, data, lengths)
     print(
         "Verified",
         info["grades"]["models"],
@@ -56,6 +70,9 @@ def run(folder):
         "opening_summary.csv": list(predict.opening_summary(predictions)),
         "predictions.csv": guesses,
         "accuracy.csv": accuracy,
+        "companion_predictions.csv": controls,
+        "companions.csv": reference_stats,
+        "reference_gains.csv": gains,
         "access.csv": external,
         "access_summary.csv": external_summary,
         "lineage.csv": crossings,

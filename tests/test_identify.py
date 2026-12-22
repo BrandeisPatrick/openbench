@@ -207,3 +207,31 @@ def test_access_pairs_cannot_learn_from_either_target_size():
         if row["task"] == "weight" and row["access"] == "raw":
             seen.add((row["first"], row["second"], row["seed"], row["source"]))
     assert len(seen) == 36
+
+
+def test_companions_exclude_target_models_and_all_their_seeds():
+    from experiments.identify import companions
+
+    names, _ = records.read_grades(d.RESULTS / records.RAW)
+    references = companions.eligible(names)
+    assert len(references) == 18
+    assert "base" in references
+    assert not set(references).intersection(
+        {"ctl_observe_s42", *companions.UNIT, *companions.ADAPT}
+    )
+
+
+def test_weight_contrast_equals_common_menu():
+    from experiments.identify import access, companions
+
+    r = np.random.default_rng(319)
+    a, b = r.normal(size=(2, 41, 12))
+    t = b - a
+    changes = [t, a, b, t * 0, -t]
+    nominal = list(access.forecast([a, b], changes, False))
+    for ix, z in zip(nominal, changes, strict=True):
+        np.testing.assert_array_equal(companions.decide(t, z, "full"), np.array([1, -1, 0])[ix])
+    # Test data must use the opposite three suites.
+    m = np.arange(12).reshape(1, -1)
+    assert companions.reduce(m, "cross_forward", True).ravel().tolist() == [0, 2, 4, 6, 8, 10]
+    assert companions.reduce(m, "cross_forward", False).ravel().tolist() == [1, 3, 5, 7, 9, 11]
