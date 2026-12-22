@@ -9,6 +9,7 @@ from pathlib import Path
 from . import (
     access,
     allocation,
+    baselines,
     bounds,
     calibration,
     companions,
@@ -104,6 +105,7 @@ def run(folder):
         "predictions.csv": guesses,
         "accuracy.csv": accuracy,
         "offsets.csv": windows,
+        "baselines.csv": list(baselines.checks(names, data, lengths)),
         "suite_stress.csv": list(stress.individual_suites(names, data)),
         "shared_input.csv": list(stress.shared_input(names, data)),
         "sun_calls.csv": external_calls,

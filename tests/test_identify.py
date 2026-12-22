@@ -650,3 +650,90 @@ def test_common_perturbation_moves_every_occurrence():
             correct += sc.call((x @ t) / (t @ t), 0.5) == meta["truth"]
         assert correct == row["total"]
         assert row["affected"] == sum(key in expr for _, expr, _ in records0)
+
+
+def test_simpler_methods_resample_the_same_comparisons():
+    from experiments.identify import baselines, calibration, limits
+
+    names, blocks = records.read_grades(d.RESULTS / records.RAW)
+    data = predict.suite_means(blocks, boot=10)
+    lengths = limits.token_means(records.read_tokens(d.RESULTS / records.TOKENS, names), boot=10)
+    rows = list(baselines.checks(names, data, lengths))
+    assert len(rows) == 2 * (5 + len(d.SUITES))
+    for c, limit in enumerate(d.CAPS):
+        get = calibration.inputs(names, data, lengths, c, "all", "combined")
+        ref = [calibration.offsets(get, c, a, b)[1] for a, b in itertools.combinations(d.SIZES, 2)]
+        truth = np.tile(np.repeat([0, 1, -1, 0], 3), 3)
+
+        def totals(key, ref=ref):
+            return np.concatenate([z[key] for z in ref])
+
+        by_name = {r["method"]: r for r in rows if r["cap"] == limit}
+        for label, mask in [
+            ("panel_all", truth != 2),
+            ("panel_without_reverse", truth != -1),
+            ("panel_without_forward", truth != 1),
+        ]:
+            row = by_name[label]
+            assert row["n"] == mask.sum()
+            comp = totals("companion")[mask].sum(axis=0)
+            assert row["combined_minus_method"] + row["estimate"] == comp[0]
+        panel = totals("panel").sum(axis=0)
+        assert by_name["panel_all"]["estimate"] == panel[0]
+        delta = specificity.interval(totals("companion").sum(axis=0) - panel)
+        assert by_name["panel_all"]["paired_low"] == delta["low"]
+        assert by_name["panel_all"]["paired_high"] == delta["high"]
+        for suite in d.SUITES:
+            row = by_name["length_" + suite]
+            assert row["n"] == 36
+            assert 0 <= row["constant"] <= 6 and 0 <= row["frozen"] <= 6
+
+
+def test_single_suite_length_from_token_sums():
+    import math
+
+    from experiments.identify import baselines, companions, limits
+
+    names, blocks = records.read_grades(d.RESULTS / records.RAW)
+    raw = records.read_tokens(d.RESULTS / records.TOKENS, names)
+    data = predict.suite_means(blocks, boot=2)
+    lengths = limits.token_means(raw, boot=2)
+    rows = list(baselines.checks(names, data, lengths))
+    unit, adaptive = d.PANEL["weight"].values()
+    for row in rows:
+        if not row["method"].startswith("length_"):
+            continue
+        suite = row["method"].removeprefix("length_")
+        sums = raw[suite][:, d.CAPS.index(row["cap"])].sum(axis=0)
+
+        def log_tokens(size, role, values=sums):
+            return math.log(values[names.index(d.model(size, role))])
+
+        n = 0
+        for a, b in itertools.combinations(d.SIZES, 2):
+            (source,) = set(d.SIZES) - {a, b}
+            contrast = (
+                sum(
+                    log_tokens(source, v) - log_tokens(source, u)
+                    for u, v in zip(unit, adaptive, strict=True)
+                )
+                / 3
+            )
+            offset = log_tokens(b, companions.PRIMARY) - log_tokens(a, companions.PRIMARY)
+            for i, j, z in itertools.product(range(2), range(2), range(3)):
+                change = (
+                    log_tokens(b, (unit, adaptive)[j][z])
+                    - log_tokens(a, (unit, adaptive)[i][z])
+                    - offset
+                )
+                scores = [abs(change - t * contrast) for t in (-1, 0, 1)]
+                n += scores.index(min(scores)) == j - i + 1 and scores.count(min(scores)) == 1
+        assert n == row["estimate"]
+
+
+def test_absent_scale_and_exact_ties_have_no_direction():
+    from experiments.identify import baselines
+
+    axis = np.array([0, 1, 2, -2, 3, -3])[:, None, None]
+    pred = baselines.call(baselines.project(np.ones_like(axis), axis))
+    np.testing.assert_array_equal(pred, [-2, 1, -2, -2, 0, 0])

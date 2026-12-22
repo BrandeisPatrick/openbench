@@ -85,12 +85,20 @@ For each row, the first three scores use the third Sun condition for calibration
 
 The [transfer code](sun.py) contains differences in hundredths of a point from Sun's original initial student. The [supplementary checks](sun_controls.py) use standard deviations from Table 11 and contrasts from Table 1. These are new calculations on published numbers. The external comparison was recorded after reading the paper and before calculating the classifications. The subsequent baselines and sensitivity checks followed those results.
 
-## Two checks on interpretation
+## Checks on interpretation
 
 The following diagnostics were added after inspecting the combined-score bounds and the transfer results.
 
 * [One benchmark at a time](results/suite_stress.csv). We recomputed the direct fixed-versus-adaptive contrasts from each suite's success counts with one calibration size. At 16K the constant minus adaptive gaps on LiveCodeBench v6 were 9, 4 and 12 correct responses per 1,050 at 2B, 4B and 9B. Since 9 + 4 exceeds 12 by one, all three pairs admit perfect offsets. The early-imitation reference gave 5/12. Perfect offsets remained possible in 340 of 2,000 paired question resamples. A zero calibration contrast is scored as unresolved. Each row shows both the ordinary matched result and the label-informed optimum. The 7/12 and 6/12 bounds on the combined score are specific to that projection.
 * [Moving one mean consistently](results/shared_input.csv). We changed each of 36 Sun domain means by plus and minus one reported standard error, accounting for all appearances of that cell as target or companion. The transferred Qwen score ranged from 19/24 to 24/24, with 59 of 72 changes leaving the count at 23. This finite sensitivity exercise does not estimate a sampling distribution. The profile keys match [sun.py](sun.py). A shift is in percentage points. The three block counts are correct decisions out of eight.
+
+## Could a simpler measurement do the same job?
+
+These [additional comparisons](results/baselines.csv) followed the main analysis. At 16K, using just log mean response length on AIME 2026 with the same companion gave 36/36. It also falsely implicated adaptive weighting on all six switches per fixed substitute. We checked every individual suite. The other five length-only scores ranged from 10 to 33. At 8K the AIME 2026 result fell to 32. These are post hoc checks with labeled calibration runs, 30 questions and 64 draws per question on this exam.
+
+The table reports counts of correct decisions. All length rows use the same early-imitation companion. The capped row uses the two AIME cap rates with no companion. The paired columns compare the combined score with each simpler rule on the same cases and question resamples. At 16K the combined score gained four decisions over cap rates with a central 95% range from −3 to +12. The last columns count directions consistent with a false adaptive attribution on the six switches from or to each fixed substitute.
+
+The panel rows remove the mean of all retained raw scores separately for each size pair. With both switch directions present, each seed's four-score mean equals the midpoint of the two unchanged scores. Removing all adaptive-to-unit switches before centering and scoring reduces the result to 20/27 at 16K. Removing the forward switches instead gives 22/27. The early-imitation companion gives 27/27 in each subset. Both checks reuse known labels to construct the subsets.
 
 ## Reproduction
 
@@ -102,7 +110,7 @@ uv run python -m experiments.identify
 uv run python -m pytest -q tests/test_identify.py
 ```
 
-The analysis reads only public numerical inputs, checks their hashes and compares freshly generated results with 53 committed tables. It never downloads model weights or queries a model. To save a separate copy use `uv run python -m experiments.identify --export /path/to/empty-folder`. The wider project verifier is `uv run python -m experiments --check`.
+The analysis reads only public numerical inputs, checks their hashes and compares freshly generated results with 54 committed tables. It never downloads model weights or queries a model. To save a separate copy use `uv run python -m experiments.identify --export /path/to/empty-folder`. The wider project verifier is `uv run python -m experiments --check`.
 
 For maintainers who hold the two private arrays of saved responses, a separate export command can regenerate the numeric inputs. It requires the unmodified [DN-MOPD checkout](https://github.com/LiXin97/DN-MOPD/tree/7a973203a765f6d54ec6e5457debd5015f90b667) at that revision, including the reproduction folder. The original OpenBench folders are named `evidence-routing-v1` and `dn-rewrite-v1`.
 
