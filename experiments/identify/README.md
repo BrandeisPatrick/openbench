@@ -61,6 +61,14 @@ An exploratory [selection rule](results/reference_choice.csv) chooses the refere
 
 At 16K the 18 references were [unanimous](results/agreement.csv) on 12/36 targets. They agreed on the correct direction in all 12, including unchanged pairs. Replacing the adaptive student with a fixed alternative leaves 17 eligible references. All 17 still agreed on three of six switches for each alternative. Agreement alone does not demonstrate adaptive training.
 
+## Do other measurements separate the algorithms?
+
+After fitting directly on a fixed rule versus the adaptive rule, [the original accuracy and length score](results/rival_order.csv) puts both switch directions around the unchanged scores in only one of three size pairs for the constant rule, and zero of three for the frozen rule. At 16K, setting a separate best possible offset per pair with the answers in hand gives 7/12 and 6/12, respectively. The early-imitation reference gives 4/12 and 6/12. Always predicting no switch gives 6/12.
+
+The [sensitivity results](results/rival_summary.csv) report every one of six measurements and two limits. Among these, the highest best-offset counts at 16K were 9/12 against constant and 7/12 against frozen weights. With just the two AIME cap rates and no reference, the original unit-versus-adaptive test also mistakes all six switches involving each fixed alternative for switches involving adaptive weighting. These are exploratory comparisons of projections trained on the third size, with one seed for each fixed alternative.
+
+The `best` columns allow a separate optimal offset in each question resample. The `ordered` columns count size pairs in which both projected effects are positive. Each table includes calibration failures, scored as unresolved for the affected pair. In the AIME cap-rate test against the constant alternative, six of 2,000 resamples at 16K and one at 8K had a zero calibration contrast on at least one pair. The `imitator` and `imitator42` rows count agreement with the movement from unit to unequal weights, using three calibration seeds and one calibration seed respectively. The `specific` rows score the direct algorithm contrast.
+
 ## Reproduction
 
 Use Python 3.12 with the development dependencies from this repository. From its root run
@@ -71,7 +79,7 @@ uv run python -m experiments.identify
 uv run python -m pytest -q tests/test_identify.py
 ```
 
-The analysis reads only public numerical inputs, checks their hashes and compares freshly generated results with 43 committed tables. It never downloads model weights or queries a model. To save a separate copy use `uv run python -m experiments.identify --export /path/to/empty-folder`. The wider project verifier is `uv run python -m experiments --check`.
+The analysis reads only public numerical inputs, checks their hashes and compares freshly generated results with 45 committed tables. It never downloads model weights or queries a model. To save a separate copy use `uv run python -m experiments.identify --export /path/to/empty-folder`. The wider project verifier is `uv run python -m experiments --check`.
 
 For maintainers who hold the two private arrays of saved responses, a separate export command can regenerate the numeric inputs. It requires the unmodified [DN-MOPD checkout](https://github.com/LiXin97/DN-MOPD/tree/7a973203a765f6d54ec6e5457debd5015f90b667) at that revision, including the reproduction folder. The original OpenBench folders are named `evidence-routing-v1` and `dn-rewrite-v1`.
 
@@ -106,3 +114,4 @@ These links preserve when the questions were written. Every extension follows in
 | [Equal calls](https://github.com/BrandeisPatrick/openbench/blob/5ee7aac85a1e1b9d83c98e71cf334d9a2dce93c1/experiments/identify/allocation.md) | [Sampling](results/allocation.csv), [expected tokens](results/volume.csv) |
 | [Science questions](https://github.com/BrandeisPatrick/openbench/blob/6974bf3f1f730dda63c6d9df1f9cd95725873f92/experiments/identify/science.md) | [Stopping](results/stopping.csv), [science comparisons](results/science.csv) |
 | [Conditions for successful calibration](https://github.com/BrandeisPatrick/openbench/blob/ea59e92a6ed02057bf018a3b88bf2a457ab0f1f1/experiments/identify/bounds.md) | [Offset geometry](results/math_limits.csv), [resampling difference](results/math_difference.csv), [pretraining](results/pretraining.csv), [reference offsets](results/reference_offsets.csv), [selection](results/reference_choice.csv), [agreement](results/agreement.csv), [training seeds](results/seed_reuse.csv) |
+| [Can any offset recover the weighting algorithm?](https://github.com/BrandeisPatrick/openbench/blob/0dd7932aae0678d77eeb0a131afcacc54847ab55/experiments/identify/rivals.md) | [All projected effects](results/rival_order.csv), [sensitivity to measurement and resampling](results/rival_summary.csv) |

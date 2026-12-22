@@ -472,3 +472,45 @@ def test_bounds_decimal_ties_and_small_scales():
         -5.6,
     )
     assert bounds.explain(25.3, 10.5, 24.0)["first_rule_cutoff_interval"] is None
+
+
+def test_vectorized_optimum_agrees_with_exact_search():
+    from experiments.identify import bounds, rivals
+
+    x, y = np.array(list(itertools.product(range(-9, 10), repeat=2))).T / 4
+    expected = [bounds.best_offset(a, b, 1) for a, b in zip(x, y, strict=True)]
+    np.testing.assert_array_equal(rivals.optimal(x, y), expected)
+
+
+def test_uninformative_channel_is_scored_as_unresolved():
+    from experiments.identify import rivals
+
+    empty = np.zeros((3, 2, 6))
+
+    def get(size, role):
+        return empty
+
+    xy, scores, bad = rivals.check(get, "2B", "4B", "9B", ("low",), ("high",), "x", "y")
+    assert bad.all() and xy == (0.0, 0.0)
+    assert all(not v.any() for v in scores.values())
+
+
+def test_rival_scores_reconstruct_earlier_controls():
+    from experiments.identify import companions, limits, rivals
+
+    names, x = records.read_grades(d.RESULTS / records.RAW)
+    grades = predict.suite_means(x, boot=5)
+    lengths = limits.token_means(records.read_tokens(d.RESULTS / records.TOKENS, names), boot=5)
+    detail, rows = rivals.run(names, grades, lengths)
+    assert len(detail) == 252 and len(rows) == 84 and all(not row["empty"] for row in detail)
+    get = limits.observations(names, grades, lengths)
+    for row in rows:
+        if row["test"] not in {"imitator", "specific"} or row["view"] != "combined":
+            continue
+        _, a, b = companions.experiment(
+            names, get, d.CAPS.index(row["cap"]), row["test"], companions.PRIMARY, rival=row["rule"]
+        )
+        original = specificity.interval(a + b)
+        assert [original[k] for k in ("estimate", "low", "high")] == [
+            row["companion" + s] for s in ("", "_low", "_high")
+        ]

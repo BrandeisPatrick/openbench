@@ -18,6 +18,7 @@ from . import (
     practical,
     predict,
     records,
+    rivals,
     science,
     selection,
     specificity,
@@ -78,6 +79,9 @@ def run(folder):
         raise ValueError("Unexpected calibration plan")
     math_limits, paired_loss = bounds.math_contrasts(folder, names, data)
     panel, choices, coverage, seed_check = selection.run(names, data, lengths)
+    if records.src.digest(design.ROOT / "rivals.md") != rivals.PLAN_HASH:
+        raise ValueError("Unexpected rivals plan")
+    rival_rows, rival_summary = rivals.run(names, data, lengths)
     print(
         "Verified",
         info["grades"]["models"],
@@ -91,6 +95,8 @@ def run(folder):
         "predictions.csv": guesses,
         "accuracy.csv": accuracy,
         "offsets.csv": windows,
+        "rival_order.csv": rival_rows,
+        "rival_summary.csv": rival_summary,
         "math_limits.csv": math_limits,
         "math_difference.csv": paired_loss,
         "pretraining.csv": list(bounds.pretraining()),
