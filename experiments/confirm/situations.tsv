@@ -1,0 +1,97 @@
+topic	situation
+discrete	A camera stores 248 images. Each contact sheet has 15 spaces, but the first space of each sheet is reserved for a title. How many sheets are needed?
+discrete	A weather station stores one record at minute 3 and then one every 8 minutes. How many records fall between minutes 20 and 120 inclusive?
+discrete	A row of 16 sample jars has numbered positions. Two jars need labels, and at least one jar must lie between them. How many different pairs can be labeled?
+discrete	A workshop has 9 different tools. Four will hang on a rail, with one particular tool always at the left end. How many different arrangements can be made?
+discrete	A parcel may contain any nonempty selection of five different maps, with at most one copy of each map. How many different parcels are possible?
+discrete	Seven volunteers each send one postcard to every other volunteer. Postcards in opposite directions count separately. How many postcards are sent?
+discrete	A display has eight switches in a row. Exactly three are on, all next to one another. How many different displays meet this condition?
+discrete	An observatory has five filters and six lenses. A particular filter works with only two lenses. Every other filter works with every lens. How many usable pairs are there?
+discrete	A team has 6 writers and 7 illustrators. It must choose three people, with at least one of each role. How many different groups can it choose?
+discrete	A spool holds 83 meters of cable. A technician cuts off 17 meters, then makes as many 8-meter leads as possible. How many meters are left?
+discrete	A shuttle visits stations A, B, C, D, C, B and repeats this pattern. It starts at A on visit 1. How many of the first 101 visits are to C?
+discrete	A two-pan scale has 8 different weights. Exactly one goes on the left and two others on the right. How many choices are there if order on a pan is ignored?
+discrete	A packing tray holds 7 rows of 11 vials. Every third column, starting with column 3, is left empty. How many vials fit on the tray?
+discrete	A calendar has 31 days and day 1 is a Thursday. On how many days is a shop open if it closes every Sunday and Monday?
+discrete	A small planetarium has 12 numbered seats in a circle. Two seats next to each other will receive new cushions. How many unordered pairs of seats are possible?
+discrete	Ten cards are numbered from 1 through 10. How many pairs of different cards have a sum of exactly 12, ignoring order?
+discrete	Each filter sheet can be cut into up to 9 disks. Of 14 sheets, three are already cut into 6 disks each with no scraps left. What is the largest total number of disks?
+discrete	A code uses four characters, each either X or Y. At least two characters must be X. How many different codes are possible?
+discrete	A box contains 7 green, 8 white and 6 black stones. What is the least number one must draw without replacement to guarantee at least three black stones?
+discrete	A hall has 109 chairs. One row has 10 chairs and each other row has either 6 or 9 chairs. What is the minimum number of rows?
+discrete	A row of 25 trees has a sensor on every fourth tree starting at tree 1, and a tag on every sixth starting at tree 1. How many trees have a sensor but no tag?
+discrete	A tile pattern starts with one tile. On step 1 it gains 4 tiles, on step 2 it gains 8, and it continues to gain 4 more than on the preceding step. How many tiles are present after step 9?
+discrete	A cart holds 32 balls. On each turn it releases 5 balls or half the current number rounded down, whichever is smaller. How many balls remain after 7 turns?
+discrete	A player starts on square 2 of a circular board numbered 1 through 15 in order. On each turn the player advances 7 squares. Which square is reached after 23 turns?
+rates	A camera rides a track at 0.8 meters per second. It makes five trips along the full 12-meter track with a 3-second stop between trips. How long in seconds does the sequence take?
+rates	A tank holds 95 liters. A pump removes 8 liters per minute for 6 minutes and then 5 liters per minute. How many minutes from the start until 12 liters remain?
+rates	A bus travels at 54 kilometers per hour. How many meters does it cover in 38 seconds at that speed?
+rates	An instrument samples a signal at 800 readings per second for 45 seconds. Each reading occupies 3 bytes. How many bytes of readings are stored?
+rates	A cart of mass 9 kilograms starts at rest. A constant net force of 36 newtons acts in one direction for 5 seconds. What is its final speed in meters per second?
+rates	A cable has a resistance of 0.12 ohms per meter. A circuit uses two lengths of 35 meters in series. What is their combined resistance in ohms?
+rates	A wheel turning at 720 revolutions per minute interrupts a light beam four times per revolution. How many interruptions occur per second?
+rates	An electric motor uses 1,200 joules of energy in 8 seconds while delivering 90 watts of mechanical power. What is its efficiency in percent?
+rates	A planet rotates once in 18 hours. At constant angular speed, how many degrees does it rotate through in 150 minutes?
+rates	A small truck covers 120 kilometers using 10 liters of fuel. How far in kilometers can it travel on 34 liters at the same consumption rate if 4 liters must be kept in reserve?
+rates	A belt feeds a 42 meter roll of paper at 35 centimeters per second. How many seconds earlier does it finish if the speed rises to 60 centimeters per second for the whole roll?
+rates	A vessel contains 6 liters of liquid at 12 grams of salt per liter. Water evaporates until 4.5 liters remain. If all the salt stays dissolved, what is the new concentration in grams per liter?
+rates	A tuning fork completes 132 cycles in 0.3 seconds. How many cycles does it complete in 25 milliseconds at the same frequency?
+rates	A hoist lifts a 24 kilogram crate at a steady 0.5 meters per second. Take gravitational acceleration as 10 meters per second squared. How much power in watts goes into lifting the crate?
+rates	A basin fills in 15 minutes with one pipe. A drain alone empties a full basin in 60 minutes. With constant flows and both open, how long in minutes does it take to fill the empty basin?
+rates	In uniform motion a runner completes 400 meters in 80 seconds. A second runner starts 12 seconds later at 6 meters per second. How many seconds after starting does the second runner catch the first?
+rates	A counter records 450 events in 90 seconds, including a steady background of 2 events per second. How many events per minute remain after background subtraction?
+rates	A platform rises at 30 centimeters per second for 12 seconds. It then descends at 18 centimeters per second. How many seconds after the ascent begins is it back at its starting height?
+rates	A printer uses 18 milliliters of ink to print 240 labels. At the same rate, how many labels can it print from a bottle of 75 milliliters if 3 milliliters remain unused?
+rates	A light pulse crosses a glass sheet at normal incidence in 0.4 nanoseconds at 200 million meters per second. How thick is the sheet in centimeters?
+rates	An electric heater supplies 360 watts to a solid sample for 20 seconds. The sample's heat capacity is 600 joules per degree. Assuming no losses, how many degrees does the temperature rise?
+rates	Two gears mesh without slipping. The first has 18 teeth and turns at 160 revolutions per minute. The second has 48 teeth. How many revolutions does the second make in 30 seconds?
+rates	A red light lasts 35 seconds and a green light lasts 55 seconds in a repeating two-phase cycle. Starting at the beginning of red, for how many of the next 250 seconds is the light green?
+rates	A satellite sends 24 megabits per second for 75 seconds, using 20 percent of the transmitted bits for overhead. How many megabytes of payload arrive if eight bits form a byte?
+geometry	A square sheet has side length 18 centimeters. The corners are cut off along straight lines connecting adjacent side midpoints. What area remains in square centimeters?
+geometry	A circular track has an outer radius of 23 meters and an inner radius of 19 meters. What is the length of a lap along the middle of the track in meters divided by pi?
+geometry	A glass prism has a right triangular cross section with legs of 6 and 8 centimeters. It is 15 centimeters long. What is its volume in cubic centimeters?
+geometry	A rectangular sheet is 30 centimeters long and 20 wide. Squares of side 3 centimeters are removed from all four corners before folding an open box. What is its volume in cubic centimeters?
+geometry	A rectangle has a diagonal of 41 meters and width 9 meters. What is its perimeter in meters?
+geometry	A point at (8, 3) is reflected across the vertical line x = 2. What is the x coordinate of the reflected point?
+geometry	A triangle has angles in the ratio 2 to 3 to 5. How many degrees are in the smallest angle?
+geometry	A rhombus has diagonals of lengths 16 and 30 centimeters. What is the perimeter of the rhombus in centimeters?
+geometry	A sheet has 8 marked points on a circle. How many different triangles have all three vertices among these points?
+geometry	A sector of a circle has central angle 80 degrees and radius 18 centimeters. What is its area in square centimeters divided by pi?
+geometry	Two paths cross a 40 by 28 meter park along its center lines, each spanning one dimension. Both are 2 meters wide. How many square meters do the paths cover in total?
+geometry	A circular disk with radius 12 centimeters has a circular hole of radius 3 centimeters entirely inside it. What percent of the original area remains?
+geometry	A line goes through the points (3, 4) and (9, 22). What is the y coordinate on the line when x is 12?
+geometry	A point divides the segment from (2, 8) to (22, 13) in the ratio 3 to 2 measured from the first point. What is the x coordinate of that point?
+geometry	The parallel sides of a trapezoid are 17 and 31 meters long. Its area is 216 square meters. What is the perpendicular distance between those sides in meters?
+geometry	A cube of edge 8 centimeters is sliced into cubes of edge 2 centimeters. What is the combined surface area of all the small cubes in square centimeters?
+geometry	An open cylindrical tin has radius 6 centimeters and height 15 centimeters. Counting its curved wall and bottom once, what is the area of metal in square centimeters divided by pi?
+geometry	A vertical 9-meter pole casts a 6-meter shadow on level ground. At the same time a vertical tower casts a 28-meter shadow on the same ground. How tall in meters is the tower?
+geometry	A rectangle extends from x = 1 to x = 9 and y = 2 to y = 8. A second spans x = 5 to x = 12 and y = 4 to y = 10. What is their overlap area in square units?
+geometry	A triangle has vertices (1, 2), (7, 2) and (4, 11). What is the triangle's area in square units?
+geometry	A box has interior dimensions 3, 4 and 12 centimeters. What is the longest straight distance in centimeters between two points inside or on its surface?
+geometry	A roll of mesh is 1.2 meters wide. How many nonoverlapping 0.3 meter squares fit in aligned rows on a 7.5 meter length if cuts waste no material?
+geometry	A right circular cone has volume 150 pi cubic centimeters and base radius 5 centimeters. How high is the cone in centimeters?
+geometry	A panel is made by joining two identical square tiles edge to edge. The panel perimeter is 90 centimeters. What is the area of one tile in square centimeters?
+records	A weather log lists daily high temperatures of 18, 21, 19, 24, 22 and 26 degrees. What is the mean of the three highest temperatures?
+records	A catalog has 12 items priced at 8 dollars, 5 at 13 dollars and 3 at 20 dollars. What is the median price in dollars?
+records	A sensor returns 15, 16, 20, 19, 13, 11 and 16 in order. What is the largest absolute change between two consecutive readings?
+records	A radar log contains readings of 65, 71, 68, 73, 83, 74, 72 and 64. How long is the longest consecutive run of readings above 70?
+records	The average of five test measurements is 43. Four of the measurements are 38, 45, 46 and 40. What is the missing measurement?
+records	Six boxes have masses 9, 12, 15, 14, 11 and 17 kilograms. How many kilograms must be transferred in total to make all boxes equally heavy if material can be divided freely?
+records	A station measures rainfall of 0, 7, 0, 0, 6, 4, 0 and 3 millimeters over eight days. What is the mean rainfall on days with positive rainfall?
+records	Wind speeds at hourly intervals are 7, 9, 12, 8, 14, 16 and 11. How many times does a reading exceed every earlier reading, excluding the first reading?
+records	A warehouse ships 47, 62, 53, 44 and 54 parcels on five successive days. What percentage of the five-day total was shipped on the first two days?
+records	A log lists durations of 12, 31, 8, 21, 13 and 17 seconds. Discard the longest and shortest entries. What is the average of the remaining durations in seconds?
+records	Six depth measurements in meters are 8, 14, 19, 11, 16 and 12. How far apart in meters are the second largest and the second smallest readings?
+records	A chart shows 30 cars, 12 vans, 5 bicycles and 3 buses. What percentage of all vehicles are cars or vans?
+records	A lab scale should read 50 grams. Its readings are 48, 55, 51, 47 and 49 grams. What is the mean absolute error in grams?
+records	A series of ten readings is 1, 3, 3, 4, 1, 2, 5, 3, 5 and 3. What fraction of the readings equal the most frequent value?
+records	A rain gauge is read at noon each day without resetting. Its successive readings are 2, 8, 9, 16, 25 and 28 millimeters. What was the largest two-day increase?
+records	In a set of 40 tiles, 16 are red. Five red tiles are removed and nine blue tiles are added. What percentage of the resulting tiles are red?
+records	A machine makes 140 pieces in the morning and 160 in the afternoon. Inspectors reject 7 morning pieces and 11 afternoon pieces. What percentage of all pieces are accepted?
+records	Five samples have volumes of 9, 17, 21, 10 and 18 milliliters. If the largest sample is replaced with a sample of 6 milliliters, by how much does the mean decrease?
+records	A weather balloon reports heights of 110, 160, 152, 201 and 188 meters at one-minute intervals. How many meters does it gain in total if downward movements are ignored?
+records	A counter begins at 20 and changes by +8, -5, +12, -9, +6 and -10 in that order. After which change, numbered from 1, does the highest count first occur?
+records	A runner completes eight laps in 75, 76, 81, 79, 78, 74, 72 and 77 seconds. What is the fastest total time in seconds for two consecutive laps?
+records	The school observatory was open for 21 nights. The number of visitors averaged 16 on the first 9 nights and 23 on the rest. How many people visited in all, counting every visit?
+records	The six observations 4, 6, 8, 9, 12 and 15 form a population. What is the mean of their squared deviations from the population mean?
+records	A survey gives 8 votes to the first option, 11 to the second, and 17 to the third. How many voters must switch from the third to the second for the second to lead outright?
