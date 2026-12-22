@@ -1,14 +1,30 @@
 # OpenBench
 
-Can we tell whether an update combined specialists through multi-teacher on-policy distillation (MOPD), mixed reinforcement learning (RL) or merging weights directly? We test that inference on open checkpoints with documented histories. No Claude Opus releases were evaluated.
+**Did Claude Opus change more at the move from 4.8 to 5?** We tested six releases on the same 96 situations. We asked each model to solve each problem, write a reusable function and rewrite it without solving it. The largest observed shift in how replies start was one release earlier, from 4.7 to 4.8.
 
-[Read the working paper](https://github.com/BrandeisPatrick/manuscripts/blob/main/openbench/paper.pdf) · [Probe set](experiments/evidence/cases.tsv) · [Training comparisons](experiments/evidence/protocol.md) · [Replication results](experiments/replication/results/)
+[Read the working paper](https://github.com/BrandeisPatrick/manuscripts/blob/main/openbench/paper.pdf) · [Study and data](experiments/shift/) · [Problems](experiments/replication/situations.tsv) · [Frozen test](https://github.com/BrandeisPatrick/openbench/blob/6d4883b469c963e2faba8467cdf6ed081b20da55/experiments/shift/protocol.md) · [Reproduce offline](#reproduce-the-results)
 
-## A change in the merge reverses the result
+| Update | Change that recurs across task specifications | 95% interval |
+|---|---:|---:|
+| 4.5 → 4.6 | 4.48 | 3.72 to 5.26 |
+| 4.6 → 4.7 | 5.25 | 4.36 to 6.17 |
+| 4.7 → 4.8 | 9.53 | 8.29 to 10.80 |
+| **4.8 → 5** | **3.36** | **2.82 to 3.93** |
+| 5 → 5.5 | 3.64 | 3.08 to 4.22 |
 
-We [predicted](https://github.com/BrandeisPatrick/openbench/blob/877d38de9b020a0a6ae1588cc7959816aeece9a9/experiments/replication/protocol.md) that a distilled student would resemble its instruction teacher more than two merges when asked to rewrite a problem. Across 96 new situations the student scored 1.40 points above the mean of the three specialists and 1.12 points below the model that added their full weight changes to the parent. This order held at 2B, 4B and 9B. The same teachers produced both merges. The [replication](experiments/replication/) collected 172,800 openings from 30 configurations.
+The preselected update scored **3.23 points below** the average of its neighbors (paired 95% interval −4.04 to −2.37). These are similarity units for visible text. The first update also changes the thinking mode. The task-specific score detected a known checkpoint switch on open models. It also responded to changing the strength of a weight merge. A change in this score cannot identify how a private model was trained.
 
-The student scored 1.89 points above its parent, yet changing how much weight each teacher received during distillation gave an inconclusive −0.12-point difference. A score built from other projects without using teacher responses [missed all six student comparisons](experiments/replication/#correction-to-the-supplemental-transfer-intervals). These results limit what we can infer about training history from a positive change in teacher resemblance.
+The same 512-token cap had different consequences for code. We could extract a Python function with an argument and a return expression in 378 of 384 replies for 4.8 and 317 for 5. [This exploratory check](experiments/delivery/) examines structure, without executing code or measuring correctness.
+
+## Earlier tests of training attribution
+
+We compared multi-teacher on-policy distillation (MOPD), mixed reinforcement learning (RL) and weight merging where matched checkpoints were available. The test with known specialists [passed in four of eight student comparisons and flagged one of seven controls](experiments/evidence/routing/results/decision.json). The objective required eight passes and no false alarms. The [new open replication](experiments/replication/) tests two merges. It lacks a matched mixed-RL checkpoint.
+
+### A change in the merge reverses the rewrite ranking
+
+We [predicted](https://github.com/BrandeisPatrick/openbench/blob/877d38de9b020a0a6ae1588cc7959816aeece9a9/experiments/replication/protocol.md) that a distilled student would score higher on relative instruction-teacher similarity than two merges when asked to rewrite a problem. Across 96 new situations the student scored 1.40 points above the mean of the three specialists and 1.12 points below the model that added their full weight changes to the parent. This order held at 2B, 4B and 9B. The same teachers produced both merges. The [replication](experiments/replication/) collected 172,800 openings from 30 configurations.
+
+The student scored 1.89 points above its parent, yet changing how much weight each teacher received during distillation gave an inconclusive −0.12-point difference. A score built from other projects without using teacher responses [missed all six student comparisons](experiments/replication/#correction-to-the-supplemental-transfer-intervals). [Changing the score](experiments/shift/results/reference_sensitivity.csv) reverses the comparison with the stronger merge. The relative rewrite measure rewards dissimilarity to the other teachers as well as similarity to the instruction teacher.
 
 ## Do the same questions improve across training seeds?
 
@@ -54,7 +70,7 @@ We [fixed a separate test](https://github.com/BrandeisPatrick/openbench/blob/2b9
 
 ## Reproduce the results
 
-From the repository root with Python 3.12, verify all public numerical analyses offline. This includes the previous reporting and question-order studies, the six calibration panels and the separate [reanalysis of published grades](experiments/weighting/).
+From the repository root with Python 3.12, verify all public numerical analyses offline. This includes the Opus analysis, code extraction statistics, the earlier reporting and question-order studies, the six calibration panels and the separate [reanalysis of published grades](experiments/weighting/).
 
 ```sh
 uv sync

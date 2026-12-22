@@ -1,0 +1,18 @@
+# Did the reply include a Python function?
+
+In the [six-release comparison](../shift/) we noticed that the number of closed Markdown code blocks dropped sharply. Closure alone can conceal a function which is complete inside a reply cut off during a later example. We therefore parsed the visible text without executing any generated code.
+
+| Opus | Started with a code fence | Reached cap | Closed fenced block | Parseable function with an argument and return value |
+|---|---:|---:|---:|---:|
+| 4.5 | 384 | 0 | 384 | 384 |
+| 4.6 | 369 | 0 | 380 | 384 |
+| 4.7 | 289 | 60 | 364 | 382 |
+| 4.8 | 90 | 152 | 359 | 378 |
+| 5 | 2 | 279 | 182 | 317 |
+| 5.5 | 1 | 305 | 159 | 274 |
+
+Counts are out of 384 replies per release. Every row uses the 512-token cap. Code block closure uses matching fence lines. The [parser](parse.py) also accepts unfenced definitions and a parseable function before a cut-off. This structural check can count a helper, an early return or an incorrect calculation. The seven refusals for Opus 5 remain in the denominator.
+
+The exploratory difference between 4.8 and 5 was 15.89 percentage points [11.20, 20.57] for extraction and 46.09 [39.06, 52.86] for fence closure. These outcomes were selected after seeing the study. [Levels](results/discovery_levels.csv) and [paired gaps](results/discovery_gaps.csv) use the 96 situations as sampling units. The extra settings on a 24-situation subset (96 replies each) bring the [reused total](results/discovery_items.csv) to 2,496. This analysis adds no model calls.
+
+From the repository root, `uv run python -m experiments.delivery.assess` recomputes the statistics offline. Only a custodian with the original private outputs can run the parser anew using `--export`. The [protocol](protocol.md) separates discovery from a prospective test of the effect of a larger output budget or a request for code first.

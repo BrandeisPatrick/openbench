@@ -1,0 +1,116 @@
+{
+  "checks": {
+    "e_no_prefix": false,
+    "e_spec1": false,
+    "e_spec2": false,
+    "persistence": false,
+    "topics": false,
+    "vs_earlier": false,
+    "vs_left": false,
+    "vs_right": false
+  },
+  "cost_usd": 20.977199,
+  "excess": [
+    -3.2251531043911665,
+    -4.04309092519485,
+    -2.3744890819874107
+  ],
+  "exclude": {
+    "cap": {
+      "mean": null,
+      "n": 0
+    },
+    "early_cap": {
+      "mean": -3.2251531043911665,
+      "n": 96
+    },
+    "empty": {
+      "mean": -3.221177496883978,
+      "n": 90
+    }
+  },
+  "localized": false,
+  "matched_alignment": true,
+  "usage": {
+    "45": {
+      "cap": 0,
+      "early_cap": 0,
+      "empty": 0,
+      "input": 194364,
+      "output": 98775,
+      "requests": 1152,
+      "short": 66,
+      "usd": 1.7205975
+    },
+    "46": {
+      "cap": 1,
+      "early_cap": 0,
+      "empty": 0,
+      "input": 78012,
+      "output": 89901,
+      "requests": 1152,
+      "short": 295,
+      "usd": 1.3187925
+    },
+    "47": {
+      "cap": 61,
+      "early_cap": 0,
+      "empty": 0,
+      "input": 107808,
+      "output": 139521,
+      "requests": 1152,
+      "short": 357,
+      "usd": 2.0135325
+    },
+    "48": {
+      "cap": 187,
+      "early_cap": 0,
+      "empty": 0,
+      "input": 102048,
+      "output": 342787,
+      "requests": 1152,
+      "short": 39,
+      "usd": 4.5399575
+    },
+    "48d": {
+      "cap": 55,
+      "early_cap": 0,
+      "empty": 0,
+      "input": 25572,
+      "output": 84211,
+      "requests": 288,
+      "short": 4,
+      "usd": 1.1165675
+    },
+    "5": {
+      "cap": 314,
+      "early_cap": 0,
+      "empty": 7,
+      "input": 102048,
+      "output": 386593,
+      "requests": 1152,
+      "short": 16,
+      "usd": 5.0875325
+    },
+    "55": {
+      "cap": 343,
+      "early_cap": 0,
+      "empty": 0,
+      "input": 104352,
+      "output": 373306,
+      "requests": 1152,
+      "short": 6,
+      "usd": 3.941764
+    },
+    "5d": {
+      "cap": 90,
+      "early_cap": 0,
+      "empty": 0,
+      "input": 25572,
+      "output": 93962,
+      "requests": 288,
+      "short": 3,
+      "usd": 1.238455
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "files": {
+    "../shift/results/opus_features.csv.gz": "1edbfa1aa4e1b4d5bc7216d690bd155b46ef8530997ee62fd7821986c526f8d8",
+    "../shift/results/opus_inputs.json": "861e8d43f4c9e41735b65b9f34b840157e5f2cd5958a45feec44457a9f72f50a",
+    "assess.py": "1fdf373597ca72d49a824a4c3ae6b13f47235979790216b79c10fa292f875d59",
+    "design.py": "01474080a8957c84de23b993f715334e89e950124c4a4dbbfa366f9fc9ab3df7",
+    "parse.py": "84b346e3f535e674969e7702fe6bb7a3b939908bded8274bedb4affdc8ac1d07",
+    "protocol.md": "bb622ac576eb3e292a800874713bbd70771bed82bfd9d73df0fef9f48d79d196"
+  },
+  "items": "8c8ffa9f3bb07ec1697f3c991a3be16fc65bd1b19953b8653ffcedce010c0bfa",
+  "n": 2496,
+  "raw": {
+    "pilot": "8b7b74291df1232cf1bc579bc1db776a60e787ee935f6e9a4b77d734c9eff969",
+    "rest": "7a676a5e9fe8a8c6fff6963ef28bf88fb1e9928bb327b5094b6195be77d688df"
+  }
+}

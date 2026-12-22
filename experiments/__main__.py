@@ -19,6 +19,10 @@ CHECKS = (
     ("weighting.sensitivity",),
     ("weighting.positions",),
     ("weighting.subsamples",),
+    ("shift.calibrate",),
+    ("shift.release",),
+    ("shift.reference",),
+    ("delivery.assess",),
 )
 
 
