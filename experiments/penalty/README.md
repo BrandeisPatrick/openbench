@@ -38,7 +38,7 @@ python -m experiments.penalty --export /tmp/openbench-penalty-fresh
 uv run python -m pytest -q tests/test_penalty.py
 ```
 
-The first command verifies the inputs and all 20 tables with the standard library. The second writes them to a new or empty directory. The tests include an exhaustive comparison against finite populations and a grid check of optimality and calibration. To search for a new example, run `uv run --with highspy==1.12.0 python -m experiments.penalty.search /tmp/another-example.csv`. This optional one-thread search verifies each candidate before writing. An alternative valid solution can differ from the archived one.
+The first command verifies the inputs and all 21 tables with the standard library. The second writes them to a new or empty directory. The tests include an exhaustive comparison against finite populations and a grid check of optimality and calibration. To search for a new example, run `uv run --with highspy==1.12.0 python -m experiments.penalty.search /tmp/another-example.csv`. This optional one-thread search verifies each candidate before writing. An alternative valid solution can differ from the archived one.
 
 ## Results guide
 
@@ -50,6 +50,7 @@ All percentages are on a 0–100 scale. Prices and scores use their native units
 | transfer, transfer_summary | Nearest reference with squared distance, all common labels and ties |
 | intervals, inverse_summary, tuning | Utility constraints, rounding checks, deployment comparisons |
 | blocks, filters, finite | Drop sets, exact display checks and a first integer example per panel |
+| format_cost | Post hoc MATH utility sensitivity. Count a printed format error as an additional half error. This is a proxy for the extra term in Section 3, not the full training objective. |
 | synthetic_replay, format_bounds, format_replay | Stronger construction matching the question subsets, error subtype check |
 | calibration | Minimum average absolute calibration error at specified or freely placed thresholds. Supremum is the minimum possible maximum local error in points. Display bounds concern rounding alone. |
 | replication, replication_rows, matched, between, shared | Second study, reward mappings, procedure comparisons, supported transfers |

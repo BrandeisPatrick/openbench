@@ -107,3 +107,40 @@ def split(table):
     if mass.decompose(x, DRAWS)[0] != extra:
         raise ValueError("Failure to attain margin bound")
     return rows
+
+
+def charge(menu):
+    """Post hoc sensitivity if each MATH format error adds half an error.
+
+    The charge is inspired by Mohamadi et al. section 3. It uses the printed
+    format column as a proxy for penalized events. It does not measure the
+    complete optimization objective or any other unobserved training terms.
+    """
+    from typing import NamedTuple
+
+    from . import utility
+
+    class Policy(NamedTuple):
+        c: F
+        w: F
+
+        def value(self, price):
+            return self.c - price * self.w
+
+    for extra in [F(0), F(1, 2)]:
+        costs = [Policy(row.c, row.w + extra * F(t)) for row, t in zip(menu, ERRORS, strict=True)]
+        candidates = RISK[: len(costs)]
+        for j, p in enumerate(candidates):
+            span = utility.interval(costs, j)
+            grid = [v for v in candidates if utility.contains(span, v)]
+            if grid != [v for v in candidates if utility.regret(costs, j, v) == 0]:
+                raise ValueError("Inconsistent optimum")
+            yield dict(
+                price=p,
+                surcharge=float(extra),
+                weighted_errors=float(costs[j].w),
+                utility=float(costs[j].value(p)),
+                gap=float(utility.regret(costs, j, p)),
+                admitted=" ".join(map(str, grid)),
+                exact=int(grid == [p]),
+            )

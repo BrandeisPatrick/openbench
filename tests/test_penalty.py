@@ -189,3 +189,12 @@ def test_jha_independent_table_transcription():
     low, high = sample.bands()
     for x in ((24, 58, 18), (28, 54, 18), (28, 58, 14)):
         assert all(a <= b <= c for a, b, c in zip(low, x, high, strict=True))
+
+
+def test_format_weighted_utility():
+    menu = records.observed()["math"]
+    rows = list(formatting.charge(menu))
+    normal, weighted = rows[:5], rows[5:]
+    assert [q["admitted"] for q in normal] == [q["admitted"] for q in weighted]
+    assert [q["gap"] for q in normal] == [0, 0, 1.43, 0.7, 0]
+    assert [q["gap"] for q in weighted] == [0, 0, 1.33, 0.175, 0]

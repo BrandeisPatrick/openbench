@@ -57,6 +57,7 @@ def run():
         synthetic_replay=replay,
         format_bounds=list(formatting.report()),
         format_replay=formatting.split(table),
+        format_cost=list(formatting.charge(data["math"])),
         **replication.evaluate(data),
         tuning=list(utility.tuning(data["medmcqa"], data["medqa"])),
     )
