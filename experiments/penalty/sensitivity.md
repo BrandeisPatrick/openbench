@@ -1,0 +1,7 @@
+# How far from calibration must a compatible filter be?
+
+This analysis is retrospective. We know which price panels can be reconstructed by a nested score and that none of the three specialist panels pass the exact calibration check. We also know the empirical block accuracies.
+
+We now measure the infimum of mean absolute calibration error of a latent score in the population reproducing each table. Use the mean absolute gap between score and conditional correctness given that exact score. Exclude decisions that can use additional grade-correlated information to break ties. At fixed thresholds, each block must be assigned scores in a known interval. Project its empirical correctness fraction to the closest allowed score, multiply by block mass and sum. Verify it by moving each score slightly toward its interval midpoint. When the thresholds are unknown, fit the closest nondecreasing sequence by weighted absolute deviation. These are best possible values over hypothetical scores. They do not estimate an actual model's confidence.
+
+First use the point rates and then a separate reconstruction consistent with printed precision. In the main panels also apply the calculation to the finite examples satisfying the question-set constraints. Never infer a statistical interval from the difference between these calculations. Distinguish direct reported rates from the supplementary utility reconstructions.

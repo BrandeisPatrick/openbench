@@ -40,6 +40,9 @@ CHECKS = (
     ("confirm.scope",),
     ("confirm.fallback",),
     ("identify",),
+    ("objectives",),
+    ("penalty",),
+    ("censoring",),
 )
 
 

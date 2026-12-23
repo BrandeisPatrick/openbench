@@ -2,7 +2,17 @@
 
 **Can a change in behavior reveal a change in post-training?** We test predictors on releases with documented training. A score jump could reflect a different starting model, an inference change, a change in how teachers contributed to training, or several of these at once.
 
-[Read the paper](https://github.com/BrandeisPatrick/manuscripts/blob/main/post-training/paper.pdf) · [Current study](experiments/identify/) · [All predictions](experiments/identify/results/) · [Manuscripts](https://github.com/BrandeisPatrick/manuscripts) · [Offline checks](#reproduce-the-results)
+[Read the paper](https://github.com/BrandeisPatrick/manuscripts/blob/main/post-training/paper.pdf) · [Reward tests](experiments/penalty/) · [Training domains](experiments/objectives/) · [Opus comparisons](experiments/censoring/) · [Manuscripts](https://github.com/BrandeisPatrick/manuscripts) · [Offline checks](#reproduce-the-results)
+
+## What can an output change rule out?
+
+* **Objective.** In [a published set of specialist models](https://arxiv.org/abs/2511.11500v3), abstention orders all ten math comparisons by the penalty for an error. A [reanalysis](experiments/penalty/) finds that a single fixed population of possible answers can reproduce the three-way rates and even the published counts of frequently skipped questions. Separating format errors from ordinary errors rules out a perfect match. Only 13 of 40,608 math slots need an exception.
+* **Strategy.** In [a second study](https://arxiv.org/abs/2601.20126v1), all 15 comparisons within one training procedure show rising abstention with reward. Even so, the correct and incorrect rates [require exceptions on 8% of the population](experiments/penalty/results/replication.csv) at face value. The rates come from small samples. The calculation diagnoses the reported tables.
+* **Frontier releases.** On [96 matched problems](experiments/censoring/), even arbitrary right truncation leaves a 21.9–24.2 point distance between Opus 4.8 and 5 in where a function definition first appears. On 48 other problems, requesting code first puts both releases at the same ceiling. These observations cannot identify the underlying training procedure.
+
+The [training-domain tests](experiments/objectives/) use open checkpoints with known training. Gain profiles identify the teacher's specialty in eight of nine single-teacher students across model sizes. They also flag mixed models, prompts and inference changes. All new analyses use existing measurements. Run `uv run python -m experiments --check` to verify the complete public record offline.
+
+## Earlier calibration of teacher weighting
 
 ### Distinguishing a new training rule from a change of model size
 
@@ -17,7 +27,7 @@ We compared Qwen3.5 models trained with two ways of weighting the same teachers.
 
 The common recipe added teacher imitation early in training. Subtracting a balanced panel mean also worked when the observer could access all twelve comparisons per pair of sizes. In a separate test, two nonadaptive weighting rules reproduced the signal. On other projects the method did poorly distinguishing mixed reinforcement learning from distillation. Treat the result as a controlled example of identifying a shift in emphasis. The data do not reveal how a private model was trained.
 
-The [new analysis](experiments/identify/) combines earlier OpenBench measurements with a reanalysis of [Li et al.](https://arxiv.org/abs/2609.35347v1). It acquired no new responses. Run `uv run python -m experiments.identify` for this study alone.
+The [weighting analysis](experiments/identify/) combines earlier OpenBench measurements with a reanalysis of [Li et al.](https://arxiv.org/abs/2609.35347v1). It acquired no new responses. Run `uv run python -m experiments.identify` for this study alone.
 
 ### A second training project
 

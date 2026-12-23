@@ -1,0 +1,175 @@
+study,group,role,kind,truth,changes,margin,direction,two_positive,all_positive,largest
+li16384,2B,t_math,single,math,4.583333 2.120331 1.370340,0.0781953494,all,all,all,math
+li16384,2B,t_code,single,code,3.177083 10.300827 1.087300,1.8915990007,code,all,all,code
+li16384,2B,t_ifeval,single,instruction,-1.927083 1.213288 9.433534,4.3991905232,instruction,all,instruction,instruction
+li16384,2B,s_singlemath,single,math,4.505208 2.868834 0.863717,0.2508640294,all,all,all,math
+li16384,2B,s_singlecode,single,code,2.864583 9.921871 1.575728,1.6298610758,code,all,all,code
+li16384,2B,s_singleifeval,single,instruction,-1.093750 0.460508 5.885686,2.8531863957,instruction,all,instruction,instruction
+li16384,2B,s_route,combined,all,-0.598958 2.149986 6.128774,1.6948385363,instruction,all,instruction,instruction
+li16384,2B,s_mdnorm,combined,all,3.125000 5.030225 6.593827,1.9215422872,all,all,all,instruction
+li16384,2B,s_pool,combined,all,2.369792 3.349587 2.861965,1.6048541116,all,all,all,code
+li16384,2B,s_dynamic,combined,all,-0.208333 2.528657 5.149241,0.8366860033,instruction,all,instruction,instruction
+li16384,2B,merge_avg,merge,all,3.177083 5.061876 4.124153,2.0759700156,all,all,all,code
+li16384,2B,merge_ta1,merge,all,6.822917 9.171372 9.960047,5.0246954278,all,all,all,instruction
+li16384,4B,t_math,single,math,2.057292 1.664671 1.265519,0.8222320771,all,all,all,math
+li16384,4B,t_code,single,code,-0.625000 9.284859 0.851028,3.7937456596,code,all,code,code
+li16384,4B,t_ifeval,single,instruction,-1.536458 0.031651 7.848583,4.1860023661,instruction,all,instruction,instruction
+li16384,4B,s_singlemath,single,math,1.692708 1.837183 0.863062,0.6990900167,all,all,all,code
+li16384,4B,s_singlecode,single,code,-0.026042 8.761049 0.792706,3.2602210462,code,all,code,code
+li16384,4B,s_singleifeval,single,instruction,-1.901042 1.070431 4.846253,2.5278211017,instruction,all,instruction,instruction
+li16384,4B,s_route,combined,all,-1.979167 5.211862 4.649761,0.5621007457,code,all,code,code
+li16384,4B,s_mdnorm,combined,all,1.770833 7.345880 5.471061,1.0763753102,all,all,all,code
+li16384,4B,s_pool,combined,all,0.130208 3.435985 2.247227,0.0796050726,code,all,all,code
+li16384,4B,s_dynamic,combined,all,-2.239583 6.647277 4.326941,1.6043333575,code,all,code,code
+li16384,4B,merge_avg,merge,all,2.265625 4.982891 3.406019,1.1685074672,all,all,all,code
+li16384,4B,merge_ta1,merge,all,1.640625 6.284289 8.604263,0.9388615655,all,all,all,instruction
+li16384,9B,t_math,single,math,4.453125 -1.748503 0.504737,2.6002009455,math,all,math,math
+li16384,9B,t_code,single,code,1.822917 3.224979 0.373960,0.0946688589,code,all,all,code
+li16384,9B,t_ifeval,single,instruction,-2.578125 -0.401483 6.199938,4.3406796256,instruction,instruction,instruction,instruction
+li16384,9B,s_singlemath,single,math,4.088542 -1.598802 0.480303,2.3737871464,math,all,math,math
+li16384,9B,s_singlecode,single,code,2.135417 1.619333 0.310035,0.2113879653,all,all,all,math
+li16384,9B,s_singleifeval,single,instruction,-0.781250 -2.492444 3.708487,3.4574591180,instruction,instruction,instruction,instruction
+li16384,9B,s_route,combined,all,-0.859375 1.519532 3.125828,0.9399883066,instruction,all,instruction,instruction
+li16384,9B,s_mdnorm,combined,all,3.125000 0.698603 3.486522,0.7339805715,all,all,all,instruction
+li16384,9B,s_pool,combined,all,1.354167 -0.220131 1.430857,0.0499842873,all,all,instruction,instruction
+li16384,9B,s_dynamic,combined,all,-0.156250 0.297120 2.909157,1.1482232436,instruction,all,instruction,instruction
+li16384,9B,merge_avg,merge,all,3.750000 -0.734816 2.162758,0.7605138342,math,all,math,math
+li16384,9B,merge_ta1,merge,all,3.750000 -0.136014 6.591516,0.6993666960,instruction,all,instruction,instruction
+li8192,2B,t_math,single,math,11.015625 2.018249 0.512785,3.1944576747,math,all,all,math
+li8192,2B,t_code,single,code,7.994792 7.994297 0.522817,1.5383613205,all,all,all,math
+li8192,2B,t_ifeval,single,instruction,0.598958 0.580553 8.778997,3.0294495256,instruction,all,all,instruction
+li8192,2B,s_singlemath,single,math,10.625000 1.510408 0.569124,3.2900354383,math,all,all,math
+li8192,2B,s_singlecode,single,code,7.604167 9.599943 0.859269,0.8289536058,all,all,all,code
+li8192,2B,s_singleifeval,single,instruction,0.937500 -0.383234 5.185421,1.8716106919,instruction,all,instruction,instruction
+li8192,2B,s_route,combined,all,3.567708 2.338181 5.792418,0.9616029346,all,all,all,instruction
+li8192,2B,s_mdnorm,combined,all,9.921875 4.469917 6.052931,1.8818912341,all,all,all,math
+li8192,2B,s_pool,combined,all,6.067708 1.988879 2.153362,0.1729912137,math,all,all,math
+li8192,2B,s_dynamic,combined,all,3.463542 1.934417 5.009569,0.9992196323,all,all,all,instruction
+li8192,2B,merge_avg,merge,all,6.640625 3.875677 3.837512,1.6465532438,all,all,all,math
+li8192,2B,merge_ta1,merge,all,13.932292 10.250927 9.460817,5.4921013114,all,all,all,math
+li8192,4B,t_math,single,math,12.864583 2.268035 1.068642,3.5107810110,math,all,all,math
+li8192,4B,t_code,single,code,4.557292 11.151411 0.726124,1.6627593294,code,all,all,code
+li8192,4B,t_ifeval,single,instruction,-0.781250 0.730254 7.489872,3.1950351306,instruction,all,instruction,instruction
+li8192,4B,s_singlemath,single,math,11.744792 1.716852 0.747632,3.5410627025,math,all,all,math
+li8192,4B,s_singlecode,single,code,5.078125 9.189906 0.483807,0.6729283224,code,all,all,code
+li8192,4B,s_singleifeval,single,instruction,0.312500 0.104363 4.653169,1.7259849519,instruction,all,all,instruction
+li8192,4B,s_route,combined,all,1.822917 5.116624 4.650897,1.5751185003,all,all,all,code
+li8192,4B,s_mdnorm,combined,all,9.244792 6.398061 5.196915,2.7870540683,all,all,all,math
+li8192,4B,s_pool,combined,all,5.755208 2.165954 1.767310,0.1615664704,math,all,all,math
+li8192,4B,s_dynamic,combined,all,1.640625 5.175649 3.757721,0.9292500092,all,all,all,code
+li8192,4B,merge_avg,merge,all,8.229167 4.395495 3.454598,1.0541980522,all,all,all,math
+li8192,4B,merge_ta1,merge,all,12.656250 8.665811 8.221696,4.4008461539,all,all,all,math
+li8192,9B,t_math,single,math,12.317708 1.297120 0.750655,4.0237928384,math,all,all,math
+li8192,9B,t_code,single,code,3.880208 5.638152 0.268272,0.0121629818,all,all,all,code
+li8192,9B,t_ifeval,single,instruction,-0.494792 0.907043 6.172944,2.3709795095,instruction,all,instruction,instruction
+li8192,9B,s_singlemath,single,math,10.703125 2.737382 0.443373,2.6872631501,math,all,all,math
+li8192,9B,s_singlecode,single,code,5.234375 4.937268 0.285409,0.8030069519,all,all,all,math
+li8192,9B,s_singleifeval,single,instruction,-0.859375 -0.387796 3.686229,2.2780381997,instruction,instruction,instruction,instruction
+li8192,9B,s_route,combined,all,3.046875 2.437981 3.318430,1.7641494872,all,all,all,instruction
+li8192,9B,s_mdnorm,combined,all,7.552083 4.948674 3.716632,1.8110308152,all,all,all,math
+li8192,9B,s_pool,combined,all,4.401042 2.347305 1.629621,0.4359804873,all,all,all,math
+li8192,9B,s_dynamic,combined,all,1.718750 2.442543 2.858018,1.1945835610,all,all,all,instruction
+li8192,9B,merge_avg,merge,all,7.213542 3.020816 2.023644,0.1363811062,math,all,all,math
+li8192,9B,merge_ta1,merge,all,13.046875 5.408896 6.845579,1.5608666185,all,all,all,math
+wu4,wu4_full,math,single,math,4.250000 0.850000 0.400000 4.600000 -0.800000,0.3500000000,science,all,science,science
+wu4,wu4_full,code,single,code,0.550000 4.300000 0.250000 0.500000 1.000000,1.3483902697,code,all,all,code
+wu4,wu4_full,instruction,single,instruction,-0.400000 -0.200000 12.350000 1.700000 -9.800000,10.6500000000,instruction,all,instruction,instruction
+wu4,wu4_full,science,single,science,2.800000 1.000000 0.300000 5.000000 0.300000,0.7961922023,science,all,all,science
+wu4,wu4_full,agent,single,agent,-0.150000 0.600000 -0.050000 1.200000 8.300000,3.8725854046,agent,all,agent,agent
+wu4,wu4_lora,math,single,math,3.200000 0.550000 0.350000 2.700000 -1.300000,0.5000000000,math,all,math,math
+wu4,wu4_lora,code,single,code,1.550000 3.950000 0.350000 0.400000 1.500000,0.4840946349,code,all,all,code
+wu4,wu4_lora,instruction,single,instruction,-2.550000 -0.300000 13.450000 1.900000 -11.400000,11.5500000000,instruction,all,instruction,instruction
+wu4,wu4_lora,science,single,science,-0.250000 0.300000 0.050000 4.200000 -0.500000,2.5005883371,science,all,science,science
+wu4,wu4_lora,agent,single,agent,2.600000 1.950000 -0.500000 1.100000 8.400000,2.3402557810,agent,all,agent,agent
+wu8,wu8_full,math,single,math,22.750000 0.100000 0.150000 6.400000 -0.400000,9.7808057305,math,all,math,math
+wu8,wu8_full,code,single,code,0.700000 6.450000 -0.200000 0.300000 -0.800000,3.5654723090,code,all,code,code
+wu8,wu8_full,instruction,single,instruction,0.350000 -0.050000 11.250000 0.200000 -0.900000,6.3977324888,instruction,all,instruction,instruction
+wu8,wu8_full,science,single,science,3.350000 0.750000 0.300000 6.500000 0.200000,1.5359290900,science,all,all,science
+wu8,wu8_full,agent,single,agent,1.450000 0.250000 0.050000 0.600000 6.300000,2.4316023989,agent,all,all,agent
+wu8,wu8_lora,math,single,math,22.050000 0.400000 0.050000 6.600000 -0.300000,9.1702484496,math,all,math,math
+wu8,wu8_lora,code,single,code,1.300000 7.150000 -0.250000 -0.200000 -1.800000,4.3772757079,code,all,code,code
+wu8,wu8_lora,instruction,single,instruction,-1.450000 -0.250000 10.900000 -0.600000 -1.700000,7.8142261911,instruction,instruction,instruction,instruction
+wu8,wu8_lora,science,single,science,6.500000 0.900000 0.300000 6.400000 0.100000,0.1000000000,math,all,all,math
+wu8,wu8_lora,agent,single,agent,1.250000 -0.100000 -0.250000 0.000000 4.900000,2.3061611461,agent,all,agent,agent
+wang,wang,math,single,math,20.370000 3.120000 1.405000 15.780000 0.270000,2.0588393323,math,all,all,math
+wang,wang,code,single,code,4.715000 7.970000 0.140000 3.910000 0.590000,0.2220244580,code,all,all,code
+wang,wang,instruction,single,instruction,10.495000 3.010000 16.270000 6.940000 0.500000,0.3730539565,all,all,all,instruction
+wang,wang,science,single,science,6.850000 1.440000 0.575000 11.110000 -0.490000,2.3960430917,science,all,science,science
+wang,wang,agent,single,agent,2.450000 4.660000 2.115000 3.410000 9.090000,0.6257153622,all,all,all,agent
+sun,sun_experts,math,single,math,5.480000 1.290000 -0.500000,1.8600138122,math,all,math,math
+sun,sun_experts,code,single,code,3.600000 5.370000 -0.110000,0.2546766150,code,all,code,code
+sun,sun_experts,instruction,single,instruction,-1.190000 -1.050000 6.070000,3.8587484690,instruction,instruction,instruction,instruction
+sun,sun_single,math,single,math,4.780000 1.040000 -0.860000,1.9163426648,math,all,math,math
+sun,sun_single,code,single,code,3.420000 4.800000 0.510000,0.2402678500,all,all,all,code
+sun,sun_single,instruction,single,instruction,-0.610000 -0.370000 6.670000,3.3848769683,instruction,instruction,instruction,instruction
+sun,sun_multi,math,single,math,4.860000 1.230000 0.140000,1.2631078229,math,all,all,math
+sun,sun_multi,code,single,code,3.160000 5.280000 0.170000,0.3090141823,code,all,all,code
+sun,sun_multi,instruction,single,instruction,-1.500000 -1.270000 5.320000,3.8477568136,instruction,instruction,instruction,instruction
+hua4,hua4,mix,combined,all,25.100000 6.600000 3.200000 3.800000 3.000000 2.000000,7.2595497067,math,all,all,math
+hua4,hua4,mopd,combined,all,32.200000 9.700000 3.800000 3.400000 2.500000 2.000000,10.3178916311,math,all,all,math
+hua4,hua4,expo,combined,all,32.600000 11.100000 3.000000 3.000000 2.000000 1.600000,10.8403661183,math,all,all,math
+hua4,hua4,exopd,combined,all,34.100000 11.100000 4.100000 5.000000 3.400000 2.500000,9.5234529141,math,all,all,math
+hua4,hua4,smopd,combined,all,30.100000 8.900000 4.600000 6.000000 4.000000 3.000000,6.9931467597,math,all,all,math
+hua4,hua4,open,combined,all,33.000000 9.700000 5.900000 7.900000 5.500000 3.600000,6.2189121456,math,all,all,math
+hua4,hua4,gated,combined,all,36.600000 13.100000 7.300000 9.500000 7.000000 5.000000,4.5525091986,math,all,all,math
+hua8,hua8,mix,combined,all,22.600000 7.800000 4.200000 4.300000 3.500000 2.300000,4.3513014163,math,all,all,math
+hua8,hua8,mopd,combined,all,27.100000 10.300000 4.800000 3.700000 3.100000 2.400000,6.1160378702,math,all,all,math
+hua8,hua8,expo,combined,all,27.700000 11.300000 3.900000 3.300000 2.700000 1.900000,6.9609868444,math,all,all,math
+hua8,hua8,exopd,combined,all,31.000000 12.400000 5.400000 5.100000 4.200000 2.900000,6.0968542817,math,all,all,math
+hua8,hua8,smopd,combined,all,28.300000 10.600000 6.200000 6.200000 5.000000 3.400000,3.9275770593,math,all,all,math
+hua8,hua8,open,combined,all,30.000000 10.800000 7.300000 7.500000 5.900000 3.800000,3.3413866327,math,all,all,math
+hua8,hua8,gated,combined,all,33.600000 14.300000 9.200000 9.800000 8.400000 5.700000,0.5318884724,math,all,all,math
+hua30,hua30,mix,combined,all,25.300000 7.500000 4.600000 5.900000 4.300000 2.400000,4.8875854768,math,all,all,math
+hua30,hua30,mopd,combined,all,28.500000 9.200000 5.100000 5.100000 3.700000 2.300000,6.4954171440,math,all,all,math
+hua30,hua30,expo,combined,all,29.200000 10.200000 4.200000 4.500000 3.300000 2.000000,7.3995412892,math,all,all,math
+hua30,hua30,exopd,combined,all,33.000000 11.200000 5.700000 6.900000 5.000000 2.800000,6.6271604360,math,all,all,math
+hua30,hua30,smopd,combined,all,30.500000 9.800000 6.300000 7.900000 5.700000 3.200000,4.6170583846,math,all,all,math
+hua30,hua30,open,combined,all,32.200000 10.100000 7.200000 9.400000 6.500000 3.600000,4.0308679580,math,all,all,math
+hua30,hua30,gated,combined,all,35.400000 13.500000 9.700000 12.600000 9.100000 5.400000,0.4131215072,math,all,all,math
+ma,ma,mix,combined,all,8.280000 21.360000 13.000000,3.2582154782,all,all,all,instruction
+ma,ma,cascade,combined,all,5.260000 23.025000 12.000000,0.2335555943,all,all,all,instruction
+ma,ma,offline,combined,all,7.550000 23.720000 10.000000,0.1072456095,all,all,all,instruction
+ma,ma,mean,merge,all,3.745000 7.835000 3.800000,1.0446471401,all,all,all,instruction
+ma,ma,arithmetic,merge,all,6.720000 23.590000 13.000000,1.4150401586,all,all,all,instruction
+ma,ma,mopd,combined,all,8.435000 22.435000 14.600000,3.8171167401,all,all,all,instruction
+wu4,wu4,merge_full,merge,all,7.150000 5.050000 7.600000 6.200000 7.900000,7.2605408874,all,all,all,agent
+wu4,wu4,merge_lora,merge,all,5.850000 4.050000 8.400000 4.700000 4.700000,3.9878165953,all,all,all,instruction
+wu4,wu4,mix,combined,all,4.900000 4.750000 5.800000 3.900000 7.400000,4.5629636796,all,all,all,agent
+wu4,wu4,mopd,combined,all,3.250000 4.050000 11.200000 5.100000 8.500000,3.1555564155,all,all,all,instruction
+wu8,wu8,merge_full,merge,all,25.550000 6.700000 7.700000 8.400000 4.900000,1.7358760396,math,all,all,math
+wu8,wu8,merge_lora,merge,all,21.950000 6.050000 8.250000 8.000000 5.200000,0.1647122975,all,all,all,math
+wu8,wu8,mix,combined,all,29.650000 6.450000 6.300000 8.500000 7.000000,3.7563328206,math,all,all,math
+wu8,wu8,mopd,combined,all,22.250000 6.300000 11.150000 6.200000 3.600000,0.1129270228,math,all,all,math
+wang,wang,mean,merge,all,12.295000 4.355000 3.870000 7.450000 3.120000,1.6088706841,all,all,all,math
+wang,wang,sce,merge,all,24.115000 5.330000 14.585000 13.890000 11.140000,6.7695709052,all,all,all,math
+wang,wang,ties,merge,all,24.275000 5.315000 14.725000 14.900000 11.680000,7.4302078530,all,all,all,math
+wang,wang,ties_dare,merge,all,24.195000 5.250000 14.570000 14.390000 11.000000,6.8438595957,all,all,all,math
+wang,wang,arithmetic,merge,all,24.870000 1.310000 18.400000 11.360000 9.200000,4.2614936109,all,all,all,math
+wang,wang,arithmetic_dare,merge,all,24.965000 3.365000 19.195000 12.880000 8.710000,5.9441676530,all,all,all,math
+wang,wang,opd,combined,all,23.855000 7.125000 17.580000 12.500000 11.320000,8.5143200423,all,all,all,math
+wang,wang,offline,combined,all,24.870000 6.600000 16.025000 6.560000 10.070000,3.8075718114,all,all,all,math
+wang,wang,mix,combined,all,23.625000 5.930000 18.415000 10.940000 10.690000,7.5010662468,all,all,all,math
+sun,sun,mean,merge,all,2.270000 0.870000 2.200000,0.8130504375,all,all,all,math
+sun,sun,single_routed,combined,all,5.560000 4.510000 5.830000,3.3498692801,all,all,all,instruction
+sun,sun,single_uniform,combined,all,3.120000 2.700000 3.380000,1.9316224765,all,all,all,instruction
+sun,sun,single_random,combined,all,3.200000 2.340000 2.960000,1.7074772881,all,all,all,math
+sun,sun,single_trust,combined,all,4.890000 4.700000 5.900000,3.0431556697,all,all,all,instruction
+sun,sun,multi_uniform,combined,all,3.180000 2.900000 2.220000,1.6120072343,all,all,all,math
+sun,sun,multi_random,combined,all,3.220000 2.980000 3.030000,2.1089429846,all,all,all,math
+sun,sun,multi_trust,combined,all,5.900000 4.720000 5.960000,3.6124674632,all,all,all,instruction
+yu,table12,M,single,math,24.996667 -3.230000 13.355000,4.7191629623,math,all,math,math
+yu,table12,C,single,code,-3.313333 6.485000 13.480000,3.8661557675,puzzle,all,puzzle,puzzle
+yu,table12,P,single,puzzle,6.986667 3.890000 52.910000,16.0827508293,puzzle,all,all,puzzle
+yu,table12,MCP,combined,all,27.270000 6.170000 40.660000,2.1216549470,all,all,all,puzzle
+yu_extra,base,dsr,single,math,7.306667 -6.860000 15.020000,6.0903158365,puzzle,all,puzzle,puzzle
+yu_extra,base,countdown,single,math,29.896667 -37.870000 12.190000,17.7066666667,math,all,math,math
+yu_extra,base,math,single,math,24.996667 -3.230000 13.360000,4.7162762109,math,all,math,math
+yu_extra,instruct,dsr,single,math,3.750000 -7.040000 6.510000,2.7600000000,puzzle,all,puzzle,puzzle
+yu_extra,instruct,countdown,single,math,17.536667 -2.325000 6.005000,5.2872184554,math,all,math,math
+yu_extra,instruct,math,single,math,15.346667 -5.420000 4.930000,6.7691661674,math,all,math,math
+yu_extra,base,kk,single,puzzle,13.436667 -11.375000 53.425000,21.3897580636,puzzle,all,puzzle,puzzle
+yu_extra,base,lpb,single,puzzle,6.316667 0.540000 16.535000,3.0298149532,puzzle,all,all,puzzle
+yu_extra,base,puzzle,single,puzzle,6.986667 3.890000 52.910000,16.0827508293,puzzle,all,all,puzzle
+yu_extra,instruct,kk,single,puzzle,7.933333 -4.270000 37.705000,13.8209816141,puzzle,all,puzzle,puzzle
+yu_extra,instruct,lpb,single,puzzle,-7.160000 -5.615000 4.280000,9.1845905368,puzzle,puzzle,puzzle,puzzle
+yu_extra,instruct,puzzle,single,puzzle,6.450000 -1.620000 39.135000,13.7517954151,puzzle,all,puzzle,puzzle

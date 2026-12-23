@@ -1,0 +1,7 @@
+cap,case,n,hits,low,high
+16384,single_accepted,9,8,6,9
+16384,single_correct_accepted,9,7,6,8
+16384,mixed_accepted,18,14,6,18
+8192,single_accepted,9,9,6,9
+8192,single_correct_accepted,9,8,6,9
+8192,mixed_accepted,18,17,5,18

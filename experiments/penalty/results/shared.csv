@@ -1,0 +1,16 @@
+panel,source,shared,n
+granite_rl,math,1,1
+granite_rl,medmcqa,1,1
+granite_rl,medqa,1,1
+qwen_rl,math,1,1
+qwen_rl,medmcqa,1,1
+qwen_rl,medqa,1,1
+granite_random,math,1,1
+granite_random,medmcqa,1,1
+granite_random,medqa,1,1
+granite_targeted,math,1,1
+granite_targeted,medmcqa,1,1
+granite_targeted,medqa,1,1
+math_targeted,math,1,1
+math_targeted,medmcqa,1,1
+math_targeted,medqa,1,1

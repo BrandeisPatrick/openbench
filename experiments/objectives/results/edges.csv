@@ -1,0 +1,10 @@
+source,target,truth,shares_calibration,change,raw,scaled,reference,midpoint
+M,MP,puzzle,1,2.236667 -19.330000 27.360000,puzzle,puzzle,puzzle,puzzle
+M,MC,code,1,-0.256667 10.830000 2.915000,code,code,code,code
+P,MP,math,1,20.246667 -26.450000 -12.195000,math,math,math,unresolved
+P,CP,code,1,2.590000 3.525000 -6.825000,code,code,unresolved,unresolved
+C,CP,puzzle,1,12.890000 0.930000 32.605000,puzzle,puzzle,puzzle,puzzle
+C,MC,math,1,28.053333 1.115000 2.790000,math,math,math,math
+MP,MCP,code,0,0.036667 28.730000 -0.055000,code,code,code,code
+CP,MCP,math,0,17.693333 -1.245000 -5.425000,math,math,math,math
+MC,MCP,puzzle,0,2.530000 -1.430000 24.390000,puzzle,puzzle,puzzle,puzzle

@@ -1,0 +1,7 @@
+first,second,pairs,correct,reversed,ties,robust_correct,robust_reversed
+granite_rl,granite_random,21,20,1,0,20,1
+granite_rl,granite_targeted,13,10,2,1,10,2
+granite_random,granite_targeted,21,11,10,0,11,10
+within,all,27,24,3,0,23,3
+between,all,55,41,13,1,41,13
+combined,all,82,65,16,1,64,16

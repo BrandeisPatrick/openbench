@@ -1,0 +1,7 @@
+panel,n,pairs,correct,ties,label_with_roster,robust_correct,printed_order
+math,5,10,10,0,5,10,10
+filter,5,10,9,1,3,9,10
+medmcqa,4,6,6,0,4,6,6
+medqa,4,6,6,0,4,6,6
+logic,6,15,15,0,6,15,15
+greedy,5,10,10,0,5,10,10
