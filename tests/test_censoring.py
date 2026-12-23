@@ -84,3 +84,44 @@ def test_calculation_on_published_opus_replies():
         if r["contrast"] == "release" and r["panel"] == "transfer" and r["a"] == "48"
     ]
     assert [r["min_different"] for r in checks] == [37, 0, 44, 0]
+
+
+def test_expectation_and_worst_completion():
+    from experiments.censoring.conditioning import difference, interval
+
+    # Also covers repeated values of different array scalar types.
+    assert difference(*np.array([1, 1, 2, 2])) == 1
+    assert interval(-1, -1, -1, -1) == (-0.5, 1)
+    assert interval(0, 2, 2, 0) == (-0.5, -0.5)
+    for p, q in product(([1, 0, 0], [0.25, 0.5, 0.25], [0.5, 0.5, 0], [0, 0, 1]), repeat=2):
+        exact = worst = 0
+        for a, b, c, d in product(range(3), repeat=4):
+            prob = p[a] * p[b] * q[c] * q[d]
+            exact += prob * difference(a, b, c, d)
+            cell = [v if v != 1 else -1 for v in (a, b, c, d)]
+            low, high = interval(*cell)
+            worst += prob * low
+            assert low <= difference(a, b, c, d) <= high
+        assert exact == pytest.approx(sum((x - y) ** 2 for x, y in zip(p, q, strict=True)) / 2)
+        assert worst <= exact <= sum(abs(x - y) for x, y in zip(p, q, strict=True)) / 2
+        if p == q:
+            assert exact == 0
+
+
+def test_prompt_matched_comparisons():
+    answers = run()
+    assert len(answers["agreement"]) == 15
+    paired = [
+        r for r in answers["within"] if r["contrast"] == "release" and r["panel"] == "matched"
+    ]
+    assert [(x["stratified_min"], x["stratified_max"]) for x in paired] == [
+        (253, 253),
+        (195, 204),
+        (194, 204),
+    ]
+    scores = [x for x in answers["agreement"] if x["panel"] == "matched"]
+    assert scores[1]["min_score"] == pytest.approx(22.265625)
+    assert scores[1]["primary"] == pytest.approx(13.273687, abs=1e-5)
+    assert all(0 <= r["all_contrasts"] <= r["primary"] <= r["min_score"] for r in scores)
+    with pytest.raises(ValueError):
+        bounds.limits([[-0.6, 0.1]], [1], scale=0.5)

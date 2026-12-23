@@ -64,21 +64,28 @@ def witnesses(left, right):
     return masks @ left.T + (1 - masks) @ right.T - 1
 
 
-def product_score(samples, b):
+def product_score(samples, b, scale=1):
     """Mixture of nonnegative products. Rows need not be independent of other rows."""
     splits = np.arange(1, 10) / 10
-    factors = 1 + splits[:, None, None] * ((samples[None, :, :] - b) / (1 + b))
+    factors = 1 + splits[:, None, None] * ((samples[None, :, :] - b) / (scale + b))
     return np.mean(factors.prod(axis=-1), axis=0)
 
 
-def limits(samples, families):
+def limits(samples, families, scale=1):
     """Invert using a union bound across all event and comparison choices."""
     x = np.asarray(samples)
-    if min(families) < 1 or x.ndim != 2 or np.any(~np.isfinite(x)) or np.max(abs(x)) > 1:
+    if (
+        min(families) < 1
+        or x.ndim != 2
+        or np.any(~np.isfinite(x))
+        or not 0 < scale <= 1
+        or x.min() < -scale
+        or x.max() > 1
+    ):
         raise ValueError("Invalid problem-level values")
     # Only the best event is needed at each trial value of the lower bound.
     # Skip events that cannot reach even the lowest threshold at b=0.
-    initial = product_score(x, 0)
+    initial = product_score(x, 0, scale)
     out = []
     for k in families:
         threshold = 20 * k * len(x)
@@ -89,7 +96,7 @@ def limits(samples, families):
         lo, hi = 0.0, 1.0
         for _ in range(46):
             b = (lo + hi) / 2
-            if product_score(active, b).max() >= threshold:
+            if product_score(active, b, scale).max() >= threshold:
                 lo = b
             else:
                 hi = b

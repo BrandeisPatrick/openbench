@@ -7,7 +7,7 @@ import numpy as np
 
 from experiments.penalty.__main__ import encode
 
-from . import bounds, panels
+from . import bounds, conditioning, panels
 
 
 def profile(codes, fence):
@@ -85,6 +85,7 @@ def run():
             results["events"].extend(events)
         if results["positions"][-1]["min_different"] > results["fence"][-1]["min_different"]:
             raise ValueError("More information gave weaker bounds")
+    results["within"], results["agreement"] = conditioning.conditional(comparisons)
     return results
 
 
