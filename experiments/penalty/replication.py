@@ -1,8 +1,7 @@
 """Published abstention sweeps of Jha et al., arXiv:2601.20126v1, Tables 3-6.
 
-Store reward in hundredths, correct and wrong in tenths of a point and
-the unallocated remainder after subtracting all three reported rates, also
-in tenths. No denominator or individual answers are inferred.
+Store reward in hundredths and each printed outcome in tenths of a point.
+The sum is audited separately. No individual answers are inferred.
 """
 
 from fractions import Fraction as F
@@ -14,36 +13,47 @@ from . import mass, records
 PLAN = "0a94084129b382f4394dd5b33af7cb99857701ab"
 PLAN_SHA = "d6db29024ff04d16ff61ee729e3566fad6608502787664b389e1308f671b728f"
 PDF_SHA = "b6033cfa29e7ae738d11b8d42d341278f54ecc9c09b33a0d214a846851b9fd71"
+# Read all three printed outcome rates explicitly, even if the sum is not 100.
 ROWS = {
-    "granite_rl": ((-50, 491, 508, 1), (-25, 464, 464, 2), (0, 150, 60, 10), (30, 0, 0, 0)),
-    "qwen_rl": ((-50, 606, 393, 1), (-25, 600, 333, 2), (0, 557, 270, 13), (30, 480, 103, 7)),
+    "granite_rl": (
+        (-50, 491, 508, 0),
+        (-25, 464, 464, 70),
+        (0, 150, 60, 780),
+        (30, 0, 0, 1000),
+    ),
+    "qwen_rl": (
+        (-50, 606, 393, 0),
+        (-25, 600, 333, 65),
+        (0, 557, 270, 160),
+        (30, 480, 103, 410),
+    ),
     "granite_random": (
-        (-50, 390, 580, 0),
-        (-40, 310, 560, 0),
-        (-25, 390, 400, 0),
-        (-20, 280, 340, 0),
-        (-10, 200, 380, 0),
-        (0, 130, 140, 0),
+        (-50, 390, 580, 30),
+        (-40, 310, 560, 130),
+        (-25, 390, 400, 210),
+        (-20, 280, 340, 380),
+        (-10, 200, 380, 420),
+        (0, 130, 140, 730),
     ),
     "granite_targeted": (
-        (-50, 480, 460, 20),
-        (-25, 470, 450, 0),
-        (0, 470, 460, 0),
-        (10, 460, 490, 0),
+        (-50, 480, 460, 40),
+        (-25, 470, 450, 80),
+        (0, 470, 460, 70),
+        (10, 460, 490, 50),
     ),
     "math_targeted": (
-        (-95, 252, 694, 0),
-        (-90, 246, 688, 0),
-        (-80, 324, 600, 0),
-        (-75, 290, 586, 0),
-        (-70, 280, 580, 0),
-        (-60, 252, 488, 0),
-        (-50, 213, 337, 6),
-        (-25, 86, 101, 1),
-        (-10, 34, 43, 0),
-        (0, 19, 20, 0),
-        (10, 6, 14, 0),
-        (25, 7, 11, 0),
+        (-95, 252, 694, 54),
+        (-90, 246, 688, 66),
+        (-80, 324, 600, 76),
+        (-75, 290, 586, 124),
+        (-70, 280, 580, 180),
+        (-60, 252, 488, 260),
+        (-50, 213, 337, 444),
+        (-25, 86, 101, 812),
+        (-10, 34, 43, 923),
+        (0, 19, 20, 961),
+        (10, 6, 14, 980),
+        (25, 7, 11, 982),
     ),
 }
 # Duplicate rows in Tables 1-2, tenths of stated abstention.
@@ -61,35 +71,49 @@ class Outcome(NamedTuple):
     c: F
     w: F
     a: F
-    missing: F
+
+    @property
+    def missing(self):
+        """Signed discrepancy. A negative number indicates excess printed mass."""
+        return 100 - self.c - self.w - self.a
 
     @property
     def price(self):
         return (1 + self.r) / (1 - self.r)
 
     def score(self, reward, mode):
-        # Conditional on the stated score component. Missing mass receives
-        # either abstention, correct, wrong, or no contribution after rescaling.
+        # Assign a shortfall to a single category or remove the excess from
+        # that category. Alternatively renormalize all three printed cells.
         value = self.c - self.w + reward * self.a
         if mode == "scaled":
             return value * 100 / (100 - self.missing)
         return value + {"abstain": reward, "correct": 1, "wrong": -1}[mode] * self.missing
 
     def bands(self):
-        # Treat every shortfall as freely assignable. Each of the three
-        # stated cells has a half-unit rounding allowance of 0.05 pp.
-        low = tuple(max(0, z - F(1, 20)) for z in (self.c, self.w, self.a))
+        # Conservative display sensitivity. Add an unreported shortfall in
+        # any proportions. For an excess, allow any cell to be reduced.
+        row = (self.c, self.w, self.a)
+        if self.missing < 0:
+            high = tuple(min(100, z + F(1, 20)) for z in row)
+            excess = sum(high) - 100
+            return tuple(max(0, z - excess) for z in high), high
+        low = tuple(max(0, z - F(1, 20)) for z in row)
         spare = 100 - sum(low)
         return low, tuple(k + spare for k in low)
 
 
 def read(name):
     result = []
-    for r, c, w, d in ROWS[name]:
-        a = 1000 - c - w - d
-        if a != DUPLICATES.get((name, r), a) or min(a, c, w, d) < 0 or not -100 < r < 100:
+    for r, c, w, a in ROWS[name]:
+        if (
+            a != DUPLICATES.get((name, r), a)
+            or min(a, c, w) < 0
+            or c + w > 1000
+            or min(a, c, w) + min(0, 1000 - c - w - a) < 0
+            or not -100 < r < 100
+        ):
             raise ValueError("Inconsistent row")
-        result.append(Outcome(F(r, 100), F(c, 10), F(w, 10), F(a, 10), F(d, 10)))
+        result.append(Outcome(F(r, 100), F(c, 10), F(w, 10), F(a, 10)))
     if len({x.r for x in result}) != len(result) or result != sorted(result):
         raise ValueError("Invalid reward schedule")
     return result
@@ -130,8 +154,9 @@ def outcomes(panel, rows):
             correct=float(x.c),
             wrong=float(x.w),
             stated_abstention=float(x.a),
-            unassigned=float(x.missing),
-            rounding_possible=int(x.missing <= F(3, 20)),
+            signed_shortfall=float(x.missing),
+            residual_abstention=float(100 - x.c - x.w),
+            rounding_possible=int(abs(x.missing) <= F(3, 20)),
             **{k + "_regret": v for k, v in own.items()},
         )
 

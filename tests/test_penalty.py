@@ -1,5 +1,6 @@
 """Compare the constructive bound with an independent finite transport problem."""
 
+import hashlib
 from collections import Counter
 from fractions import Fraction as F
 from itertools import combinations_with_replacement, pairwise, product
@@ -119,7 +120,7 @@ def test_second_study_conventions():
     data = replication.evaluate(records.observed())
     assert [x["incompatible"] for x in data["replication"]] == [0, 0, 8, 4, 7.8]
     assert [x["correct"] for x in data["replication"]] == [6, 6, 15, 3, 66]
-    assert sum(r["beyond_rounding"] for r in data["replication"]) == 7
+    assert sum(r["beyond_rounding"] for r in data["replication"]) == 8
     assert data["matched"][-1]["spread"] == 71
     assert max(t["n"] for t in data["shared"]) == 1
 
@@ -169,3 +170,22 @@ def test_calibration_bounds_match_all_rounded_cells():
             for fit in combinations_with_replacement(grid, 3)
         )
         assert cost == direct
+
+
+def test_jha_independent_table_transcription():
+    # Digest of a separate reading of reward, correct, wrong and IDK from
+    # the public PDF, Tables 3-6. The rates are never forced to sum to 100.
+    rows = "".join(
+        f"{name},{r},{c},{w},{a}\n"
+        for name, items in replication.ROWS.items()
+        for r, c, w, a in items
+    )
+    assert hashlib.sha256(rows.encode()).hexdigest() == (
+        "47b1745c222f3b454b5b289d0894718cee72c682270bf900e181670c01d0a1c5"
+    )
+    sample = replication.read("math_targeted")[4]
+    assert sample.r == F("-0.70") and sample.missing == -4
+    assert (sample.c, sample.w, sample.a) == (28, 58, 18)
+    low, high = sample.bands()
+    for x in ((24, 58, 18), (28, 54, 18), (28, 58, 14)):
+        assert all(a <= b <= c for a, b, c in zip(low, x, high, strict=True))
