@@ -43,6 +43,7 @@ CHECKS = (
     ("objectives",),
     ("penalty",),
     ("censoring",),
+    ("alignment",),
 )
 
 

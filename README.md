@@ -4,6 +4,12 @@
 
 [Read the paper](https://github.com/BrandeisPatrick/manuscripts/blob/main/post-training/paper.pdf) · [Reward tests](experiments/penalty/) · [Training domains](experiments/objectives/) · [Opus comparisons](experiments/censoring/) · [Manuscripts](https://github.com/BrandeisPatrick/manuscripts) · [Offline checks](#reproduce-the-results)
 
+## Does the same change appear in Opus and an open model?
+
+On [96 shared problems](experiments/alignment/), we compared five adjacent Opus updates with three documented changes to Qwen3.5. One of 15 signed comparisons had an adjusted interval entirely above zero. Opus 5 to 5.5 resembled a move from parent to distilled student. Both started fewer coding replies with Markdown headings. After deleting only the initial heading markers and following whitespace across all tasks, the score fell from +0.069 to −0.003. The check was exploratory. The result is sensitive to formatting and cannot identify the training method.
+
+[All 15 comparisons and checks](experiments/alignment/results/intervals.csv) · [Heading counts](experiments/alignment/results/rates.csv) · [Offline reproduction](experiments/alignment/#reproduce)
+
 ## What can an output change rule out?
 
 * **Objective.** In [a published set of specialist models](https://arxiv.org/abs/2511.11500v3), abstention orders all ten math comparisons by the penalty for an error. A [reanalysis](experiments/penalty/) finds that a single fixed population of possible answers can reproduce the three-way rates and even the published counts of frequently skipped questions. Separating format errors from ordinary errors rules out a perfect match. Only 13 of 40,608 math slots need an exception.

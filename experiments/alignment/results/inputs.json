@@ -1,0 +1,16 @@
+{
+  "inputs": {
+    "checks.csv": "620c72027671aaa30bc607deebf713abbf06135012b3985f19915a21221b1116",
+    "headings.csv": "461aa7a0d58d15663617ffd606ac04c9e58f226a46658eacb6a367f1afd67edf",
+    "scores.csv.gz": "02eaf3e80c911e6c6fb8a27affb5855fe76dd7038f8545a45322794a51d0a99b"
+  },
+  "parents": {
+    "evidence/routing/features.py": "b14786e64d9c6680f21cc5a1c528bb24a46bb1daa9d979048b41ef3a19cd5865",
+    "replication/situations.tsv": "1747c233ddd33d75d9c4577733bc40be79e20caee85385a6d7f63d7249682d32",
+    "shift/design.py": "05d42fcc95809f6742945b14e42fc832678964d3590bbf166e97ac3389516a77",
+    "shift/measure.py": "4222d66e8b18dffbec5b3589ba92c30360d2470c22cfd0b32a3d8c38f73d1080",
+    "shift/results/open_inputs.json": "555a4537c1683b5d62f568f7326a50e92b7e31a4b868b5803b02d8be9a48a73a",
+    "shift/results/opus_inputs.json": "861e8d43f4c9e41735b65b9f34b840157e5f2cd5958a45feec44457a9f72f50a"
+  },
+  "source_revision": "e46664a77b2950ec56ba2b7ba261fa0162bbcf19"
+}
