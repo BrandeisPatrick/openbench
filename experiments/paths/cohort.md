@@ -9,3 +9,5 @@ These are post hoc diagnostics after seeing the result of the balanced assignmen
 * Extend the length-only comparison on the two stage families. Give mean visible character counts by stage, measured before trimming. Order new task formats by mean length and apply the length order learned on all 48 earlier questions of the opposite family. Disclose the change of generation cap and keep every answer.
 
 Design correction before resampling. Each 24-question topic contains twelve problems per shared fold, or three per position pair. The original wording said six. We preserve all twelve observations in each cell.
+
+Additional numerical check. The nominal 45-way bootstrap leaves about eleven draws per tail. A preliminary check suggested a changed decision for the 9B multimodal student. Keep the original table, repeat all 45 intervals using the first one million draws from each original random stream, and disclose any changes. This is a Monte Carlo sensitivity check.
