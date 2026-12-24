@@ -163,3 +163,46 @@ def test_identification_and_placement_results():
     assert set(opus) == set(data.EDGES)
     for r in comparisons:
         assert r["mean"] == opus[r["edge"]][r["contrast"] + "_mean"]
+
+
+def test_joint_sensitivity_preserves_estimates_and_widens_intervals():
+    files = compute()
+
+    def rows(name):
+        return list(csv.DictReader(io.StringIO(files[name + ".csv"].decode())))
+
+    targets = {(r["target"], r["change"]): r for r in rows("identification")}
+    joint = rows("joint")
+    assert len(joint) == 54
+    assert {r["screen"] for r in joint} == {"abstain"}
+    for r in joint:
+        primary = targets[r["target"], r["change"]]
+        name = r["comparison"]
+        assert primary[name + "_mean"] == r["mean"]
+        assert float(primary[name + "_low"]) >= float(r["low"])
+        assert float(primary[name + "_high"]) <= float(r["high"])
+
+
+def test_normalized_decisions_and_paired_gaps():
+    from experiments.alignment import identify
+
+    v, _, controls, _ = data.load()
+    held = data.heldout(data.OUT, controls)
+    w = measure.weights(96)
+    # Check literal resampling of 96 rows, including the two norms in each draw.
+    target = held[:, 0, 0]
+    prediction, report = identify.normalized(target, w[:1000])
+    boot = []
+    for weights in w[:1000]:
+        means = np.repeat(target, np.rint(weights * len(target)).astype(int), axis=0).mean(0)
+        sims = means[:, 0] / np.sqrt(means[:, 1] * means[:, 2])
+        boot.append(sims[0] - sims[2])
+    np.testing.assert_allclose(
+        report[4, 1:], np.quantile(boot, [0.025 / 6, 1 - 0.025 / 6]), atol=1e-10
+    )
+    assert prediction == "abstain"
+    alternatives = list(identify.alternative_rules(held, v, w))
+    assert len(alternatives) == 2 * 17 * 6
+    assert {r[:5] for r in alternatives if r[4] != "abstain"} == {
+        ("masked", "Qwen", "q2", "distill", "merge")
+    }

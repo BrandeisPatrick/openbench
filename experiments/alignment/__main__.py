@@ -156,6 +156,12 @@ def compute(source=db.OUT):
 
     held = db.heldout(source, checks)
     add("identification", " ".join(identify.COLUMNS), identify.screening(held, scores, w))
+    add("joint", "target change screen comparison mean low high", identify.joint(held, w))
+    add(
+        "rule_sensitivity",
+        "view family target change screen comparison mean low high",
+        identify.alternative_rules(held, scores, w),
+    )
     estimates = []
     for key, value in variants(scores).items():
         for row in bounds(value, w, K):

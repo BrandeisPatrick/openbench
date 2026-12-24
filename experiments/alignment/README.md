@@ -32,9 +32,11 @@ Entries give the highest signed score among three candidate references. Ties rec
 
 The screen names the top candidate only if its score and its paired advantages over **both** alternatives have positive lower endpoints. It uses the same 20,000 topic-stratified resamples and adjusts over three scores plus three unordered gaps **per target** (percentiles 0.025/6 and 1 − 0.025/6). There is no joint guarantee over targets, and uncertainty about which training runs yield similar behavior is outside the bootstrap. For 2B distillation the stronger merge leads by +0.193 [0.015, 0.385] over the true reference. All other changed targets yield no call. The same holds for three unchanged parents (draws 3–4 minus 1–2) and all five Opus updates. Opus references average all three sizes. Its labels are unknown. A decision here would still require independent validation.
 
+Two further sensitivity checks put the wrong attribution in context. In [the joint adjustment](results/joint.csv) we account for six comparisons on each of the nine known changes, using percentiles 0.025/54 and 1 − 0.025/54. The merge lead over distillation on the 2B student now spans zero [−0.022, +0.438], and there are no decisions. In [the alternative scores](results/rule_sensitivity.csv) we retain the six-comparison rule per target. Cosine normalization recomputes both norms within each resample. It leaves every top choice on the nine changes unchanged but yields no decisions. Removing heading marks retains the single incorrect decision. Both checks also abstain on each unchanged Qwen parent and every Opus update. These analyses were added after the main identification result.
+
 ## Reproduce
 
-From the repository root, the default command reads public numerical measurements and verifies all eight result tables. It needs Python 3.12 and NumPy. Full raw responses remain private.
+From the repository root, the default command reads public numerical measurements and verifies all ten result tables. It needs Python 3.12 and NumPy. Full raw responses remain private.
 
 ```sh
 uv run python -m experiments.alignment
