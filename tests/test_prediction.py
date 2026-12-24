@@ -160,3 +160,51 @@ def test_supervised_outputs_and_reference_denominators():
     assert sum(float(x["correct"]) for x in pooled) == 3
     assert sum(float(x["assignment_credit"]) for x in pooled) == 8
     assert clf.FAMILY == 45
+
+
+def test_column_offsets_and_ambiguity():
+    from experiments.paths import cohort as q
+
+    x = np.eye(4, dtype=int) + np.array([0, 0, 5, 0])
+    assert q.independent(x) == 1
+    assert q.independent(4 * x - x.sum(0)) == 4
+    assert q.assign(x) == (4, 2)
+    assert q.assign(np.zeros((4, 4))) == (1, 0)
+    for n in (48, 96):
+        draws = q.repeated(n)
+        assert np.all(draws.sum(1) == n)
+        if n == 96:
+            for t, b in np.ndindex(4, 2):
+                assert np.all(
+                    draws[:, (np.arange(n) // 24 == t) & (crossfit.folds() == b)].sum(1) == 12
+                )
+        last = np.zeros((q.TRIALS, n))
+        for k, z in q.budgets(n).items():
+            assert np.all(z.sum(1) == k) and z.max() == 1 and np.all(last <= z)
+            last = z
+
+
+def test_streamed_extreme_percentiles():
+    from experiments.paths import cohort as q
+    from experiments.paths.statistics import resample
+
+    rng = np.random.default_rng(240)
+    x = rng.normal(size=(48, 3))
+    for tests in (1, 45):
+        alpha = 0.025 / tests
+        truth = np.quantile(resample(x)[1:], [alpha, 1 - alpha], axis=0)
+        got = q.precise(x, d.SEED + 48, d.BOOT, tests)
+        np.testing.assert_allclose(got, truth, rtol=1e-12, atol=1e-12)
+
+
+def test_confirm_calibration_counts():
+    from experiments.paths import cohort as q
+
+    z = p.read()
+    rows = [
+        q.evaluate(x, ref)[0]
+        for key, x, ref in q.scores(z, d.OUT)
+        if key[0] == "shared" and key[2] == "other"
+    ]
+    assert [sum(float(x[j]) for x in rows) for j in (3, 4, 5)] == [3, 7, 8]
+    assert len(tuple(q.distance_rows(d.OUT, 0.5))) == 5

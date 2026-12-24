@@ -5,7 +5,7 @@ from pathlib import Path
 
 from experiments.alignment.data import encode
 
-from . import analysis, assignment, classification, pretraining, robustness, simulation
+from . import analysis, assignment, classification, cohort, pretraining, robustness, simulation
 from . import data as d
 
 
@@ -15,6 +15,7 @@ def compute(source=d.OUT):
     files.update(classification.tables(source))
     files.update(robustness.tables(source))
     files.update(assignment.tables(source))
+    files.update(cohort.reports(source))
     files[simulation.FILE] = encode(simulation.HEADER, simulation.results(source))
     return files
 

@@ -1,0 +1,9 @@
+{
+  "files": {
+    "character_lengths.csv.gz": "f11813ab1a2e762264df68a33c469beeae1d3c92913ab1e075a81773bae1411b",
+    "format_lengths.csv": "915abda3234e1815841e6439af2e1004074b95f234aeecd8d737f8eb2fbdfed2",
+    "stage_inputs.json": "ca3486641f883d9df4854b9c698f5b0b83790b4d3d93acbc9d14aba016d1ea35"
+  },
+  "plan": "3f48e1dda69a34681034b32621580e80c2fcf843",
+  "protocol_sha256": "2d196646a879eb5785f1096252b7eb816b021f0d5110f847e58c33b54e92d049"
+}

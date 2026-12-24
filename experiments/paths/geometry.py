@@ -91,7 +91,7 @@ def router(grams, probability, rng):
 
 
 def lower_limit(values, threshold=80):
-    """Invert the decreasing product test for the average expected sign."""
+    """Invert the product test for the positive part of the mean expected sign."""
     if threshold <= 1:
         raise ValueError("Evidence threshold must exceed one")
     x = np.asarray(values)
