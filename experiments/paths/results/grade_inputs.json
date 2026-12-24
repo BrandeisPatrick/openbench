@@ -1,0 +1,7 @@
+{
+  "counts": "44400b923cfc85debcba81e93faf8efcbd41b1b53af49c107a625793e81e375e",
+  "credit": "Xin Li et al. (2026), Beyond Teacher Assignment. CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. We computed counts of jointly correct replies in equal draw positions.",
+  "data": "https://github.com/LiXin97/DN-MOPD/tree/7a973203a765f6d54ec6e5457debd5015f90b667/reproduce",
+  "overlap": "253c8d3be3c411f3f42f64b33c44f289f718ecdbadea3f7424abeb0395df4966",
+  "source_sha256": "c467138b30c96082c8d2f14fb289c557b9ea4f17d249b8d0d91c6f2bc7d470c5"
+}

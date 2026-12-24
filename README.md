@@ -4,7 +4,15 @@
 
 [Read the paper](https://github.com/BrandeisPatrick/manuscripts/blob/main/post-training/paper.pdf) · [Reward tests](experiments/penalty/) · [Training domains](experiments/objectives/) · [Opus comparisons](experiments/censoring/) · [Manuscripts](https://github.com/BrandeisPatrick/manuscripts) · [Offline checks](#reproduce-the-results)
 
-## Does the same change appear in Opus and an open model?
+## Can a classifier recover the training recipe?
+
+**We can recognize an Opus release much more easily than we can identify an open model’s training method at an unseen size.** On [the same questions](experiments/paths/crossfit.md), release recognition from a single opening reached 70.9%. The four Qwen3.5 recipe labels reached 29.3% on the training checkpoints and 26.0% at a new size. All three tasks had a 25% chance reference. A second classifier reached a similar result. Given one of each recipe, the first classifier matched all 12 familiar checkpoints. Without that constraint it got eight right.
+
+[Known training stages](experiments/paths/results/assignment.csv) also looked easier with a complete roster. Both classifiers ordered Tülu and Olmo correctly in both directions, but sorting by mean reply length worked too. Only one of eight assignments succeeded after switching tasks. A separate test rejects a [specific routing explanation](experiments/paths/limits.md) for four Opus labels under explicit sampling assumptions. The result does not identify the training method.
+
+[Study and offline replay](experiments/paths/) · [Prediction results](experiments/paths/results/classification.csv) · [Cross-project controls](experiments/paths/results/choices.csv) · [Routing bounds](experiments/paths/results/thresholds.csv)
+
+## Earlier comparison of changes in Opus and open models
 
 **We have not recovered an Opus training recipe.** The same comparison on [known Qwen changes](experiments/alignment/results/identification.csv) picks the correct label in five of nine cases when forced to choose. Requiring a positive score and a clear advantage over both alternatives produces one wrong label and eight abstentions. The rule abstains on all five Opus updates.
 
@@ -158,7 +166,7 @@ uv sync
 uv run python -m experiments --check
 ```
 
-To check only the new matched study from the published numeric inputs, run `uv run python -m experiments.confirm.analysis`, `uv run python -m experiments.confirm.boundary`, `uv run python -m experiments.confirm.diagnostics` and `uv run python -m experiments.confirm.components`. To check the reader comparisons, run `uv run python -m experiments.confirm.readers`, `uv run python -m experiments.confirm.selection` and `uv run python -m experiments.confirm.stress`. Run `uv run python -m experiments.confirm.scope` to check the label and wording analyses. All checks run locally without model weights or API calls.
+To check the classifiers and checkpoint comparisons alone, run `uv run python -m experiments.paths`. To check only the earlier matched study from the published numeric inputs, run `uv run python -m experiments.confirm.analysis`, `uv run python -m experiments.confirm.boundary`, `uv run python -m experiments.confirm.diagnostics` and `uv run python -m experiments.confirm.components`. To check the reader comparisons, run `uv run python -m experiments.confirm.readers`, `uv run python -m experiments.confirm.selection` and `uv run python -m experiments.confirm.stress`. Run `uv run python -m experiments.confirm.scope` to check the label and wording analyses. All checks run locally without model weights or API calls.
 
 ### Run all calibration checkpoints
 

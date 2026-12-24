@@ -1,0 +1,21 @@
+{
+  "archives": "75cb9610d50daaba467ea88943610e9609bfebace9dad8aee10dd06ca9c4aa64",
+  "design": "aa6e550378615e4d23d87fbde3cef0f39e861038799281dc1fd90b09e15531e4",
+  "prediction_plan": "aba3431b5847ec7c99d6703a0ca69112d480e2f8",
+  "predictions": "18b4ec76020fdd7aa4e8ac8ad1afbe8f8ad2f60dae411a130a258b9969066844",
+  "protocol_sha256": "58873b311ab20e388443f1317a6759a7984a92e291847df6b8419ce7f1063672",
+  "recipe_labels": [
+    "mean",
+    "sum",
+    "label80",
+    "norm80"
+  ],
+  "rows": 94464,
+  "scale": 100000000,
+  "version_labels": [
+    "47",
+    "48",
+    "5",
+    "55"
+  ]
+}

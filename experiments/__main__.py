@@ -44,6 +44,7 @@ CHECKS = (
     ("penalty",),
     ("censoring",),
     ("alignment",),
+    ("paths",),
 )
 
 

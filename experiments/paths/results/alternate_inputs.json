@@ -1,0 +1,15 @@
+{
+  "archives": "75cb9610d50daaba467ea88943610e9609bfebace9dad8aee10dd06ca9c4aa64",
+  "fractional_hit_units": 12,
+  "plan": "62eccd923bb09b4882bcfded5ea6cc107b827fb1",
+  "protocol_sha256": "575fdb64ca6667a3ebc33ec5bd22b14e5343d1bdf8f63e34b07d9dfcf805e174",
+  "scale": 100000000,
+  "scores": "93f494deed983718f53e2bb57d00896d7718385ef9057030e1ce2e81341ef95e",
+  "versions": {
+    "joblib": "1.5.2",
+    "numpy": "2.3.5",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.16.3",
+    "threadpoolctl": "3.6.0"
+  }
+}

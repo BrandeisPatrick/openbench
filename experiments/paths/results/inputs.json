@@ -1,0 +1,201 @@
+{
+  "inputs": {
+    "alternate_opus.csv.gz": "2e7b89d570a16fb2a358ce4a51a524f3e1616d71bb997a4c7a625d4d0efe9754",
+    "flipped_q2.csv.gz": "4608643e89bb96027e712c91b08d40a038f25aa7e169e9c8e0bd4ee749ad7ee4",
+    "flipped_q4.csv.gz": "bf13acc7c382c79a14d1722f9e682dd662a7673e5619f5ef7752ac506c6d5967",
+    "flipped_q9.csv.gz": "66ec6dff30cf4d058513bd3933c28552ebcb529561a302af1c3624ecbdf927a8",
+    "initial_opus.csv.gz": "318c8839bb0c10498810e20069c01a68f4c569c57e0e8ff2a9ee608b87119e13",
+    "initial_q2.csv.gz": "d0bcca3d2743c95ed7955f63d8545c790d2011a492bd997700bd1785cf4432f5",
+    "initial_q4.csv.gz": "27ac1b52c98ab4051117969e25985c6a4d9bf3b1a0b1a4d1d582c033d3c9af2b",
+    "initial_q9.csv.gz": "34324da992510a7689d1e5488473fb7556363b56a4a14cf665d1e16de71d9e0e",
+    "matched_opus.csv.gz": "c6036defeef0ea22b87ee6d9ae054868779bad4d724b7cd60770d84c47615380",
+    "repeat_ol.csv.gz": "91a7ab6303b0016d18bc2c18256c59c83b149e11f894d508c2f1e19d52aa36a7",
+    "repeat_q2.csv.gz": "92cdfe7af09050937d7b39acdd702351b47c2cdef0fc242529813af06948906a",
+    "repeat_q4.csv.gz": "c0e9291d8622a5520bad512aec94a55e5ee728b8755bdc4d5433e428baa3ae7b",
+    "repeat_q9.csv.gz": "217a57164f2340170e6754a0a1efbcbc81c32ace2ae680e4a223de5706341c63",
+    "repeat_tu.csv.gz": "98156a603ac290e558f41d86302f3502531c35b0cfa25bc15f2dcee78bc46bf3"
+  },
+  "layout": {
+    "alternate_opus.csv.gz": {
+      "cases": 96,
+      "draws": 2,
+      "models": [
+        "47",
+        "48",
+        "5",
+        "55"
+      ]
+    },
+    "flipped_q2.csv.gz": {
+      "cases": 96,
+      "draws": 4,
+      "models": [
+        "base",
+        "mean",
+        "sum",
+        "label80",
+        "label160",
+        "norm80",
+        "norm160"
+      ]
+    },
+    "flipped_q4.csv.gz": {
+      "cases": 96,
+      "draws": 4,
+      "models": [
+        "base",
+        "mean",
+        "sum",
+        "label80",
+        "label160",
+        "norm80",
+        "norm160"
+      ]
+    },
+    "flipped_q9.csv.gz": {
+      "cases": 96,
+      "draws": 4,
+      "models": [
+        "base",
+        "mean",
+        "sum",
+        "label80",
+        "label160",
+        "norm80",
+        "norm160"
+      ]
+    },
+    "initial_opus.csv.gz": {
+      "cases": 96,
+      "draws": 2,
+      "models": [
+        "45",
+        "46",
+        "47",
+        "48",
+        "5",
+        "55"
+      ]
+    },
+    "initial_q2.csv.gz": {
+      "cases": 96,
+      "draws": 4,
+      "models": [
+        "base",
+        "mean",
+        "sum",
+        "label80",
+        "label160",
+        "norm80",
+        "norm160"
+      ]
+    },
+    "initial_q4.csv.gz": {
+      "cases": 96,
+      "draws": 4,
+      "models": [
+        "base",
+        "mean",
+        "sum",
+        "label80",
+        "label160",
+        "norm80",
+        "norm160"
+      ]
+    },
+    "initial_q9.csv.gz": {
+      "cases": 96,
+      "draws": 4,
+      "models": [
+        "base",
+        "mean",
+        "sum",
+        "label80",
+        "label160",
+        "norm80",
+        "norm160"
+      ]
+    },
+    "matched_opus.csv.gz": {
+      "cases": 96,
+      "draws": 2,
+      "models": [
+        "47",
+        "48",
+        "5",
+        "55"
+      ]
+    },
+    "repeat_ol.csv.gz": {
+      "cases": 48,
+      "draws": 4,
+      "models": [
+        "sft",
+        "dpo",
+        "rlvr"
+      ]
+    },
+    "repeat_q2.csv.gz": {
+      "cases": 48,
+      "draws": 4,
+      "models": [
+        "base",
+        "mean",
+        "sum",
+        "label80",
+        "label160",
+        "norm80",
+        "norm160"
+      ]
+    },
+    "repeat_q4.csv.gz": {
+      "cases": 48,
+      "draws": 4,
+      "models": [
+        "base",
+        "mean",
+        "sum",
+        "label80",
+        "label160",
+        "norm80",
+        "norm160"
+      ]
+    },
+    "repeat_q9.csv.gz": {
+      "cases": 48,
+      "draws": 4,
+      "models": [
+        "base",
+        "mean",
+        "sum",
+        "label80",
+        "label160",
+        "norm80",
+        "norm160"
+      ]
+    },
+    "repeat_tu.csv.gz": {
+      "cases": 48,
+      "draws": 4,
+      "models": [
+        "sft",
+        "dpo",
+        "rlvr"
+      ]
+    }
+  },
+  "parents": {
+    "alignment/extract.py": "c4337cd6ed3d4733906d3e1751bef431c79de464cc7b675a22d95aa5bf451347",
+    "confirm/results/inputs.json": "ba659fb5e4105b58fcc20c5f16fc9c7b100f956ee1c7b525edd43deae42cf0d9",
+    "evidence/routing/features.py": "b14786e64d9c6680f21cc5a1c528bb24a46bb1daa9d979048b41ef3a19cd5865",
+    "evidence/routing/results/provenance.json": "2b7b515d088bf3c3cb508015fbee9560aab18c3fdf00c0c56bbe5b7f5555f2c5",
+    "identify/results/counts.csv.gz": "44400b923cfc85debcba81e93faf8efcbd41b1b53af49c107a625793e81e375e",
+    "identify/results/inputs.json": "4ba9b22202d796f3f4335218b1aca35b4ba7889ce708572d6bdc4c3a90b5938e",
+    "replication/models.py": "2443e196ea5360f44c79a793daff348a27b4402d48580f51c948d275c05edd65",
+    "replication/results/provenance.json": "9aef87af02bd96f8f4bad92ab4c2cde71508985d7b9b2be4907111e8c0dc2ec5",
+    "shift/results/opus_inputs.json": "861e8d43f4c9e41735b65b9f34b840157e5f2cd5958a45feec44457a9f72f50a"
+  },
+  "plan": "0a6e633a718b5bde4b580cf2ea66da4a865dd96d",
+  "protocol_sha256": "e1d22aa3f642e74c201b30d3d32c353b5adb1ea3fe4143d12328bdbc6b821d81",
+  "scale": 1000000000000
+}

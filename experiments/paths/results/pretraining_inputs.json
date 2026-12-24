@@ -1,0 +1,7 @@
+{
+  "credit": "EleutherAI, Pythia v1, Biderman et al. (2023). Rearranged task accuracy values at 15 snapshots. Apache 2.0, https://github.com/EleutherAI/pythia/blob/a19eecb807ec2c79a39ebf18108816e6ffffc1d5/LICENSE",
+  "rates": "4d72ffc2a65515fa8755d4466b6c546f2c407bc7958da798ee9265ab31e236a1",
+  "sha256_manifest": "ec40042c8475dd04495beeab9e07f96f752f8ae154398bb13e315c6bf173c945",
+  "source": "https://github.com/EleutherAI/pythia/tree/a19eecb807ec2c79a39ebf18108816e6ffffc1d5/evals/pythia-v1",
+  "source_files": 480
+}

@@ -1,0 +1,12 @@
+{
+  "fractional_hit_units": 12,
+  "inputs": {
+    "alternate_inputs.json": "866ec396131885ffd73c63b61d4dd187bc88569cc94e51d54dfaf022cc15e6e4",
+    "character_lengths.csv.gz": "f11813ab1a2e762264df68a33c469beeae1d3c92913ab1e075a81773bae1411b",
+    "stage_inputs.json": "ca3486641f883d9df4854b9c698f5b0b83790b4d3d93acbc9d14aba016d1ea35",
+    "stage_transfer.csv.gz": "606523a56faf105809a23698ccf731c9f6a1caf64bb0b9b70460ed43acb2d2cf"
+  },
+  "plan": "0606a0e201d3f5b42488043884632b129e334285",
+  "protocol_sha256": "d0b56a79888e78b1f1d62935c58835772cc31d185b3828ee23ac3aa5bb35d276",
+  "scale": 100000000
+}

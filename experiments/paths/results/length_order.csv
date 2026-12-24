@@ -1,0 +1,5 @@
+group,fold,source_order,target_order,predicted,correct
+tu,0,0|2|1,0|2|1,0|1|2,3
+tu,1,0|2|1,0|2|1,0|1|2,3
+ol,0,0|2|1,0|2|1,0|1|2,3
+ol,1,0|2|1,0|2|1,0|1|2,3

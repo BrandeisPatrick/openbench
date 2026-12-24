@@ -1,0 +1,15 @@
+{
+  "credit": "Xin Li et al. (2026), Beyond Teacher Assignment, CC BY 4.0. https://creativecommons.org/licenses/by/4.0/. We reordered and joined selected per-question correctness strings. No input text or identifiers.",
+  "inputs": {
+    "cross_size.csv.gz": "79334af603dfb6919d06344b3a780b1c2e43af917b57013d8ac98412ef95131d",
+    "inputs.json": "75cb9610d50daaba467ea88943610e9609bfebace9dad8aee10dd06ca9c4aa64",
+    "sample_order.csv.gz": "891f4267aa782df9375f22d2f6cdf035fbc3939795f2359ce8022257c9a2cd48",
+    "settings.csv.gz": "f8b2445374f6b858a78bd4a96f6825441727501474babd55cd12af51ae1a5875"
+  },
+  "plans": {
+    "branches.md": "bc93af504839ad4c674aabb0b0505cf91a4080f4b26cc07ded6311503bb3e936",
+    "stress.md": "f763d3ea3127951cb2098194e38d6a2a112c63b12b63d198dc3551b29a1e47e5"
+  },
+  "position_source": "https://github.com/LiXin97/DN-MOPD/tree/7a973203a765f6d54ec6e5457debd5015f90b667/reproduce",
+  "source_sha256": "c467138b30c96082c8d2f14fb289c557b9ea4f17d249b8d0d91c6f2bc7d470c5"
+}
