@@ -18,7 +18,7 @@ Before computing the cross-family inner products, we recorded the 15 directed co
 
 ## Reproduce
 
-From the repository root, the default command reads public numerical measurements and verifies all five result tables. It needs Python 3.12 and NumPy. Full raw responses remain private.
+From the repository root, the default command reads public numerical measurements and verifies all six result tables. It needs Python 3.12 and NumPy. Full raw responses remain private.
 
 ```sh
 uv run python -m experiments.alignment
@@ -29,6 +29,7 @@ uv run python -m pytest -q tests/test_alignment.py
 
 - [Intervals](results/intervals.csv) include the original, masked, paired masked-minus-original and all sensitivity views.
 - [Components](results/components.csv) report size, task, representation, normalized cosine and leave-one-topic-out results.
+- [Direct comparisons](results/gaps.csv) ask whether one open comparison scores higher than another on the same Opus change. In this post hoc analysis we subtract the scores within each resample. Intervals use the same adjustment over three pairs of open interventions and five updates, separately for original features, heading removal and a cosine. The latter divides the original score by the geometric mean of the two average squared norms, including all tasks, wordings, sizes and problems with the same factor of 50. These are scores on noisy sample means. They are not calibrated probabilities of a method. For 5 to 5.5, distillation minus stronger merge gives +0.040 [−0.039, +0.118] in the original units.
 - [Pairing](results/pairing.csv) compares the matched score with its mean over the other five cases in the same topic and two instruction positions. We shuffle Opus case labels 20,000 times within each of 16 six-case strata using seed 24122026. Two-sided tail areas compare absolute deviations from the permutation expectation, including fixed points, with a plus-one correction. Adjusted values multiply by 15 and cap at one. The authored problems need not be exchangeable. Treat these checks as descriptive.
 - [Controls](results/controls.csv) compare the same open intervention across size pairs, disjoint halves within size, two parent draw halves against Opus, and the 24-case thinking subset.
 - [Rates](results/rates.csv) give denominators, counts and percentage-point changes before and after each intervention.

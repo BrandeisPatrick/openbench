@@ -1,6 +1,7 @@
 """Recompute signed comparisons from archived per-problem measurements, offline."""
 
 import argparse
+from itertools import combinations
 from pathlib import Path
 
 import numpy as np
@@ -51,6 +52,35 @@ def zipgrid():
     for i, name in enumerate(db.TYPES):
         for j, edge in enumerate(db.EDGES):
             yield (i, name), (j, edge)
+
+
+def gaps(scores, w):
+    """Post hoc, compare the scores directly on the very same resampled cases."""
+    variants_by_name = variants(scores)
+
+    def samples(a):
+        return (w @ a.reshape(len(a), -1)).reshape(-1, 3, 5)
+
+    for view in ("original", "masked", "cosine"):
+        raw = variants_by_name["original" if view == "cosine" else view]
+        mean = raw.mean(0)
+        sims = samples(raw)
+        if view == "cosine":
+            x, y = scores["energy_open"], scores["energy_opus"]
+            mean = mean / np.sqrt(x.mean(0) * y.mean(0))
+            sims = sims / np.sqrt(samples(x) * samples(y))
+        for a, b in combinations(range(len(db.TYPES)), 2):
+            delta = sims[:, a] - sims[:, b]
+            low, high = np.quantile(delta, [0.025 / K, 1 - 0.025 / K], axis=0)
+            for j, edge in enumerate(db.EDGES):
+                left, right = mean[a, j], mean[b, j]
+                yield (
+                    view,
+                    edge,
+                    db.TYPES[a],
+                    db.TYPES[b],
+                    *numbers((left, right, left - right, low[j], high[j])),
+                )
 
 
 def matching(total, partners):
@@ -108,6 +138,7 @@ def compute(source=db.OUT):
             estimates.append((key, *row))
     add("intervals", "view contrast edge mean low high", estimates)
     main = variants(scores)["original"]
+    add("gaps", "view edge left right left_score right_score difference low high", gaps(scores, w))
     add("pairing", "contrast edge matched other difference tail adjusted", matching(main, partners))
     add(
         "rates", "contrast size n before after before_pct after_pct difference_pp", headings(counts)

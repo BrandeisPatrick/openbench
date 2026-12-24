@@ -75,3 +75,24 @@ def test_reject_changed_input(tmp_path):
     (tmp_path / "headings.csv").write_text("invalid")
     with pytest.raises(ValueError, match="Changed numerical input"):
         data.load(tmp_path)
+
+
+def test_direct_contrast_keeps_problem_pairing():
+    from experiments.alignment.__main__ import gaps
+
+    values, _, _, _ = data.load()
+    w = measure.weights(96)
+    rows = list(gaps(values, w))
+    assert len(rows) == 45
+    original = variants(values)["original"]
+    for view, edge, left, right, a, b, delta, lo, hi in rows:
+        assert float(a) - float(b) == pytest.approx(float(delta), abs=2e-8)
+        if view == "original":
+            i = data.EDGES.index(edge)
+            paired = (
+                original[:, data.TYPES.index(left), i] - original[:, data.TYPES.index(right), i]
+            )
+            expected = measure.bootstrap(paired[:, None], w, 15)[0]
+            np.testing.assert_allclose(np.array([delta, lo, hi], float), expected, atol=1e-8)
+        if edge == "5_55" and (left, right) == ("distill", "merge"):
+            assert float(lo) < 0 < float(hi)
