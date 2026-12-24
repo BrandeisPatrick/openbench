@@ -17,6 +17,7 @@ from experiments.graders import (
     data,
     design,
     invariance,
+    matching,
     mentions,
     opus,
     policy,
@@ -205,7 +206,7 @@ def test_published_direction_counts():
 
 
 def test_joint_replay():
-    assert reports.verify() == 23
+    assert reports.verify() == 24
 
 
 def test_within_grade_condition_and_audit():
@@ -278,3 +279,13 @@ def test_logic_on_constant_inputs_only():
     assert failed["arbitrary_invalid"] == [0, 1]
     with pytest.raises(ValueError):
         policy.analyze(changed[1:])
+
+
+def test_rescue_counterexample_and_extremes():
+    assert matching.counterexample() == ((5, 1, 3), (5, 3, 1))
+    assert matching.extremes("initial", "48", "5", False) == (72, 19, 6, 13, 47, 2, 45)
+    assert matching.extremes("matched", "48", "5", False) == (77, 11, 9, 2, 44, 1, 43)
+    assert matching.extremes("matched", "48", "5", True) == (78, 9, 9, 0, 46, 0, 46)
+    for r in table(matching.reports()["matching.csv"]):
+        assert int(r["minimum"]) <= int(r["maximum"])
+        assert int(r["maximum"]) <= int(r["eligible"])

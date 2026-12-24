@@ -1,6 +1,6 @@
 """Public reproducibility boundary. No model weights, private archives or network calls."""
 
-from . import data, design, invariance, mentions, opus, selection, switches, transfer
+from . import data, design, invariance, matching, mentions, opus, selection, switches, transfer
 
 FROZEN = "50c598c958dd8cf0dada9d5b590678d5a0c24d63a0d08845edbb20e15ce81dfa"
 HASHES = {
@@ -31,6 +31,7 @@ def derive():
         opus.reports,
         mentions.reports,
         invariance.reports,
+        matching.reports,
     ):
         chunk = f()
         if set(tables) & set(chunk):

@@ -1,0 +1,17 @@
+panel,first,second,draw,eligible,min_first_only,min_second_only,minimum,max_first_only,max_second_only,maximum
+initial,45,46,paired,84,0,14,-14,3,7,-4
+initial,45,46,either,85,0,14,-14,3,7,-4
+initial,46,47,paired,91,9,2,7,19,0,19
+initial,46,47,either,91,8,2,6,19,0,19
+initial,47,48,paired,83,0,68,-68,1,35,-34
+initial,47,48,either,83,0,69,-69,1,34,-33
+initial,48,5,paired,72,19,6,13,47,2,45
+initial,48,5,either,77,18,8,10,52,2,50
+initial,5,55,paired,71,9,5,4,23,0,23
+initial,5,55,either,73,10,6,4,26,0,26
+matched,47,48,paired,84,0,70,-70,0,41,-41
+matched,47,48,either,84,0,70,-70,0,41,-41
+matched,48,5,paired,77,11,9,2,44,1,43
+matched,48,5,either,78,9,9,0,46,0,46
+matched,5,55,paired,73,9,5,4,31,2,29
+matched,5,55,either,76,8,5,3,34,1,33
