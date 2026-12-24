@@ -41,7 +41,10 @@ CHECKS = (
     *("unchanged_" + name for name in EDGES),
     *("disabled_" + name for name in TYPES),
 )
-RECORDS = ("scores.csv.gz", "checks.csv", "headings.csv")
+TARGETS = (*TYPES, "unchanged")
+HOLD_KEYS = ("case", "size", "target", "reference")
+HOLD_FIELDS = ("score", "target_energy", "reference_energy", "masked")
+RECORDS = ("scores.csv.gz", "checks.csv", "headings.csv", "heldout.csv.gz")
 PARENTS = (
     "shift/results/open_inputs.json",
     "shift/results/opus_inputs.json",
@@ -130,3 +133,21 @@ def load(out=OUT):
     if np.any(np.abs(baseline) > np.sqrt(cols["energy_open"] * cols["energy_opus"]) + 1e-9):
         raise ValueError("Invalid inner product")
     return cols, partners, checks, counts.astype(int)
+
+
+def heldout(out, checks):
+    """One change at one size compared with each change at the remaining two."""
+    table = read(
+        out, RECORDS[3], (*HOLD_KEYS, *HOLD_FIELDS), product(range(96), SIZES, TARGETS, TYPES)
+    ).reshape(96, 3, 4, 3, 4)
+    raw, target, ref, _ = np.moveaxis(table, -1, 0)
+    if (target < 0).any() or (ref < 0).any():
+        raise ValueError("Negative squared norm")
+    if np.any(np.abs(raw) > np.sqrt(target * ref) + 1e-9):
+        raise ValueError("Invalid held-out product")
+    if np.any(target != target[..., :1]) or np.any(ref != ref[:, :, :1]):
+        raise ValueError("Inconsistent held-out norm")
+    diagonal = raw.diagonal(axis1=2, axis2=3).mean(1)
+    if not np.allclose(diagonal, checks[:, :3], atol=3e-11, rtol=0):
+        raise ValueError("Different across-size scores")
+    return table

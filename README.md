@@ -6,7 +6,9 @@
 
 ## Does the same change appear in Opus and an open model?
 
-On [96 shared problems](experiments/alignment/), we compared five adjacent Opus updates with three documented changes to Qwen3.5. One of 15 signed comparisons had an adjusted interval entirely above zero. Opus 5 to 5.5 resembled a move from parent to distilled student. Both started fewer coding replies with Markdown headings. After deleting only the initial heading markers and following whitespace across all tasks, the score fell from +0.069 to −0.003. The check was exploratory. The result is sensitive to formatting and cannot identify the training method.
+**We have not recovered an Opus training recipe.** The same comparison on [known Qwen changes](experiments/alignment/results/identification.csv) picks the correct label in five of nine cases when forced to choose. Requiring a positive score and a clear advantage over both alternatives produces one wrong label and eight abstentions. The rule abstains on all five Opus updates.
+
+On [96 shared problems](experiments/alignment/), we compared five adjacent Opus updates with three documented changes to Qwen3.5. With topic-stratified resampling, one of 15 signed comparisons had an adjusted interval entirely above zero. Opus 5 to 5.5 resembled a move from parent to distilled student. Both started fewer coding replies with heading-style prefixes. After deleting only the initial heading markers and following whitespace across all tasks, the score fell from +0.069 to −0.003. The check was exploratory. The result is sensitive to formatting and cannot identify the training method.
 
 [All 15 comparisons and checks](experiments/alignment/results/intervals.csv) · [Heading counts](experiments/alignment/results/rates.csv) · [Offline reproduction](experiments/alignment/#reproduce)
 

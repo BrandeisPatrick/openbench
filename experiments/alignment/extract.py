@@ -98,6 +98,25 @@ def cross(a, b):
     return np.einsum("cmtwf,etwf->cemt", a, b[:, :, ::-1]) * (50 / 6)
 
 
+def heldout(texts):
+    """Evaluate all three change references without using the target size or any Opus text."""
+
+    def per_view(x):
+        changes = deltas(x)[0]
+        null = x[15:30:5] - x[:15:5]
+        targets = np.concatenate([changes, null[None]])
+        references = (np.roll(changes, 1, axis=1) + np.roll(changes, -1, axis=1)) / 2
+        score = np.einsum("istwf,jstwf->sij", targets, references[:, :, :, ::-1])
+        t2 = np.einsum("istwf,istwf->si", targets, targets)
+        r2 = np.einsum("jstwf,jstwf->sj", references, references)
+        return np.stack(np.broadcast_arrays(score, t2[..., None], r2[:, None]), axis=-1) * (50 / 6)
+
+    def average(convert):
+        return np.mean([per_view(x) for x in views(texts[:30], convert)], axis=0)
+
+    return np.concatenate([average(f.features), average(masked)[..., :1]], axis=-1)
+
+
 def reduced(texts):
     values, checks = [], []
     for x in views(texts, f.features):
@@ -199,10 +218,14 @@ def export(root, out):
         texts = [responses(*inputs, i) for i in block]
         for i, t, other in zip(block, texts, other_questions(texts), strict=True):
             scores, ctrl, head = reduced(t)
-            results[i] = np.concatenate([scores, other], axis=-1), ctrl, head
-    cases, controls, counts = [], [], []
+            results[i] = np.concatenate([scores, other], axis=-1), ctrl, head, heldout(t)
+    cases, controls, counts, targets = [], [], [], []
     for i in range(96):
-        scores, ctrl, head = results[i]
+        scores, ctrl, head, pool = results[i]
+        for s, k, j in np.ndindex(3, 4, 3):
+            targets.append(
+                (i, db.SIZES[s], db.TARGETS[k], db.TYPES[j], *aggregate.fmt(pool[s, k, j]))
+            )
         for k, e in np.ndindex(3, 5):
             cases.append((i, db.TYPES[k], db.EDGES[e], *aggregate.fmt(scores[k, e])))
         controls.append((i, *aggregate.fmt(ctrl)))
@@ -212,6 +235,7 @@ def export(root, out):
         db.encode(("case", "contrast", "edge", *db.FIELDS), cases),
         db.encode(("case", *db.CHECKS), controls),
         db.encode(("case", *db.MODELS), counts),
+        db.encode((*db.HOLD_KEYS, *db.HOLD_FIELDS), targets),
     ]
     for name, content in zip(db.RECORDS, records, strict=True):
         if name.endswith(".gz"):
@@ -226,7 +250,7 @@ def export(root, out):
         "parents": {k: db.digest(db.ROOT.parent / k) for k in db.PARENTS},
     }
     (out / "inputs.json").write_text(json.dumps(meta, indent=2, sort_keys=True) + "\n")
-    db.load(out)
+    db.heldout(out, db.load(out)[2])
 
 
 if __name__ == "__main__":

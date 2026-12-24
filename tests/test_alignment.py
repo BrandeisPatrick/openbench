@@ -96,3 +96,70 @@ def test_direct_contrast_keeps_problem_pairing():
             np.testing.assert_allclose(np.array([delta, lo, hi], float), expected, atol=1e-8)
         if edge == "5_55" and (left, right) == ("distill", "merge"):
             assert float(lo) < 0 < float(hi)
+
+
+def test_size_exclusion_and_symmetry():
+    rng = np.random.default_rng(4312)
+    toy = rng.choice(["a", "hello", "42", "# Title", "Y", "", "9"], size=(30, 3, 2, 2))
+    result = extract.heldout(toy)
+    w = measure.Situation(toy)
+    for target, change, reference in np.ndindex(3, 4, 3):
+
+        def draws(size, intervention):
+            if intervention == 3:
+                return [(5 * size, 5 * size + 15)]
+            a, b = data.PAIRS[intervention]
+            return [(a + h, b + h) for h in (5 * size, 5 * size + 15)]
+
+        direct = np.mean(
+            [
+                w.alignment(a, b, c, d)
+                for a, b in draws(target, change)
+                for other in range(3)
+                if other != target
+                for c, d in draws(other, reference)
+            ]
+        )
+        assert result[target, change, reference, 0] == pytest.approx(direct, abs=1e-11)
+    toy[:5] = toy[15:20] = ""
+    new = extract.heldout(toy)
+    # Replacing all of 2B cannot affect the reference for its own rows.
+    np.testing.assert_allclose(new[0, ..., 2], result[0, ..., 2], atol=1e-11)
+    np.testing.assert_allclose(new[0, ..., 0], 0, atol=1e-11)
+
+
+def test_screen_positive_and_unique_or_abstain():
+    from experiments.alignment.identify import decide, first
+
+    w = measure.weights(4)
+    for triplet, expected in [
+        ((1.0, 2.0, 3.0), "merge"),
+        ((3.0, 1.0, 2.0), "distill"),
+        ((-2.0, 1.0, -3.0), "weight"),
+        ((-1.0, -2.0, -3.0), "abstain"),
+        ((2.0, 2.0, 1.0), "abstain"),
+        ((0.0, -1.0, -3.0), "abstain"),
+    ]:
+        assert decide(np.tile(triplet, (4, 1)), w)[0] == expected
+    assert first(np.array([2, 2, 1])) == "tie"
+
+
+def test_identification_and_placement_results():
+    files = compute()
+    rows = list(csv.DictReader(io.StringIO(files["identification.csv"].decode())))
+    changes = [r for r in rows if r["change"] in data.TYPES]
+    assert len(changes) == 9 and len(rows) == 17
+    assert [
+        sum(r[k] == r["change"] for r in changes) for k in ("first", "masked_first", "cosine_first")
+    ] == [5, 4, 5]
+    assert [(r["target"], r["change"], r["screen"]) for r in rows if r["screen"] != "abstain"] == [
+        ("q2", "distill", "merge")
+    ]
+    comparisons = list(csv.DictReader(io.StringIO(files["placement.csv"].decode())))
+    assert len(comparisons) == 15
+    assert sum(float(r["low"]) > 0 for r in comparisons) == 2
+    assert sum(float(r["scaled_low"]) > 0 for r in comparisons) == 1
+    opus = {r["target"]: r for r in rows if r["family"] == "Opus"}
+    assert set(opus) == set(data.EDGES)
+    for r in comparisons:
+        assert r["mean"] == opus[r["edge"]][r["contrast"] + "_mean"]

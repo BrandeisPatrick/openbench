@@ -10,6 +10,7 @@ from experiments.shift import design as d
 from experiments.shift import measure as m
 
 from . import data as db
+from . import identify
 
 K = len(db.EDGES) * len(db.TYPES)
 PERMUTATIONS = 20_000
@@ -102,6 +103,27 @@ def matching(total, partners):
         yield (name, edge, *numbers((x, y, x - y, q, min(1, K * q))))
 
 
+def placement(total):
+    """Sensitivity to preserving the four instruction placement pairs within topic."""
+    cells = db.groups()
+    n, size = cells.shape
+    rng = np.random.default_rng(d.SEED)
+    rows = rng.integers(size, size=(d.N_BOOT, n, size))
+    draws = cells[np.arange(n)[None, :, None], rows].reshape(d.N_BOOT, n * size)
+    weights = np.zeros((d.N_BOOT, len(total)), dtype=np.int32)
+    np.add.at(weights, (np.arange(d.N_BOOT)[:, None], draws), 1)
+    report = interval(total, weights / len(total), K)
+    for (i, name), (j, edge) in zipgrid():
+        mean, lo, hi = report[i, j]
+        # The empirical variance within each small stratum uses n rather than n-1.
+        scale = np.sqrt(size / (size - 1))
+        yield (
+            name,
+            edge,
+            *numbers([mean, lo, hi, mean + scale * (lo - mean), mean + scale * (hi - mean)]),
+        )
+
+
 def headings(counts):
     """Count responses that start with a Markdown heading on the coding task only."""
     tests = []
@@ -132,12 +154,15 @@ def compute(source=db.OUT):
     def add(file, columns, rows):
         results[file + ".csv"] = db.encode(columns.split(), rows)
 
+    held = db.heldout(source, checks)
+    add("identification", " ".join(identify.COLUMNS), identify.screening(held, scores, w))
     estimates = []
     for key, value in variants(scores).items():
         for row in bounds(value, w, K):
             estimates.append((key, *row))
     add("intervals", "view contrast edge mean low high", estimates)
     main = variants(scores)["original"]
+    add("placement", "contrast edge mean low high scaled_low scaled_high", placement(main))
     add("gaps", "view edge left right left_score right_score difference low high", gaps(scores, w))
     add("pairing", "contrast edge matched other difference tail adjusted", matching(main, partners))
     add(
