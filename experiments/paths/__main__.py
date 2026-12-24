@@ -5,7 +5,17 @@ from pathlib import Path
 
 from experiments.alignment.data import encode
 
-from . import analysis, assignment, classification, cohort, pretraining, robustness, simulation
+from . import (
+    analysis,
+    assignment,
+    classification,
+    cohort,
+    pretraining,
+    refit,
+    robustness,
+    simulation,
+    single_draw,
+)
 from . import data as d
 
 
@@ -16,7 +26,10 @@ def compute(source=d.OUT):
     files.update(robustness.tables(source))
     files.update(assignment.tables(source))
     files.update(cohort.reports(source))
+    files.update(single_draw.tables(source))
+    files.update(refit.tables(source))
     files[simulation.FILE] = encode(simulation.HEADER, simulation.results(source))
+    files["boundary.csv"] = encode(simulation.HEADER, simulation.boundary(source))
     return files
 
 

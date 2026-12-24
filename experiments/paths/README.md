@@ -22,6 +22,14 @@ On the [earlier 48 questions](../evidence/routing/protocol.md), a binary score d
 
 With the [three known stages](stage_check.md) in Tülu 3 and Olmo 3 Instruct, both classifiers matched all six stages across projects when given one of each. [Average character length](results/length_order.csv) gave the same order in both halves. When tested on [two other task formats](results/assignment.csv), only one of eight complete assignments succeeded across the two directions and classifiers. Average [stage lengths](results/lengths.csv) on the new formats also changed order. These comparisons share models.
 
+## Does a change of instruction hide a familiar release?
+
+On [48 different coding problems](../delivery/), asking for Python code before the explanation reduced [frozen release accuracy](results/code_transfer.csv) from 309/384 (80.5%) to 108/384 (28.1%). The decrease was 52.3 percentage points [47.9, 56.3] at 512 tokens and 52.3 [47.9, 56.5] at 1,536, using paired percentile intervals adjusted across [four contrasts](results/accuracy_changes.csv). Identical totals mask [41 and 20 changed predictions](results/code_confusion.csv) between limits in the two instruction arms. The two budgets use separate calls.
+
+[Refitting](results/refit.csv) on code-first examples from disjoint problems brought the opening ridge classifier to 58.3% and 56.0%. With the same split the lexical classifier reached 56.3% and 56.8% on the first 128 characters and 82.0% and 80.2% on the full visible text. These are release predictions. On Opus 5 the [unsupported Qwen recipe score](results/code_sensitivity.csv) switches sign at both limits under the same instruction change. No recipe labels are inferred.
+
+The one-reply sign test for three sources cleared its threshold under the standard instruction and failed under code first, at both limits. Those 1,536 replies came from one batch. This is an exploratory check conditional on independence across problems. Failure to reject can result from weak discrimination. See the [single-draw plan](single_draw.md), [refit design](refit.md) and [width and mixture sensitivity](measurement.md).
+
 ## Tests of competing explanations
 
 * [Timing](results/timing.csv) measures which of two adjacent changes is larger. All nine Qwen paths had the predicted sign, eight cleared zero on adjusted intervals and eight retained the sign on the other questions. The rule failed. [Choosing between the endpoints per request](results/routers.csv) reproduced both signs. The positions of the three checkpoints differ across recipes.
@@ -40,7 +48,7 @@ python -m experiments.paths
 python -m pytest -q tests/test_paths.py tests/test_prediction.py
 ```
 
-The first command verifies all 31 output tables from 36 numerical input files and their upstream manifests. To write the outputs into a new, empty directory add `--export /path/to/fresh`. The full repository command `python -m experiments --check` includes this study. None of these runs invokes a provider or loads a checkpoint.
+The first command verifies all 37 output tables from 40 numerical input files and their upstream manifests. To write the outputs into a new, empty directory add `--export /path/to/fresh`. The full repository command `python -m experiments --check` includes this study. None of these runs invokes a provider or loads a checkpoint.
 
 The public replay starts with within-prompt similarities, held-out scores, deterministic identifiers of study conditions, anonymous numeric response features and published grade records. It does not refit models from private replies. [Original and masked similarities](data.py) store the upper triangle at scale 10¹². The second block contains differences from the original. [Held-out scores](predictors.py) and [cross-fitted scores](crossfit.py) are in units of 10⁻⁸. [Alternate scores](alternate.py) and [transfer](stage_transfer.py) aggregate score sums by problem and label. Tied predictions share one hit, stored in twelfths where indicated. Label order is fixed in the corresponding source file. The initial and matched Opus studies use the same feature definition here, normalizing, stripping edges and then taking the first 128 characters once. The earlier variable-width code-opening analysis stripped again after truncation.
 
@@ -48,7 +56,7 @@ The public replay starts with within-prompt similarities, held-out scores, deter
 
 The [original protocol](protocol.md) and [branch comparison](branches.md) preceded their respective calculations on previously analyzed data. [Alternative weights](stress.md), [bounds](limits.md), [turns](stages.md), [pretraining](pretraining.md), [supervised prediction](prediction.md), [matched folds](crossfit.md), [other classifiers](alternatives.md) [stage stress tests](stage_check.md) and [cohort diagnostics](cohort.md) are sequential exploratory additions. The file history records the order. The 9B multimodal project uses Qwen3.5-9B. Its key is `vl9` to distinguish it from the Li 9B group.
 
-* OpenBench archives come from [routing](../evidence/routing/), [choice formats](../evidence/), [Qwen replication](../replication/), [initial Opus](../shift/) and [matched Opus](../confirm/). See those folders for prompts, acquisition instructions, settings, model pins and limits. Repeated panels reuse responses. Archived scores support checks conditional on the fitted rules. Generating fresh replies is a separate experiment and will change the hashes.
+* OpenBench archives come from [routing](../evidence/routing/), [choice formats](../evidence/), [Qwen replication](../replication/), [initial Opus](../shift/), [matched Opus](../confirm/) and [one-draw code transfer](../delivery/). See those folders for prompts, acquisition instructions, settings, model pins and limits. Repeated panels reuse responses. Archived scores support checks conditional on the fitted rules. Generating fresh replies is a separate experiment and will change the hashes.
 * [Xin Li et al., Beyond Teacher Assignment](https://github.com/LiXin97/DN-MOPD/tree/7a973203a765f6d54ec6e5457debd5015f90b667/reproduce) supply [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) per-question correctness data. We joined, reordered and anonymized those records and calculated same-position overlaps. No benchmark text is redistributed. The original [notice](https://github.com/LiXin97/DN-MOPD/blob/7a973203a765f6d54ec6e5457debd5015f90b667/reproduce/THIRD_PARTY.md) describes their sources.
 * We extracted eight task rates from 480 files in [EleutherAI Pythia v1](https://github.com/EleutherAI/pythia/tree/a19eecb807ec2c79a39ebf18108816e6ffffc1d5/evals/pythia-v1), [Biderman et al.](https://arxiv.org/abs/2304.01373v2), under the [repository license](https://github.com/EleutherAI/pythia/blob/a19eecb807ec2c79a39ebf18108816e6ffffc1d5/LICENSE). The optional archive reader checks the ordered names and file hashes. We use published rates throughout.
 
@@ -69,6 +77,8 @@ python -m experiments.paths.crossfit runs "$out"
 python -m experiments.paths.alternate runs "$out"
 python -m experiments.paths.stage_transfer runs "$out"
 python -m experiments.paths.lengths runs "$out"
+python -m experiments.paths.single_draw runs "$out"
+python -m experiments.paths.refit runs "$out"
 python -m experiments.paths --inputs "$out"
 ```
 

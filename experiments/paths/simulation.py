@@ -69,7 +69,7 @@ def score(table, ids, k):
     return values / count
 
 
-def simulate(x, k, rng, repeats=REPETITIONS):
+def simulate(x, k, rng, repeats=REPETITIONS, *, fourth=False):
     """Use common random numbers across the five mixtures, anew for every panel and k."""
     table = signs(x.reshape(-1, 8, 8), k)
     all_means = []
@@ -78,6 +78,10 @@ def simulate(x, k, rng, repeats=REPETITIONS):
         n = min(20, repeats - first)
         shape = (n, len(x) * 6, 8)
         source = rng.integers(k - 1, size=shape)
+        if fourth:
+            if k != 4:
+                raise ValueError("Fourth label needs k=4")
+            source[..., :6] = np.arange(6) // 2
         coin = rng.integers(4, size=shape)
         draw = rng.integers(2, size=shape)
         means, e = [], []
@@ -110,6 +114,26 @@ def results(out=d.OUT):
                     hit,
                     hit / REPETITIONS,
                 )
+
+
+def boundary(out=d.OUT):
+    """Only the last label varies. Other sources are held fixed throughout."""
+    rng = np.random.default_rng(241220261)
+    for p in d.OPUS[:2]:
+        x = d.read(p, out)[:, :, :, 0, -8:, -8:]
+        means, es = simulate(x, 4, rng, fourth=True)
+        for j, values in enumerate(means):
+            hit = int((es[j] >= 80).sum())
+            yield (
+                p.name,
+                4,
+                j / 4,
+                REPETITIONS,
+                f"{values.mean():.8f}",
+                f"{values.std(ddof=1):.8f}",
+                hit,
+                hit / REPETITIONS,
+            )
 
 
 def main():

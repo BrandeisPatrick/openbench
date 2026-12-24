@@ -1,0 +1,9 @@
+{
+  "archive": "09d8586cfd5608604fe6f6f759cef67b5c87fc4c3e2ec373dedffb2098522a27",
+  "original_plan": "01474080a8957c84de23b993f715334e89e950124c4a4dbbfa366f9fc9ab3df7",
+  "plan_sha256": "f227606ae08d24d886916e9a25c4b07ad27e8bb369fd449750ba70838a9b6573",
+  "predictions": "f3cd6661137daccf5e95068b7067a7fdb232ea609fa76871efbbd40cfb364216",
+  "protocol": "ee5b5bc806ffa96d2a5e441b7cfdd799d5fb8e26",
+  "scale": 100000000,
+  "training_data": "75cb9610d50daaba467ea88943610e9609bfebace9dad8aee10dd06ca9c4aa64"
+}

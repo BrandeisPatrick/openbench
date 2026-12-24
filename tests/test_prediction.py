@@ -208,3 +208,47 @@ def test_confirm_calibration_counts():
     ]
     assert [sum(float(x[j]) for x in rows) for j in (3, 4, 5)] == [3, 7, 8]
     assert len(tuple(q.distance_rows(d.OUT, 0.5))) == 5
+
+
+def test_single_reply_sign_by_permutation_and_scaling():
+    from experiments.paths import single_draw as sd
+
+    y = np.eye(4, dtype=np.int64) * 10**8
+    assert sd.signs(y) == 1
+    assert sd.signs(y[[2, 1, 0, 3]]) == -1
+    assert sd.signs(y[[0, 0, 1, 3]]) == 0
+    assert sd.signs(y // 10000) == 0
+    assert sd.signs(y // 100) == 1
+    # Enumerate all mixture choices. Independent row selection scales by det(M).
+    m = np.array([[0.9, 0.1, 0, 0], [0.2, 0.5, 0.2, 0.1], [0, 0.3, 0.6, 0.1], [0.1, 0.1, 0.2, 0.6]])
+    picks = np.array(list(product(range(4), repeat=4)))
+    probabilities = m[np.arange(4), picks].prod(-1)
+    assert probabilities.sum() == pytest.approx(1)
+    assert sd.signs(y[picks]) @ probabilities == pytest.approx(np.linalg.det(m))
+
+
+def test_frozen_model_calls_and_refit():
+    from experiments.paths import refit
+    from experiments.paths import single_draw as sd
+
+    z = sd.read()
+    assert z.shape == (4, 48, 2, 4, 8)
+    predicted = z[..., :4].argmax(-1)
+    actual = (predicted == np.arange(4)).sum((1, 2, 3))
+    assert actual.tolist() == [309, 108, 309, 108]
+    assert ((predicted[:2] != predicted[2:]).sum((1, 2, 3))).tolist() == [41, 20]
+    both = refit.split()
+    assert (both == 0).sum() == 24
+    assert np.all(both.reshape(4, -1).sum(1) == 6)
+    for engine, block in refit.read(d.OUT):
+        assert block.shape == (4, 48, 2, 4, 4)
+        if engine == ("full", "first"):
+            assert (refit.rates(block)[1::2] * 8).sum(1).tolist() == [315, 308]
+    for module in (refit, sd):
+        for f, result in module.tables().items():
+            assert result == (d.OUT / f).read_bytes()
+    parts = list(sd.contrasts(z[..., 4:]))
+    assert len(parts) == 44
+    assert sum(a[0] == "prompt" for a, _ in parts) == 8
+    assert sum(a[0] == "cap" for a, _ in parts) == 8
+    assert sum(a[0] == "release" for a, _ in parts) == 12

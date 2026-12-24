@@ -1,0 +1,5 @@
+effect,fixed,mean,low,high
+first_minus_standard,512,-0.52343750,-0.56250000,-0.47916667
+first_minus_standard,1536,-0.52343750,-0.56510417,-0.47916667
+long_minus_short,standard,0.00000000,-0.03645833,0.03645833
+long_minus_short,first,0.00000000,-0.01562500,0.01562500

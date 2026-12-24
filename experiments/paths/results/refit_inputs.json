@@ -1,0 +1,13 @@
+{
+  "followup": "cd96ff4f132a889c0ff5318116170d25512b799a",
+  "followup_sha256": "704f4830a2e7c06931fceb6c0b4c5f6843c97f7984aaf58d0746898b62414ee9",
+  "plan": "2c77b02fea8042ef808b4bed3659d25eae01887a",
+  "protocol_sha256": "d542641a1dc92e90deebc1a8cbfd2e21391e784acbdfe149b7081f45758dff9d",
+  "scale": 100000000,
+  "score_sha256": "28abecb0a9fecde40520010b9b2724f0995f07c38ca69eca70cdcfa205c32d63",
+  "sources": {
+    "alternate_inputs.json": "866ec396131885ffd73c63b61d4dd187bc88569cc94e51d54dfaf022cc15e6e4",
+    "code_inputs.json": "a1a62a1ba93f1277c1476af67e7b805990c414b704a56a4202b9731c7dfaee21",
+    "code_predictions.csv": "f3cd6661137daccf5e95068b7067a7fdb232ea609fa76871efbbd40cfb364216"
+  }
+}
