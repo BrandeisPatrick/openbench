@@ -1,0 +1,21 @@
+# Alternate inputs and known stages
+
+These checks follow the supervised results. The initial-to-matched release accuracy from openings was 72.6%, below the 75% ceiling of any three-source explanation with four balanced labels. On matched questions the four recipe labels transferred poorly across Qwen sizes. We now freeze the following additional diagnostics. We will report all of them and retain the original results. The data have already been analyzed. These are sensitivity checks, not independent prospective confirmations.
+
+## A different text classifier
+
+Use character 3–5 grams and word 1–2 grams with TF–IDF, as in the lexical approach of [Modarres et al.](https://arxiv.org/html/2610.28434v1). This is our own implementation. Use scikit-learn 1.7.2 TfidfVectorizer on each channel, preserve case, minimum two training documents, otherwise defaults. Concatenate the two unit-normalized blocks. Fit multinomial logistic regression with C=1, intercept, lbfgs, tolerance 1e-6 and at most 500 iterations. Use predicted probabilities, rounded to eight decimals. Fit feature dictionaries, document frequencies and coefficients inside training splits. One classifier per task and wording. Include empty and truncated replies.
+
+Use (a) the first 128 normalized characters with only NFKC normalization and edge stripping, and (b) all returned text with the same normalization. Evaluate all four recipe and release labels with the balanced question folds of [crossfit.md](crossfit.md), assigned placements and only the first two draws. For recipe transfer use the equal average of the two other sizes' probabilities. Qwen has at most 64 generated tokens, Opus 512, so compare full text only as a sensitivity. Report no decision about training from this added analysis.
+
+Also test release accuracy in each of the two external-panel directions in [prediction.md](prediction.md). Apply the same accuracy bound. Adjust these four additional readings together at evidence threshold 80. Summarize the direct product tests and check batch sensitivity. No result can change the first classifier's decision. The choice of full text followed a close result, so show an additional simultaneous threshold of 280 covering all 14 primary and added readings in the paired-opening (4), independent classifier (6) and external lexical (4) analyses. Exploratory reuse remains.
+
+## Other training projects
+
+For each of the following three-label tasks use the Repeat questions from the original routing study. Use the first six of the twelve questions per topic and the last six for two folds. Retain all four draws, training on 24 questions within task and wording, testing on the other 24. Compare the original ridge on openings and the logistic classifier on all returned text.
+
+* Predict SFT, DPO or the final RL stage, training on Tülu 3 and predicting Olmo 3, and vice versa. Include the corresponding same-model baselines. The stage names describe a position in the training history. Final RL objectives differ in the two projects.
+* Predict parent, merge or distilled student in the Wu (Qwen3 4B and 8B), Open-MOPD (SmolLM3 3B) and Li (Qwen3.5 2B, 4B, 9B) projects. At each size fit on the three corresponding models. Use the 80-update unit student in Li. Run the full analysis once using Mean and once using Sum for Li. The other projects retain their respective merges. At prediction, compare the same-model case against the mean of predictors outside the target project, averaging equally over sizes then projects. The parent is the project's starting point and can have an earlier post-training history. Merges can use different strengths. This is a broad comparison.
+* In the two Wu groups directly predict parent, mixed RL or multi-teacher student across sizes in both directions. As a separate test predict those three categories from the average of both Wu predictors in the 9B multimodal project. Its text-only use and method differences make it a stress test.
+
+Report accuracy per opening, per checkpoint after averaging the scores, and with a one-of-each assignment restriction. Use these as descriptive checks. The same three-label classifier is never given Opus labels. The few projects, reused models, sizes and conditions do not supply independent population trials.
