@@ -1,0 +1,19 @@
+# Can the release change be explained by final-answer reweighting only?
+
+This exploratory check follows inspection of release-wide program pass, referral, box and numerical mention counts. We saw the large difference in box use and associations of each of these quantities with program decisions. We have not tabulated paired switches within program passes or failures. Both panels have been examined before. In particular, this is not a fresh confirmation sample.
+
+## Nulls on fixed prompts
+
+Suppose the two services independently sample full visible replies from a common distribution per message. Each can reweight replies, using one common multiplier on a specified subset. The multiplier can depend on the message and differ by service. Neither service may distinguish replies within that subset. Outside the subset either can use arbitrary, even different weights.
+
+* If all grades are used only to give second chances on program failures, every program pass retains equal weight relative to every other pass. Test the pass subset. The same implication holds if each service uses a different failure-only grader.
+* If an evaluator only awards extra credit on success, the corresponding implication is on failures. Test that subset separately. A policy that depends only on the program bit must obey both tests.
+* This describes the distribution emitted at the interface. It is a restriction on selection using one specific program, including special cases of exact reward tilting. Training can redistribute probability among equally rewarded outputs. An incompatibility does not rule out any grader used in training. The same caution applies to changes of generator, serving, answer parser and truncation.
+
+## Comparisons
+
+Use all ordinary adjacent release pairs within each panel (five and three). Add 4.8 and 5 adaptive versus disabled, plus the disabled 4.8 versus 5 comparison on the 24 initial controls. Within each of the twelve panel-by-model conditions compare the first sample with its repeat. These 23 comparisons are the entire exploratory family. The primary descriptive comparison is 4.8 to 5. The earlier open calibration records have a cap of 64 tokens and cannot supply comparable final answers.
+
+Use four readings per comparison. On passes, test presence of a literal LaTeX box and a numeric extraction. Repeat on failures. Both features are already public. Exclude unresolved comparisons from both subsets. Keep the three empty extractions as program failures. Pair by identical message and draw index for different models, and by identical message for repeats. In each stratum, take the first eligible pair per problem in wording then draw order before examining the feature. Conditional on differing flags, count the direction of the change. Use the exact two-sided fair sign probability with Bonferroni adjustment for all 92 tests. Zero discordances give probability one. Report all matched pairs as a sensitivity analysis, also with the alternate (reverse) ordering for choosing one pair per problem. For each primary comparison bound possible changes in the result by omitting any problem having a cap or unresolved reply in either release. A different random draw and a different setting are controls, not calibrated examples of a particular training recipe.
+
+The test requires independent sampling and exchangeability within a stratum. Retain whole acquisition-pair groups in a sensitivity analysis of the two 4.8 to 5 comparisons. For each combination of the releases' acquisition files report matched directions and the sign of their difference. If groups are dependent internally, report the evidence possible under a fair independent sign per group rather than per problem, as an illustration. Shared settings or backend state could violate even group independence. No repeated measurements restore blind selection of the feature or establish that the assumed population exists.
