@@ -1,0 +1,24 @@
+study,table,base,data,route,judge,hard,easy,reported
+aggarwal,4,Qwen3-4B-Base,DeepScaleR,program,math-verify,9.24 20.91 38.30 28.10,23.02 21.77,28.67
+aggarwal,4,Qwen3-4B-Base,DeepScaleR,ai,general,16.20 18.86 38.03 30.13,25.00 23.13,29.93
+aggarwal,4,Qwen3-4B-Base,DeepScaleR,ai,gpt-oss-120b,15.55 19.93 39.16 31.04,24.17 22.29,30.45
+aggarwal,4,Qwen3-4B-Base,Principia,program,math-verify,11.53 10.80 21.54 15.67,5.52 3.96,16.30
+aggarwal,4,Qwen3-4B-Base,Principia,ai,general,10.48 8.18 7.98 6.72,0.42 1.15,9.54
+aggarwal,4,Qwen3-4B-Base,Principia,ai,gpt-oss-120b,19.28 21.81 43.62 33.92,22.71 23.96,31.80
+aggarwal,7,Qwen3-1.7B-Instruct,Hard,program,math-verify,15.95,48.96 34.79 47.51 21.24 25.83,35.67
+aggarwal,7,Qwen3-1.7B-Instruct,Hard,ai,general,17.39,50.42 41.66 49.38 23.55 23.33,37.67
+aggarwal,7,Qwen3-1.7B-Instruct,Hard,ai,qwen3-1.7b,16.93,52.50 41.46 49.59 33.30 26.66,40.70
+aggarwal,7,Qwen3-1.7B-Instruct,Hard,ai,qwen3-32b,18.32,57.29 43.33 52.93 23.30 28.97,41.16
+aggarwal,7,Qwen3-1.7B-Instruct,Hard,ai,j1-32b,19.36,55.83 46.05 53.32 30.00 31.03,43.24
+aggarwal,8,Qwen3-1.7B-Instruct,Easy,program,math-verify,,53.75 40.84 50.42 26.70 26.44,39.63
+aggarwal,8,Qwen3-1.7B-Instruct,Easy,ai,j1-32b,,54.99 44.36 52.29 25.83 26.88,40.87
+huang,2,Qwen2.5-7B,DeepScaleR,program,math-verify,,,55.0
+huang,2,Qwen2.5-7B,DeepScaleR,hybrid,r1,,,57.3
+huang,2,Qwen2.5-7B,DeepScaleR,hybrid,tuned,,,55.6
+huang,2,Qwen2.5-7B,DeepScaleR,hybrid,general,,,57.0
+huang,7,Qwen2.5-7B,Skywork,program,math-verify,,,58.7
+huang,7,Qwen2.5-7B,Skywork,hybrid,general,,,60.6
+huang,7,Qwen2.5-7B,Skywork,hybrid,tuned,,,55.5
+huang,9,Qwen2.5-7B,WebInstruct,program,math-verify,,,41.4
+huang,9,Qwen2.5-7B,WebInstruct,hybrid,general,,,45.0
+huang,9,Qwen2.5-7B,WebInstruct,hybrid,tuned,,,35.9

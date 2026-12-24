@@ -1,0 +1,17 @@
+program,ai,outcome,pairs
+00,00,both_tie,40111
+00,01,ai_only,19515
+00,10,ai_only,19196
+00,11,both_tie,41157
+01,00,program_only,1248
+01,01,same,2268
+01,10,oppose,1156
+01,11,program_only,2666
+10,00,program_only,1269
+10,01,oppose,1182
+10,10,same,2499
+10,11,program_only,2748
+11,00,both_tie,15493
+11,01,ai_only,29967
+11,10,ai_only,30555
+11,11,both_tie,83521

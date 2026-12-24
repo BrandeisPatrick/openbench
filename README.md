@@ -4,6 +4,14 @@
 
 [Read the paper](https://github.com/BrandeisPatrick/manuscripts/blob/main/post-training/paper.pdf) · [Reward tests](experiments/penalty/) · [Training domains](experiments/objectives/) · [Opus comparisons](experiments/censoring/) · [Manuscripts](https://github.com/BrandeisPatrick/manuscripts) · [Offline checks](#reproduce-the-results)
 
+## Does a second grader leave a trace?
+
+On two sets of 96 problems, we compared Opus answers that an external math program accepted. Among pairs where exactly one release used a LaTeX box, Opus 4.8 used it in 30 of 33 cases on the first set and 26 of 31 on the second. Opus 5 used it in the remaining cases. That challenges an explanation in which only rejected replies are rescored under a fixed generator. A test counting whole batches is inconclusive. A separate replay changed 832 of 3,840 potential referrals by putting the answer key in a box without changing any reply. We cannot infer the grader used for training from these counts.
+
+In [294,551 pairs of DeepSeek R1 answers](experiments/graders/results/pairs.csv), a program and an AI evaluator picked opposite winners less than 1% of the time. The AI alone chose a winner on 33.7%. Those ties suggest a way to test when a second grade can affect a decision. The new Qwen policy comparison is planned.
+
+[Study and reproduction](experiments/graders/) · [Conditional comparisons](experiments/graders/results/invariance.csv) · [Answer key sensitivity](experiments/graders/results/contrasts.csv) · [Proposed checkpoint test](experiments/graders/protocol.md)
+
 ## Can a classifier recover the training recipe?
 
 **We can recognize an Opus release much more easily than we can identify an open model’s training method at an unseen size.** On [the same questions](experiments/paths/crossfit.md), release recognition from a single opening reached 70.9%. The four Qwen3.5 recipe labels reached 29.3% on the training checkpoints and 26.0% at a new size. All three tasks had a 25% chance reference. A second classifier reached a similar result. Given one of each recipe, the first classifier matched all 12 familiar checkpoints. Without that constraint it got eight right. At a new size, [increasing from one to 96 questions](experiments/paths/results/budget.csv) left individual decisions around 3/12. Comparing each checkpoint with the unlabeled group gave 7/12 on 96 questions.

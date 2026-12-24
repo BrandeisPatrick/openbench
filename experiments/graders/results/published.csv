@@ -1,0 +1,17 @@
+source,table,base,data,route,judge,hard,easy,gain_hard,gain_easy,relative,direction,reported_change
+aggarwal,4,Qwen3-4B-Base,DeepScaleR,ai,general,25.805,24.065,1.6675,1.670,-0.0025,near zero,1.26
+aggarwal,4,Qwen3-4B-Base,DeepScaleR,ai,gpt-oss-120b,26.42,23.23,2.2825,0.835,1.4475,positive,1.78
+aggarwal,4,Qwen3-4B-Base,Principia,ai,general,8.34,0.785,-6.545,-3.955,-2.590,negative,-6.76
+aggarwal,4,Qwen3-4B-Base,Principia,ai,gpt-oss-120b,29.6575,23.335,14.7725,18.595,-3.8225,negative,15.5
+aggarwal,7,Qwen3-1.7B-Instruct,Hard,ai,general,17.39,37.668,1.44,2.002,-0.562,negative,2.00
+aggarwal,7,Qwen3-1.7B-Instruct,Hard,ai,qwen3-1.7b,16.93,40.702,0.98,5.036,-4.056,negative,5.03
+aggarwal,7,Qwen3-1.7B-Instruct,Hard,ai,qwen3-32b,18.32,41.164,2.37,5.498,-3.128,negative,5.49
+aggarwal,7,Qwen3-1.7B-Instruct,Hard,ai,j1-32b,19.36,43.246,3.41,7.580,-4.170,negative,7.57
+aggarwal,8,Qwen3-1.7B-Instruct,Easy,ai,j1-32b,,40.87,,1.24,,,1.24
+huang,2,Qwen2.5-7B,DeepScaleR,hybrid,r1,,,,,,,2.3
+huang,2,Qwen2.5-7B,DeepScaleR,hybrid,tuned,,,,,,,0.6
+huang,2,Qwen2.5-7B,DeepScaleR,hybrid,general,,,,,,,2
+huang,7,Qwen2.5-7B,Skywork,hybrid,general,,,,,,,1.9
+huang,7,Qwen2.5-7B,Skywork,hybrid,tuned,,,,,,,-3.2
+huang,9,Qwen2.5-7B,WebInstruct,hybrid,general,,,,,,,3.6
+huang,9,Qwen2.5-7B,WebInstruct,hybrid,tuned,,,,,,,-5.5

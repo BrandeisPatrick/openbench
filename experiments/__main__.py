@@ -45,6 +45,7 @@ CHECKS = (
     ("censoring",),
     ("alignment",),
     ("paths",),
+    ("graders",),
 )
 
 
