@@ -1,0 +1,17 @@
+# Can a score be rescued by moving the cutoffs?
+
+This is a retrospective analysis. The original [prediction plan](../paths/prediction.md) required correct calls on known targets and no calls on controls. We saw the scores, labels, dominance patterns and preliminary feasibility and resampling results before writing this document. All conclusions about cutoffs concern a finite panel. We do not use prompt resampling to estimate variation across independent training runs.
+
+## Fixed question and observer
+
+Use the same three-size Qwen3.5 ensemble on all 20 checkpoints outside the fitting study. Use the 48 Prior problems, three tasks, two wordings and four draws. Keep the 13 controls from the original prediction study, four multi-teacher on-policy distillation students and three specialist weight merges. A control lacks the specified final operation. A parent or a model after another intervention may have an earlier history of distillation. All classifications refer to the focal step.
+
+For each model average the two student outputs of the ridge predictor, summed, minus the sum of its two merge outputs. Call a low score a merge and a high score a student, allowing an interval of abstention. Use one pair of cutoffs for all checkpoints. Count a wrong label on an in-menu target separately from a false alarm on an outside control. Show all attainable cut positions, the minimum number of false alarms at each level of correct identification, and the reversed orientation as a sensitivity check. Test the original confidence limits as decision inputs separately. Check changes relative to a known parent.
+
+## What else could change the answer?
+
+1. Allow any common set of nonnegative weights on the three tasks, averaging the two instructions within each. Prove or disprove feasibility under zero false alarms and zero wrong labels. Find exact integer witnesses and check the maximum by independent enumeration. As separate checks ask whether an affine separator could distinguish the three same-project student and merge pairs on the four raw output coordinates, or separate each class from controls on six task-by-wording gaps. These are different rules.
+2. Repeat the cutoff calculation after omitting each problem, topic or project, on each draw half, each wording and each task, and with each of the specified control types withheld. Calculate stability under 20,000 paired resamples of 12 whole problems per topic with seed 25122026, keeping fitted scores fixed. These analyses measure sensitivity to panel composition.
+3. Check whether the same Qwen score allows any single threshold to give two Opus systems consistently different labels across both coding instructions at each token limit. Use the 48 Prior problems, their two wording variants and single draws from the delivery experiment. Compute all directed cross-instruction gaps and paired problem intervals with a family of 32 contrasts. Repeat the mean calculation with one problem omitted. Training labels are unavailable. This check can falsify invariance of a fixed decision, never confirm a particular private recipe.
+
+Prior work explored multiple feature representations and panels. These observations do not rule out nonlinear classifiers, additional features, different templates, candidate-specific baselines, training-side information or better sampling. Decisions based on the single-number score do not constrain a rule that observes other quantities.
