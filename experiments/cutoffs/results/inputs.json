@@ -1,0 +1,26 @@
+{
+  "inputs": {
+    "choices.csv": "26b5a9a4ee22d06e7ec15ae18f64ac730d6a500fa43ea8c2c3394aecbffc6594",
+    "code_inputs.json": "a1a62a1ba93f1277c1476af67e7b805990c414b704a56a4202b9731c7dfaee21",
+    "code_predictions.csv": "f3cd6661137daccf5e95068b7067a7fdb232ea609fa76871efbbd40cfb364216",
+    "prediction_inputs.json": "2a64b9cee9f4f6eda9901d04621b58877b1fa74bf36b5acab54a416edab29da5",
+    "predictions.csv.gz": "18b4ec76020fdd7aa4e8ac8ad1afbe8f8ad2f60dae411a130a258b9969066844"
+  },
+  "open": {
+    "cases": 48,
+    "draws": 20000,
+    "models": 20,
+    "seed": 25122026
+  },
+  "opus": {
+    "cases": 48,
+    "comparisons": 32,
+    "draws": 200000,
+    "seed": 25122027
+  },
+  "previous": "ae5b376f9e7902e2a36281b1f6a0a52ef76406c2",
+  "reward_table_sha256": "235e7abf55447d92f0ef72e08d160c9a0e10d98ef9d16e2bea93300212039bb2",
+  "scope": "24297daadae6ddde7fcfb139c4f26795b1fd62cc",
+  "scope_sha256": "cc1935094b4315d536b5c8ce6d81625af339ce45602cb0539a08dc637f6db890",
+  "units": 100000000
+}

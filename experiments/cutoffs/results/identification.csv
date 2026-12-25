@@ -1,0 +1,16 @@
+types,count,first,second,scale1,scale2,offset2,radius,program_ai,program_rescue,program_bonus,ai_rescue,ai_bonus,rescue_bonus
+F,1,program,ai,1,1,-1,0,0,0,0,0,0,0
+P,1,program,ai,1,1,-1,0,0,0,0,0,0,0
+O,1,program,ai,1,1,-2,0,0,0,0,0,0,0
+A,1,program,ai,1,1,0,0,0,0,0,0,0,0
+FP,2,program,ai,1,1,-1,0,0,1/4,1/4,1/4,1/4,1/2
+FO,2,program,after_failure,1,1,-1,0,1/4,0,0,1/4,1/4,0
+FA,2,program,pass_bonus,2,1,0,0,1/4,1/4,0,0,1/2,1/2
+PO,2,program,pass_bonus,2,1,-1,0,1/4,1/4,0,0,1/2,1/2
+PA,2,program,after_failure,1,1,0,0,1/4,0,0,1/4,1/4,0
+OA,2,program,after_failure,1,2,-1,0,1/2,0,0,1/4,3/4,0
+FPO,3,program,ai,1,1,-3/2,1/4,1/4,1/4,1/4,1/4,1/2,1/2
+FPA,3,program,ai,1,1,-1/2,1/4,1/4,1/4,1/4,1/4,1/2,1/2
+FOA,3,program,pass_bonus,3/2,1,-1/4,1/8,1/2,1/4,1/8,1/4,3/4,1/2
+POA,3,program,pass_bonus,3/2,1,-3/4,1/8,1/2,1/4,1/8,1/4,3/4,1/2
+FPOA,4,program,after_failure,1,1,-1/2,1/4,1/2,1/4,1/4,1/4,3/4,1/2

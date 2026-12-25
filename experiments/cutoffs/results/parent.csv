@@ -1,0 +1,11 @@
+name,parent,delta_total,gap_change
+wu4.mopd,wu4.parent,717923896,0.0062319783
+wu4.mix,wu4.parent,1477401502,0.0128246658
+wu4.merge,wu4.parent,341697381,0.0029661231
+wu8.mopd,wu8.parent,1522659825,0.0132175332
+wu8.mix,wu8.parent,1492646903,0.0129570044
+wu8.merge,wu8.parent,1073711882,0.0093204156
+smol.mopd,smol.parent,1022888990,0.0088792447
+smol.merge,smol.parent,2514385342,0.0218262616
+vl9.mopd,vl9.parent,350931131,0.0030462772
+vl9.mix,vl9.parent,-1787402679,-0.0155156483

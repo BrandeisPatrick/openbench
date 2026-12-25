@@ -46,6 +46,7 @@ CHECKS = (
     ("alignment",),
     ("paths",),
     ("graders",),
+    ("cutoffs",),
 )
 
 

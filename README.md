@@ -4,6 +4,14 @@
 
 [Read the paper](https://github.com/BrandeisPatrick/manuscripts/blob/main/post-training/paper.pdf) · [Reward tests](experiments/penalty/) · [Training domains](experiments/objectives/) · [Opus comparisons](experiments/censoring/) · [Manuscripts](https://github.com/BrandeisPatrick/manuscripts) · [Offline checks](#reproduce-the-results)
 
+## Can we recover the method on open models and apply it to Opus?
+
+On [20 checkpoints from other training projects](experiments/cutoffs/), a score fitted to distinguish weight merging from multi-teacher distillation could identify even one of seven targets only at the cost of at least four false alarms on 13 controls. We tested all 231 pairs of cut positions. Allowing arbitrary nonnegative weights on solving, coding and rewriting gave at most one correct label without errors. These are exact limits for the archived scores.
+
+The [Opus test](experiments/cutoffs/results/overlap.csv) asks whether a fixed cutoff can assign different method labels that persist when we ask for code first. None can on these four releases at either output limit. Opus training histories remain unknown. A [separate mathematical result](experiments/cutoffs/results/identification.csv) identifies conditions under which three comparisons can distinguish four grading rules. No model has been assigned a grader on this basis.
+
+[Open-model proof](experiments/cutoffs/results/dominance.csv) · [False alarms by number of correct calls](experiments/cutoffs/results/frontier.csv) · [Code and checks](experiments/cutoffs/)
+
 ## Does a second grader leave a trace?
 
 On two sets of 96 problems, we compared Opus answers that an external math program accepted. Among pairs where exactly one release used a LaTeX box, Opus 4.8 used it in 30 of 33 cases on the first set and 26 of 31 on the second. Opus 5 used it in the remaining cases. Under independent sampling, that pattern challenges a fixed generator that gives every accepted answer the same relative weight while rescoring failures. This exploratory marker was chosen after inspecting summaries. A test counting whole batches is inconclusive. A separate replay changed 832 of 3,840 potential referrals by putting the answer key in a box without changing any reply. We cannot infer the grader used for training from these counts.
@@ -14,7 +22,7 @@ In [294,551 pairs of DeepSeek R1 answers](experiments/graders/results/pairs.csv)
 
 ## Can a classifier recover the training recipe?
 
-**We can recognize an Opus release much more easily than we can identify an open model’s training method at an unseen size.** On [the same questions](experiments/paths/crossfit.md), release recognition from a single opening reached 70.9%. The four Qwen3.5 recipe labels reached 29.3% on the training checkpoints and 26.0% at a new size. All three tasks had a 25% chance reference. A second classifier reached a similar result. Given one of each recipe, the first classifier matched all 12 familiar checkpoints. Without that constraint it got eight right. At a new size, [increasing from one to 96 questions](experiments/paths/results/budget.csv) left individual decisions around 3/12. Comparing each checkpoint with the unlabeled group gave 7/12 on 96 questions.
+In a [four-way comparison](experiments/paths/crossfit.md), the Qwen3.5 recipe labels reached 29.3% per reply on the training checkpoints and 26.0% at a new size, against a 25% chance reference. A second classifier reached a similar result. Given one of each recipe, the first classifier matched all 12 familiar checkpoints. Without that constraint it got eight right. At a new size, [increasing from one to 96 questions](experiments/paths/results/budget.csv) left individual decisions around 3/12. Comparing each checkpoint with the unlabeled group gave 7/12 on 96 questions.
 
 [Known training stages](experiments/paths/results/assignment.csv) also looked easier with a complete roster. Both classifiers ordered Tülu and Olmo correctly in both directions, but sorting by mean reply length worked too. Only one of eight assignments succeeded after switching tasks. A separate test rejects a [specific routing explanation](experiments/paths/limits.md) for four Opus labels under explicit sampling assumptions. The result does not identify the training method.
 

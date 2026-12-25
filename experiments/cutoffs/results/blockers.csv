@@ -1,0 +1,15 @@
+criterion,target,min_false,controls
+mean,wu4.mopd,4,wu4.mix|ol.sft|ol.dpo|ol.rlvr
+mean,wu4.merge,7,wu4.parent|wu8.parent|smol.parent|vl9.mix|vl9.parent|tu.dpo|tu.rlvr
+mean,wu8.mopd,4,wu4.mix|ol.sft|ol.dpo|ol.rlvr
+mean,wu8.merge,6,wu4.parent|wu8.parent|smol.parent|vl9.mix|tu.dpo|tu.rlvr
+mean,smol.mopd,12,wu4.mix|wu4.parent|wu8.mix|wu8.parent|vl9.mix|vl9.parent|tu.sft|tu.dpo|tu.rlvr|ol.sft|ol.dpo|ol.rlvr
+mean,smol.merge,4,smol.parent|vl9.mix|tu.dpo|tu.rlvr
+mean,vl9.mopd,6,wu4.mix|wu8.mix|tu.sft|ol.sft|ol.dpo|ol.rlvr
+interval,wu4.mopd,6,wu4.mix|wu8.mix|tu.sft|ol.sft|ol.dpo|ol.rlvr
+interval,wu4.merge,8,wu4.parent|wu8.mix|wu8.parent|smol.parent|vl9.mix|tu.sft|tu.dpo|tu.rlvr
+interval,wu8.mopd,6,wu4.mix|wu8.mix|tu.sft|ol.sft|ol.dpo|ol.rlvr
+interval,wu8.merge,5,wu8.parent|smol.parent|vl9.mix|tu.dpo|tu.rlvr
+interval,smol.mopd,12,wu4.mix|wu4.parent|wu8.mix|wu8.parent|vl9.mix|vl9.parent|tu.sft|tu.dpo|tu.rlvr|ol.sft|ol.dpo|ol.rlvr
+interval,smol.merge,4,smol.parent|vl9.mix|tu.dpo|tu.rlvr
+interval,vl9.mopd,6,wu4.mix|wu8.mix|tu.sft|ol.sft|ol.dpo|ol.rlvr
