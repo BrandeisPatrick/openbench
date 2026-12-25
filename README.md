@@ -6,7 +6,7 @@
 
 ## Can we recover the method on open models and apply it to Opus?
 
-On [20 checkpoints from other training projects](experiments/cutoffs/), a score fitted to distinguish weight merging from multi-teacher distillation could identify even one of seven targets only at the cost of at least four false alarms on 13 controls. We tested all 231 pairs of cut positions. Allowing arbitrary nonnegative weights on solving, coding and rewriting gave at most one correct label without errors. These are exact limits for the archived scores.
+On [20 checkpoints from other training projects](experiments/cutoffs/), a score fitted to distinguish weight merging from multi-teacher distillation could identify even one of seven targets only at the cost of at least four false alarms on 13 controls. We tested all 231 pairs of cut positions. Allowing arbitrary nonnegative weights on solving, coding and rewriting gave at most one correct label without errors. If the weights can be negative, the [exact maximum rises to two](experiments/cutoffs/results/task_hulls.csv). These are limits for the archived scores.
 
 The [Opus test](experiments/cutoffs/results/overlap.csv) asks whether a fixed cutoff can assign different method labels that persist when we ask for code first. None can on these four releases at either output limit. Opus training histories remain unknown. A [separate mathematical result](experiments/cutoffs/results/identification.csv) identifies conditions under which three comparisons can distinguish four grading rules. No model has been assigned a grader on this basis.
 

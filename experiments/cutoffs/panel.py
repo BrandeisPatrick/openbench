@@ -252,3 +252,36 @@ def stability(x):
     ):
         for outcome, ct in sorted(Counter(map(int, vals)).items()):
             yield name, outcome, ct, NBOOT, f"{ct / NBOOT:.6f}"
+
+
+def signed_weights(x):
+    """Convex combinations that bound arbitrary signed weights on three tasks."""
+    z = x.sum((0, 2, 4)).T
+    # An exact equality for each singleton and for the last two students' mean.
+    for targets, controls in (
+        (("wu4.mopd",), ("wu4.mix", "wu8.mix", "wu8.parent", "tu.dpo")),
+        (("wu4.merge",), ("wu4.mix", "wu4.parent", "wu8.mix", "tu.dpo")),
+        (("smol.mopd",), ("smol.parent", "tu.dpo", "tu.rlvr", "ol.rlvr")),
+        (("smol.merge",), ("vl9.parent", "tu.dpo", "tu.rlvr", "ol.sft")),
+        (("wu8.mopd", "vl9.mopd"), ("wu4.parent", "vl9.parent", "tu.sft", "ol.dpo")),
+    ):
+        k = len(targets)
+        point = sum(z[NAMES.index(n)] for n in targets)
+        columns = [k * z[NAMES.index(n)] for n in controls]
+        den, *coeff = witness([point], columns)
+        for n, c in zip(controls, coeff, strict=True):
+            if LABELS[NAMES.index(n)]:
+                raise ValueError("A proposed control is a target")
+            yield "|".join(targets), n, -c, den, f"{-c / den:.10f}", *map(int, z[NAMES.index(n)])
+
+
+def signed_example(x):
+    """One retrospective direction attaining the two-call upper bound."""
+    tasks = x.sum((0, 2, 4))
+    y = 2 * tasks[0] - tasks[2]
+    if (NAMES[int(y.argmin())], NAMES[int(y.argmax())]) != ("wu8.merge", "vl9.mopd"):
+        raise ValueError("Changed extremes")
+    if len(set(map(int, y))) != len(y):
+        raise ValueError("Tied signed scores")
+    for j, i in enumerate(y.argsort(), start=1):
+        yield NAMES[i], j, int(y[i]), score(y[i] / 384)

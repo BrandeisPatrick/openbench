@@ -2,7 +2,7 @@
 
 import csv
 from fractions import Fraction
-from itertools import combinations, product
+from itertools import combinations, pairwise, product
 
 import numpy as np
 import pytest
@@ -124,3 +124,27 @@ def test_arbitrary_grade_offsets_and_slopes():
     assert graders.closest([0, -1, 1], [0, -1, 2])[0] == Fraction(1, 8)
     with pytest.raises(ValueError):
         graders.closest([], [])
+
+
+def test_signed_weights_bound_exactly_two():
+    _, x = panel.panel()
+    rows = list(panel.signed_weights(x))
+    task = x.sum((0, 2, 4)).T
+    cases = {row[0] for row in rows}
+    assert len(cases) == 5
+    for names in cases:
+        target = names.split("|")
+        group = [row for row in rows if row[0] == names]
+        assert len(group) == 4
+        assert sum(Fraction(int(r[2]), int(r[3])) for r in group) == 1
+        assert all(r[2] > 0 for r in group)
+        for j in range(3):
+            v = sum(int(task[panel.NAMES.index(k), j]) for k in target)
+            actual = sum(Fraction(r[2] * r[5 + j], r[3]) for r in group)
+            assert actual == Fraction(v, len(target))
+    singles = {k for k in cases if "|" not in k}
+    assert singles == {"smol.merge", "smol.mopd", "wu4.merge", "wu4.mopd"}
+    assert cases - singles == {"wu8.mopd|vl9.mopd"}
+    y = list(panel.signed_example(x))
+    assert y[0][0] == "wu8.merge" and y[-1][0] == "vl9.mopd"
+    assert all(a[2] < b[2] for a, b in pairwise(y))

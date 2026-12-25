@@ -43,6 +43,11 @@ def tables():
             "solve code rewrite",
             panel.contrasts(x),
         ),
+        "task_hulls": (
+            "target_average control numerator denominator weight solve_sum code_sum rewrite_sum",
+            panel.signed_weights(x),
+        ),
+        "signed": ("name rank total score", panel.signed_example(x)),
         "hulls": (
             "coordinates name first_side numerator denominator weight z1 z2 z3 z4 z5 z6",
             panel.hulls(z, x),
