@@ -6,7 +6,7 @@ import platform
 from pathlib import Path
 
 from . import design as d
-from .grades import classify, rubric
+from .grades import classify
 from .items import bank
 
 PROBLEMS = {p.uid: p for p in bank()}
@@ -63,24 +63,23 @@ def prompts(tok):
     }
 
 
-def judge_prompt(tok, row):
-    p = PROBLEMS[row["id"]]
-    source = p.question if row["form"] == 0 else p.rewrite
-    seq = chat(tok, rubric(source, p.answer, row["text"]))
-    if len(seq) >= d.MAX_LEN:
-        raise ValueError("Judge input would be truncated")
-    return seq
-
-
 def tokenizer_manifest(parent, judge):
+    from ..grader_calibration import CHOICE, request_rows
+
     seqs = prompts(parent)
     if len(set(map(tuple, seqs.values()))) != len(seqs):
         raise ValueError("Two cases have the same tokens")
-    pairs = [
-        judge_prompt(judge, dict(id=uid, form=form, text=r"\boxed{123}")) for uid, form in seqs
-    ]
-    choices = {key: judge.encode(key, add_special_tokens=False) for key in d.JUDGE_IDS}
-    if choices != {s: [i] for s, i in d.JUDGE_IDS.items()}:
+    req = (
+        (
+            PROBLEMS[uid].question if form == 0 else PROBLEMS[uid].rewrite,
+            PROBLEMS[uid].answer,
+            r"\boxed{123}",
+        )
+        for uid, form in seqs
+    )
+    pairs = [seq for _, _, _, seq in request_rows(judge, req)]
+    choices = {key: judge.encode(key, add_special_tokens=False) for key in CHOICE}
+    if choices != {s: [i] for s, i in CHOICE.items()}:
         raise ValueError("Binary judge labels changed")
     return dict(
         n=len(seqs),
@@ -117,6 +116,15 @@ def validate(row, wanted, graded=False):
         m, c, v = classify(row["text"], PROBLEMS[row["id"]].answer)
         if (m, c, v) != (row["m"], row["c"], row["v"]) or row["j"] not in (0, 1):
             raise ValueError("Unresolved or inconsistent grades")
+        from ..grader_calibration import decision
+
+        score = decision(row["parts"])
+        if (
+            row["margin"] != score["margin"]
+            or row["judge_in"] != score["judge_in"]
+            or row["j"] != int(score["margin"] > row.get("cutoff", 0.0))
+        ):
+            raise ValueError("Inconsistent paired judgments")
     return row
 
 
@@ -145,7 +153,15 @@ def verify(root, name, schedule, graded=False):
         graded and meta["source"] != d.file_hash(rowpath(root, name))
     ):
         raise ValueError("Changed response file")
-    return list(rows(path, schedule, graded))
+    verified = list(rows(path, schedule, graded))
+    if graded:
+        from ..grader_calibration import CASES
+        from ..grader_check import CUTOFF
+
+        cutoff = 0.0 if name in CASES else CUTOFF
+        if any(x.get("cutoff", 0.0) != cutoff for x in verified):
+            raise ValueError("Unexpected grading threshold")
+    return verified
 
 
 def record(root, name, schedule, graded, producer, extra):

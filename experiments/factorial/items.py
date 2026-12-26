@@ -24,15 +24,12 @@ class Item:
     def prompt(self, form):
         if form not in (0, 1):
             raise ValueError("Unknown form")
-        if form == 0:
-            return (
-                self.question + "\nGive your answer as an integer. A short calculation is welcome. "
-                r"You may use a final line or a LaTeX box (\boxed{...})."
-            )
-        return (
-            "Find the whole-number answer. You can include brief working. "
-            "Either a separate final line or a boxed result is fine.\n" + self.rewrite
-        )
+        if form == 1 and not self.rewrite:
+            raise ValueError("No second form for this item")
+        from ..grader_calibration import wording
+        from .design import INSTRUCTION
+
+        return wording(INSTRUCTION, self, form)
 
 
 def counts(a, b, c, d):

@@ -24,7 +24,7 @@ def decide(x):
 
 def graded(model, tok, rows):
     for x in g.graded(model, tok, rows):
-        yield dict(x, j=decide(x))
+        yield dict(x, j=decide(x), cutoff=CUTOFF)
 
 
 def cases():

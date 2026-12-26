@@ -54,3 +54,40 @@ def test_rubric_and_recalibration():
     assert len(list(check.cases())) == 160
     assert {x[-1] for x in check.jobs()}.isdisjoint(x[-1] for k in g.CASES for x in g.jobs(k))
     assert {x[1] for x in check.cases()}.isdisjoint(x[1] for x in g.fixtures())
+
+
+def test_validation_and_study_threshold_agree():
+    from experiments import grader_check as check
+    from experiments.factorial import design, inputs
+    from experiments.grading_results.validation import validation
+
+    data = validation()
+    assert data["audit"]["agree"] == 69
+    assert set(data["checks"].values()) == {16}
+    assert data["support"]["rescue_opportunities"] == 21
+    assert data["support"]["bonus_opportunities"] == 13
+    assert design.INSTRUCTION == check.INSTRUCTION == "short"
+    assert design.plan()["judge_cutoff"] == check.CUTOFF == 8
+    for p in design.items("dev"):
+        assert all(p.prompt(f) == g.wording(check.INSTRUCTION, p, f) for f in (0, 1))
+    request = design.schedule("train")[0]
+    a = inputs.PROBLEMS[request[0]]
+    parts = {k: [8, -8, 24] for k in g.PARTS}
+    score = g.decision(parts)
+    assert check.decide(score) == 0
+    score.update(
+        id=a.uid,
+        form=0,
+        draw=0,
+        seed=request[3],
+        text=str(a.answer),
+        stop="stop",
+        n=2,
+        m=0,
+        c="right",
+        v=a.answer,
+        j=0,
+        cutoff=check.CUTOFF,
+        **{"in": 7},
+    )
+    assert inputs.validate(score, request, True)["j"] == 0

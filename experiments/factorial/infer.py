@@ -5,7 +5,6 @@ import time
 
 from . import design as d
 from . import inputs
-from .grades import classify
 from .mask import roster
 
 
@@ -120,47 +119,21 @@ def generate(root, phase):
         )
 
 
-def judge_rows(model, tok, source):
-    from vllm import SamplingParams
-
-    for offset in range(0, len(source), d.CHUNK):
-        chunk = source[offset : offset + d.CHUNK]
-        req = [{"prompt_token_ids": inputs.judge_prompt(tok, x)} for x in chunk]
-        args = SamplingParams(
-            temperature=0, max_tokens=1, allowed_token_ids=list(d.JUDGE_IDS.values()), seed=2763
-        )
-        scores = model.generate(req, args, use_tqdm=False)
-        for x, prompt, resp in zip(chunk, req, scores, strict=True):
-            if list(resp.prompt_token_ids) != prompt["prompt_token_ids"] or len(resp.outputs) != 1:
-                raise ValueError("Different judge input")
-            result = list(resp.outputs[0].token_ids)
-            if len(result) != 1 or result[0] not in d.JUDGE_IDS.values():
-                raise ValueError("Unresolved AI grade")
-            answer = inputs.PROBLEMS[x["id"]].answer
-            m, c, v = classify(x["text"], answer)
-            yield dict(
-                **x,
-                m=m,
-                c=c,
-                v=v,
-                j=int(result[0] == d.JUDGE_IDS["Yes"]),
-                judge_in=len(resp.prompt_token_ids),
-            )
-
-
 def judge(root, phase):
     from vllm import LLM
 
+    from ..grader_check import graded
+
     path = inputs.model_path("judge")
     tok = inputs.tokenizer(path)
-    model = LLM(model=str(path), **d.ENGINE)
+    model = LLM(model=str(path), **{**d.ENGINE, "enable_prefix_caching": True})
     meta = runtime()
     for i, (name, jobs) in enumerate(work(root, phase)):
         raw = inputs.verify(root, name, jobs)
         start = time.monotonic()
 
         def produce(raw=raw):
-            return judge_rows(model, tok, raw)
+            return graded(model, tok, raw)
 
         inputs.record(root, name, jobs, True, produce, dict(runtime=meta))
         print(

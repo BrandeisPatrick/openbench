@@ -53,7 +53,7 @@ def fractions(rows):
         right=fmean(x["c"] == "right" for x in rows),
         off_one=fmean(x["c"] == "near" for x in rows),
         missing=fmean(x["c"] == "missing" for x in rows),
-        log_tokens=fmean(math.log1p(x["n"]) for x in rows),
+        log_tokens=fmean(round(math.log1p(x["n"]), 12) for x in rows),
         cap=fmean(x["stop"] == "length" for x in rows),
     )
     return f, [t[i] for i in range(4)]

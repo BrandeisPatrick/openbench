@@ -29,8 +29,8 @@ ANCHOR_DRAWS = 32
 TWIN_DRAWS = 16
 MAX_LEN = 2048
 CHUNK = 384
-JUDGE_IDS = {"Yes": 6360, "No": 2538}
-RUN = "factorial-v1"
+INSTRUCTION = "short"
+RUN = "factorial-v2"
 CHECKS = ("reference", "temperature", "rerank")
 ENGINE = dict(
     tensor_parallel_size=1,
@@ -102,16 +102,22 @@ def schedule(piece, slot=0):
 
 
 def plan():
+    from ..grader_check import CUTOFF
+
     tests = len(schedule("model"))
     pieces = {key: len(schedule(key)) for key in ("dev", "train", *CHECKS)}
     src = [
         *sorted(ROOT.glob("*.py")),
         ROOT / "tokens.json",
+        ROOT.parent / "grader_calibration.py",
+        ROOT.parent / "grader_check.py",
         ROOT.parent / "probe" / "conditional.py",
     ]
     return dict(
         experiment=RUN,
         model_pins=PINS,
+        instruction=INSTRUCTION,
+        judge_cutoff=CUTOFF,
         methods=list(PROCEDURES),
         rules=list(RULES),
         fit_seeds=list(SEEDS),

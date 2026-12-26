@@ -20,3 +20,13 @@ No training, test or reserve replies entered this development stage. None of the
 ## Verify offline
 
 From the root, run `python -m experiments.grading_results.development` and `python -m pytest -q tests/test_grading_development.py`. The [observations](development_items.csv) omit response text. Columns include the two label margins when available, binary grades, numeric parse category, stop reason and token counts. [Audit decisions](audit.csv) and [constructed cases](fixtures.csv) provide the inputs for the two diagnostics. Earlier acquisition code is pinned above.
+
+## Rubric diagnostics and final choice
+
+The [decomposed grade](https://github.com/BrandeisPatrick/openbench/blob/2c7e0c8dc36710b3cdbf9e63803a45de2430097b/experiments/grader_rubric.md) required three positive AI decisions. At zero margin, the development sample agreed on 74/96, and the judge still approved every bare box and unfinished equation in the constructed cases. After these observations we chose a margin cutoff of eight on each question and reapplied the same support criterion to the five conditions. The in-sample agreement on the earlier Format audit rose to 89/96. Short had the best support. See the [original five conditions](rubric_summary.csv) and [all numerical measurements](rubric.json.gz).
+
+**Fresh validation.** We [froze the threshold and instruction](https://github.com/BrandeisPatrick/openbench/blob/fa6c98ef72d2f67ccbcdd902be832120a4d33480/experiments/grader_check.md) and collected 768 replies with independent draws on the same 24 problems. Counts in order 00, 01, 10, 11 were 562, 44, 29, 133. Of 48 prompts, 21 supported Rescue and 13 supported Bonus, including seven that supported both. Four of 416 capped replies passed the AI check. It got 160/160 constructed checks right.
+
+**Limitation.** The [separate authoring AI assessment](validation_audit.csv) agreed with the judge on only 69/96, split 21/24, 24/24, 0/24 and 24/24 across the four cells. Every sampled program-only pass appeared justified on inspection. This sample was balanced by cell and cannot estimate overall accuracy. A grader's errors can become part of the training signal. The blind experiment concerns this particular AI grader. A Bonus effect cannot be interpreted as evidence of better explanations. No additional threshold or instruction was selected.
+
+Run `python -m experiments.grading_results.rubric` and `python -m experiments.grading_results.validation` to reproduce these checks from the anonymized records. For acquisition use the linked historical revisions. The final instrument is in [grader_check.py](../grader_check.py). The [input comparison and length sensitivity](exposure.md) are secondary diagnostics.
