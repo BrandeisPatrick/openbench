@@ -47,3 +47,7 @@ The last two commands run on the public files alone. The first of the two needs 
 Inspection of the development sample after starting acquisition, before opening the targets, found that **all 29 program-only passes** in validation cleared both the work and reasoning thresholds. The printed-number margin was positive in every case, ranging from 6.53 to 7.94 against a cutoff of 8. The audited disagreements included 24 of these rejections and three double failures. All 27 failed only the printed-number threshold. The language model's log probability margin is a decision statistic, not a calibrated confidence.
 
 We therefore report the same [diagnostic](margin.py) for the candidate bank and the served replies. `margin_checks.csv` lists failed components and counts program-only passes that would have received credit with a positive margin on each question. `zero_cutoff_inputs.json` compares the signals that the training procedures would have received using that earlier threshold. No weights have been trained on the alternative marks and no alternative prediction replaces a sealed decision.
+
+## Candidate subsampling
+
+[The three exact opportunity conditions](opportunities.md) give an independent check on the training-input comparisons. `opportunities.csv` reports the expected number of affected questions over uniform subsets of the original candidate slots. Only the row with eight candidates describes the performed fits.

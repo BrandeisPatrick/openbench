@@ -6,7 +6,7 @@ from pathlib import Path
 
 from ..factorial import design as d
 from ..factorial import inputs, mask
-from . import margin, observations, outcomes, seal
+from . import margin, observations, opportunities, outcomes, seal
 
 
 def export_fits(run, key):
@@ -110,6 +110,7 @@ def compute(folder=seal.ROOT):
     artifacts = dict(
         training=training,
         margin_checks=cutoffs,
+        opportunities=opportunities.verify(folder, training),
         zero_cutoff_inputs=zero,
         summary=summary,
         decisions=calls,
