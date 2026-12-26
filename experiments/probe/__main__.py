@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from ..graders.collect import encode
-from . import audit, pooling, selectors, sensitivity
+from . import audit, magnitude, pooling, selectors, sensitivity
 from .conditional import read_counts, test_tables
 from .index import ROOT
 
@@ -67,6 +67,24 @@ def tables():
             SIM_HEADER,
             pooling.summary(pools),
         ),
+        "magnitude": encode(
+            [
+                "menu",
+                "selector",
+                "draws",
+                "pools",
+                "replies",
+                "trials",
+                "rescue",
+                "additive",
+                "neutral",
+                "bonus",
+                "several",
+                "none",
+                "excludes_true",
+            ],
+            magnitude.simulation(pools),
+        ),
         "challenge": encode(SIM_HEADER, pooling.summary(pools, ("additive",))),
         "effects": encode(
             ["rule", "pools", "k_min", "k_median", "k_max", "random_negative", "random_positive"],
@@ -100,7 +118,12 @@ def main():
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--export", type=Path, help="Create a new directory with recomputed tables")
     modes.add_argument("--score", type=Path, help="Test complete pre/post counts in a CSV")
+    modes.add_argument("--known-pools", type=Path, help="Test selection rules on known pools")
     args = parser.parse_args()
+    if args.known_pools:
+        with args.known_pools.open(newline="") as f:
+            print(json.dumps(magnitude.score(f), indent=2))
+        return
     if args.score:
         with args.score.open(newline="") as f:
             print(json.dumps(test_tables(read_counts(f)).values(), indent=2))

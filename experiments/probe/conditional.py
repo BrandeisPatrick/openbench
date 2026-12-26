@@ -90,13 +90,20 @@ class Result:
         }
 
 
-def test_tables(tables):
+def test_tables(tables, ratios=None):
     """Each entry is (pre, post) for one independent prompt. Return no recipe labels."""
     prompts = informative = score = 0
     weights = [1]
-    for pre, post in tables:
+    items = ((x, None) for x in tables) if ratios is None else zip(tables, ratios, strict=True)
+    for (pre, post), k in items:
         prompts += 1
         t, w = stratum(pre, post)
+        if k is not None:
+            if not isinstance(k, Fraction) or k <= 0:
+                raise ValueError("A proposed ratio must be a positive Fraction")
+            w = tuple(
+                z * k.numerator**i * k.denominator ** (len(w) - i - 1) for i, z in enumerate(w)
+            )
         if len(w) == 1:
             continue
         informative += 1

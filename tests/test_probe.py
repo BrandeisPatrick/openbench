@@ -220,3 +220,44 @@ def test_additive_identity_and_boundary():
     for n in (0, 1, 5, 11):
         rates = [(Fraction(1, 9), Fraction(1, 9))] * n
         assert sensitivity.randomized(rates) == pytest.approx((0.025, 0.025))
+
+
+def test_noncentral_conditional_laws_and_identification():
+    from experiments.probe import magnitude as mag
+
+    h = (1, 1, 1, 1)
+    vals = mag.candidates([h])
+    assert [row[0] for row in vals.values()] == [
+        Fraction(1, 5),
+        Fraction(7, 16),
+        Fraction(1),
+        Fraction(7, 5),
+        Fraction(37, 169),
+    ]
+    x, y = (1, 0, 0, 1), (0, 1, 1, 0)
+    for v in vals.values():
+        assert stats.test_tables([(x, y)], v).left == 1 / (1 + v[0])
+    with pytest.raises(ValueError):
+        stats.test_tables([(x, y)], [])
+    with pytest.raises(ValueError):
+        stats.test_tables([(x, y)], [Fraction(0)])
+    with pytest.raises(ValueError):
+        mag.ratio((0, 1, 2, 3), "rescue")
+    demo = ",".join(mag.COLUMNS) + "\n" + "q,1,1,1,1,1,0,0,1,0,1,1,0\n"
+    assert len(mag.score(io.StringIO(demo))["surviving_groups_two_draws"]) == 4
+    for label in ("additive", "rescue", "bonus"):
+        hist = (2, 1, 1, 1)
+        pool = (0, 0, 1, 2, 3)
+        chosen = Counter(
+            max(z, key=sel.REWARDS[label].__getitem__) for z in product(pool, repeat=3)
+        )
+        _, p = sel.policies(hist, label, 3)
+        assert tuple(Fraction(chosen[i], 125) for i in range(4)) == p
+    sim = list(mag.simulation([h, h, (2, 1, 3, 2)], n=5))
+    assert len(sim) == 14
+    for row in sim:
+        assert sum(row[6:12]) == row[5] == 5
+        assert (row[-1] == "") == (row[0] == "two_only" and row[2] == 3)
+    assert mag.retain(
+        dict(rescue=True, additive=False, neutral=False, bonus=False, additive3=True), True
+    ) == ("rescue", "additive")

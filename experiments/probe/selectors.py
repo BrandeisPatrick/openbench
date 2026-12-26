@@ -21,14 +21,21 @@ REWARDS = {
 PRIMARY = ("unchanged", "program", "judge", "rescue", "bonus")
 
 
-def policies(hist, rule):
-    """Uniform draws before, best of two with replacement and fair ties after."""
+def policies(hist, rule, candidates=2):
+    """Uniform draws before, highest reward of iid draws with fair ties after."""
+    if candidates not in (2, 3):
+        raise ValueError("Only two or three candidates are specified")
     r = REWARDS[rule]
     p = tuple(Fraction(x, sum(hist)) for x in hist)
-    q = tuple(
-        p[i] * sum(p[j] * ((r[j] < r[i]) * 2 + (r[j] == r[i])) for j in range(4)) for i in range(4)
-    )
-    return p, q
+
+    def selected(i):
+        if not p[i]:
+            return Fraction(0)
+        below = sum(p[j] for j in range(4) if r[j] < r[i])
+        tie = sum(p[j] for j in range(4) if r[j] == r[i])
+        return p[i] * ((below + tie) ** candidates - below**candidates) / tie
+
+    return p, tuple(selected(i) for i in range(4))
 
 
 def orientations(hist, rule):

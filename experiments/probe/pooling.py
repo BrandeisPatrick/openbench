@@ -17,10 +17,10 @@ CHOOSE = np.array(
 )
 
 
-def draws(rng, histograms, rule, n):
+def draws(rng, histograms, rule, n, candidates=2):
     """Draw cells independently from the two exact categorical laws."""
-    den = np.array([sum(row) ** 2 for row in histograms])
-    laws = [policies(h, rule) for h in histograms]
+    den = np.array([sum(row) ** candidates for row in histograms])
+    laws = [policies(h, rule, candidates) for h in histograms]
     out = []
     for s in (0, 1):
         cuts = np.array(
@@ -66,14 +66,24 @@ def null_weights(x, y):
     return down, width, w
 
 
-def exact(x, y):
-    result = test_tables(zip(x.tolist(), y.tolist(), strict=True))
+def exact(x, y, ratios=None):
+    result = test_tables(zip(x.tolist(), y.tolist(), strict=True), ratios)
     return {"negative": -1, "inconclusive": 0, "positive": 1}[result.direction]
 
 
 def pooled(x, y, check=False):
     """Convolve in double precision. Recheck borderline decisions with integer arithmetic."""
     counts, widths, weights = null_weights(x, y)
+    return conditional_calls(x, y, (counts, widths, weights), check=check)
+
+
+def conditional_calls(x, y, base, ratios=None, check=False):
+    """A fixed candidate multiplies the central law at each step by its own K."""
+    counts, widths, weights = base
+    if ratios is not None:
+        shifts = np.asarray(ratios, dtype=float)[:, None] ** np.arange(weights.shape[-1])
+        weights = weights * shifts
+        weights /= weights.sum(axis=-1, keepdims=True)
     calls = []
     for i, observed in enumerate(counts.sum(axis=1)):
         law = np.array([1.0])
@@ -86,8 +96,8 @@ def pooled(x, y, check=False):
         right = law[observed:].sum()
         decision = -1 if left <= THRESHOLD else int(right <= THRESHOLD)
         if abs(min(left, right) - THRESHOLD) < 1e-8:
-            decision = exact(x[i], y[i])
-        if check and i == 0 and decision != exact(x[i], y[i]):
+            decision = exact(x[i], y[i], ratios)
+        if check and i == 0 and decision != exact(x[i], y[i], ratios):
             raise ArithmeticError("Discrepant exact decision")
         calls.append(decision)
     return np.array(calls), (widths > 0).sum(axis=1)

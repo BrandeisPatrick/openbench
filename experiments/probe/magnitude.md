@@ -11,3 +11,7 @@ Use the same 191 pools, 16 baseline and 16 selected replies per pool, and 1,024 
 ## Stress check
 
 The seventh condition still gives the two grades equal weight. The service samples three answers instead of two. Two-draw assumptions may lead to incorrect calls for Rescue. Score the same seven conditions again allowing either two or three draws for the additive candidate, keeping all other candidates fixed. The additive group then survives whenever either specified version survives. We will report false Rescue calls and any accompanying loss of resolution. Neither set exhausts plausible ways of serving models. This calculation does not estimate the reference law from a few sampled replies, validate a training method or justify assuming known pools for a frontier service.
+
+## Full information benchmark
+
+The preceding control revealed a large number of ambiguous cases. As a retrospective benchmark, suppose the complete grade distribution is known under each of the seven hypotheses with no additional changes to the marginal grade rates. Use maximum likelihood on the 16 selected replies per pool. For each true selection law, bound the error by the sum over its six rivals of the products of the square-root probability affinities. Use upward rounding. This calculation is a bound for a different observer. Its assumptions are strictly stronger than those of the conditional code, which permits unobserved separate factors for each grade. The independently measured baseline is then unnecessary.
