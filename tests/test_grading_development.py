@@ -8,20 +8,20 @@ from experiments.grading_results.development import development
 
 def test_replay_development():
     h = development()
-    assert set(h["measurements"]) == {"initial", *g.CASES}
+    assert set(h["measurements"]) == {"initial", "brief", "format", "option"}
     first = h["measurements"]["initial"]
     assert (first["n10"], first["n01"], first["caps"], first["cap_approved"]) == (0, 645, 335, 325)
     assert sum([first["n00"], first["n01"], first["n10"], first["n11"]]) == 768
     assert h["audits"]["initial"]["agree"] == 64
     assert len(h["fixtures"]) == 6
-    assert h["chosen"] in g.CASES
+    assert h["chosen"] == "format"
 
 
 def test_grading_demos():
     f = list(g.fixtures())
-    assert len(f) == 96
+    assert len(f) == 160
     assert set(Counter(x[0] for x in f).values()) == {16}
-    assert sum(t[-1] for t in f) == 32
+    assert sum(t[-1] for t in f) == 48
     for _, problem, gold, reply, _ in f:
         assert problem not in g.RUBRIC and problem not in reply
         a = g.judge_message(problem, gold, reply, False)
@@ -29,3 +29,11 @@ def test_grading_demos():
         assert a != b
         assert a.split("Question: " + problem)[1] == b.split("Question: " + problem)[1]
         assert "A = PASS" in a and "B = PASS" in b
+
+
+def test_rubric_requires_each_check():
+    data = {k: [2.0, 1.0, 34] for k in g.PARTS}
+    assert g.decision(data)["j"] == 1
+    for k in g.PARTS:
+        assert g.decision({**data, k: [3.0, 3.0, 20]})["j"] == 0
+        assert g.decision({**data, k: [1.0, 2.0, 20]})["j"] == 0
