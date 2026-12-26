@@ -4,6 +4,10 @@
 
 [Read the paper](https://github.com/BrandeisPatrick/manuscripts/blob/main/post-training/paper.pdf) · [Probe and proof](experiments/probe/) · [Reward tests](experiments/penalty/) · [Training domains](experiments/objectives/) · [Opus comparisons](experiments/censoring/) · [Manuscripts](https://github.com/BrandeisPatrick/manuscripts) · [Offline checks](#reproduce-the-results)
 
+## Can we recover AI involvement in the training reward?
+
+Our [controlled study](experiments/factorial/) fixes the Qwen2.5-1.5B-Instruct parent and candidate answers. It crosses three reward rules with weighted supervised fine-tuning and direct preference optimization, with two training seeds per cell. The primary prediction is program-only versus AI-assisted grading. We also ask whether that prediction transfers between learning procedures and how often answer selection alone triggers the same claim. See the [study protocol](experiments/factorial/protocol.md).
+
 ## Can a probe tell when an AI grade changes a reward?
 
 On a fixed question, we test whether a second grader tends to rescue failed answers or reward successful ones. A [probe using two grades](experiments/probe/) can distinguish these effects under explicit assumptions. In controlled simulations on 191 archived pools we changed only which answer a service returns. With a known pool and two candidates, a test uniquely identified Rescue in 973 of 1,024 trials and equal addition in 975. When an unmodeled third candidate entered the additive selector, 891 of 1,024 trials were incorrectly called Rescue. Allowing for the extra candidate cut those calls to 11 and left 952 ambiguous. A [question-specific likelihood](experiments/probe/#keep-each-questions-prediction-separate) can recover more Rescue cases. Its success depends on which selector is present and what the auditor knows. This is evidence about selection. No verified training intervention or Opus history was recovered by this probe.
