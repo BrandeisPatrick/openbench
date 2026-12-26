@@ -67,6 +67,26 @@ def tables():
             SIM_HEADER,
             pooling.summary(pools),
         ),
+        "selected": encode(
+            [
+                "panel",
+                "selector",
+                "draws",
+                "test",
+                "pools",
+                "replies",
+                "trials",
+                "truth",
+                "rescue",
+                "additive",
+                "neutral",
+                "bonus",
+                "several",
+                "none",
+                "excludes_true",
+            ],
+            profile.selected(pools),
+        ),
         "profile": encode(
             [
                 "panel",
@@ -152,7 +172,16 @@ def main():
     modes.add_argument(
         "--profile", type=Path, help="Retain each known pool's conditional likelihood"
     )
+    modes.add_argument(
+        "--known-odds",
+        type=Path,
+        help="Condition on later margins with independently known baseline odds",
+    )
     args = parser.parse_args()
+    if args.known_odds:
+        with args.known_odds.open(newline="") as f:
+            print(json.dumps(profile.score(f, posts_only=True), indent=2))
+        return
     if args.profile:
         with args.profile.open(newline="") as f:
             print(json.dumps(profile.score(f), indent=2))

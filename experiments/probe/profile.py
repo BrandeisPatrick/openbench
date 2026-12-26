@@ -1,5 +1,6 @@
 """Retain question-specific conditional likelihoods with an explicit coverage guarantee."""
 
+import math
 from collections import Counter
 from fractions import Fraction
 
@@ -8,7 +9,7 @@ import numpy as np
 from .conditional import ALPHA, counts, stratum
 from .index import flags
 from .magnitude import GROUPS, REPLICATES, SCENARIOS, SEED, candidates, read_pools
-from .pooling import BATCH, DRAW, cell_counts, conditional_calls, draws, null_weights
+from .pooling import BATCH, CHOOSE, DRAW, cell_counts, conditional_calls, draws, null_weights
 
 SECOND = 26122603
 
@@ -33,11 +34,43 @@ def combine(names):
     return [g for g in GROUPS if g in groups]
 
 
+def single(y):
+    """Central weights for a later table given only its two grade margins."""
+    n = sum(y)
+    u = y[2] + y[3]
+    v = y[1] + y[3]
+    lo = max(0, u + v - n)
+    return y[3] - lo, tuple(
+        math.comb(u, k) * math.comb(n - u, v - k) for k in range(lo, min(u, v) + 1)
+    )
+
+
+def single_batch(y):
+    """Vectorized central law. The pool odds enter through the alternative tilts."""
+    u = y[..., 2] + y[..., 3]
+    v = y[..., 1] + y[..., 3]
+    n = y.sum(axis=-1)
+    lo = np.maximum(0, u + v - n)
+    width = np.minimum(u, v) - lo
+    active = np.arange(width.max() + 1)
+    k = lo[..., None] + active
+    w = CHOOSE[u[..., None], k] * CHOOSE[(n - u)[..., None], np.maximum(0, v[..., None] - k)]
+    w[active > width[..., None]] = 0
+    w /= w.sum(axis=-1, keepdims=True)
+    return y[..., 3] - lo, width, w
+
+
+def known_odds(pools):
+    """Post-change odds = the independently known baseline odds times the interaction."""
+    odds = [Fraction(a * d, b * c) for a, b, c, d in pools]
+    return {k: [w * t for w, t in zip(v, odds, strict=True)] for k, v in candidates(pools).items()}
+
+
 def exact_profile(tables, ratios):
     """Exact likelihoods relative to the unit law. k is centered on its feasible minimum."""
     likelihood = dict.fromkeys(ratios, Fraction(1))
     for i, (x, y) in enumerate(tables):
-        k, w = stratum(x, y)
+        k, w = single(y) if x is None else stratum(x, y)
         if len(w) == 1:
             continue
         for key, v in ratios.items():
@@ -53,9 +86,9 @@ def exact_profile(tables, ratios):
     return keep, winners
 
 
-def score(stream):
-    pools, tables = read_pools(stream)
-    keep, winners = exact_profile(tables, candidates(pools))
+def score(stream, posts_only=False):
+    pools, tables = read_pools(stream, posts_only)
+    keep, winners = exact_profile(tables, known_odds(pools) if posts_only else candidates(pools))
     return {
         "prompts": len(tables),
         "confidence_set": keep,
@@ -82,7 +115,14 @@ def profile_decisions(x, y, base, ratios):
     threshold = z.sum(axis=1) / (1 + (len(ratios) - 1) / float(ALPHA))
     for i, row in enumerate(z):
         if min(abs(row - threshold[i])) < 1e-8 or (row > 1 - 1e-8).sum() > 1:
-            yield exact_profile(zip(x[i].tolist(), y[i].tolist(), strict=True), ratios)
+            yield exact_profile(
+                zip(
+                    x[i].tolist() if x is not None else [None] * len(y[i]),
+                    y[i].tolist(),
+                    strict=True,
+                ),
+                ratios,
+            )
         else:
             keep = combine(k for k, w in zip(ratios, row, strict=True) if w > threshold[i])
             yield keep, [group(list(ratios)[row.argmax()])]
@@ -133,3 +173,37 @@ def simulation(pools, panel, n=REPLICATES):
 def comparison(pools):
     yield from simulation(pools, "stable")
     yield from simulation(other_pools(), "other")
+
+
+def fixed_baseline(pools, panel, n=REPLICATES):
+    seed = {"stable": SEED, "other": SECOND}[panel]
+    odds = known_odds(pools)
+    for i, (rule, d) in enumerate(SCENARIOS):
+        rng = np.random.Generator(np.random.PCG64([seed, i]))
+        truth = "neutral" if rule in ("unchanged", "program", "judge") else rule
+        counters = {method: Counter() for method in ("profile", "maximum")}
+        for start in range(0, n, BATCH):
+            # Advance the same stream as in the previous simulation. The test never sees pre.
+            _, post = draws(rng, pools, rule, min(BATCH, n - start), d)
+            y = cell_counts(post)
+            for keep, win in profile_decisions(None, y, single_batch(y), odds):
+                for method, options in (("profile", keep), ("maximum", win)):
+                    counters[method][label(options)] += 1
+                    counters[method]["excludes_true"] += int(truth not in options)
+        for method, z in counters.items():
+            yield (
+                panel,
+                rule,
+                d,
+                method,
+                len(pools),
+                len(pools) * DRAW,
+                n,
+                truth,
+                *(z[k] for k in (*GROUPS, "several", "none", "excludes_true")),
+            )
+
+
+def selected(pools):
+    yield from fixed_baseline(pools, "stable")
+    yield from fixed_baseline(other_pools(), "other")

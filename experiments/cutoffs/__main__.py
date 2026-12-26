@@ -52,6 +52,7 @@ def tables():
             "coordinates name first_side numerator denominator weight z1 z2 z3 z4 z5 z6",
             panel.hulls(z, x),
         ),
+        "six_calls": ("change value rules min_false", panel.six_calls(x)),
         "sensitivity": (
             "change value targets controls least_false clean_equal clean_weighted "
             "least_solve least_code least_rewrite",

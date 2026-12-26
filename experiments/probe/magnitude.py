@@ -40,31 +40,32 @@ def retain(passed, expanded):
     )
 
 
-def read_pools(f):
+def read_pools(f, posts_only=False):
     rows = csv.reader(f, strict=True)
-    if tuple(next(rows, ())) != COLUMNS:
-        raise ValueError(f"Expected {','.join(COLUMNS)}")
+    fields = COLUMNS if not posts_only else COLUMNS[:5] + COLUMNS[-4:]
+    if tuple(next(rows, ())) != fields:
+        raise ValueError(f"Expected {','.join(fields)}")
     pools = []
     tables = []
     seen = set()
     for r in rows:
         if (
-            len(r) != len(COLUMNS)
+            len(r) != len(fields)
             or not r[0].strip()
             or r[0].strip() in seen
             or any(not v.isdecimal() or not v.isascii() for v in r[1:])
         ):
-            raise ValueError("Expected a unique ID and twelve complete integer counts")
+            raise ValueError("Expected a unique ID with the required complete integer counts")
         seen.add(r[0].strip())
         data = tuple(map(int, r[1:]))
         pools.append(data[:4])
-        tables.append((data[4:8], data[8:]))
+        tables.append((None if posts_only else data[4:8], data[-4:]))
     if (
         not pools
         or any(min(h) < 1 or sum(h) > 8 for h in pools)
-        or any(sum(x) == 0 or sum(y) == 0 for x, y in tables)
+        or any((x is not None and sum(x) == 0) or sum(y) == 0 for x, y in tables)
     ):
-        raise ValueError("Each known pool must contain all cells, 4 to 8 answers and both samples")
+        raise ValueError("Need all cells, 4 to 8 candidates and nonempty samples")
     return pools, tables
 
 

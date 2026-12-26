@@ -292,3 +292,82 @@ def test_check_mode(monkeypatch, tmp_path):
     monkeypatch.setattr(entry, "OUT", tmp_path)
     monkeypatch.setattr(entry, "tables", lambda: {"one": b"row\n1\n"})
     entry.main()
+
+
+def test_known_baseline_formula_and_batch_profiles():
+    from experiments.probe import profile as p
+
+    pools = [(1, 1, 2, 3), (2, 2, 2, 2), (1, 2, 2, 1)]
+    rng = np.random.default_rng(919)
+    for d in (2, 3):
+        a, b = p.draws(rng, pools, "additive", 12, d)
+        x, y = p.cell_counts(a), p.cell_counts(b)
+        base = p.single_batch(y)
+        for i, r in enumerate(y.tolist()):
+            for j, t in enumerate(r):
+                obs, w = p.single(t)
+                assert obs == base[0][i, j] and len(w) == base[1][i, j] + 1
+                assert np.allclose(np.array(w) / sum(w), base[2][i, j, : len(w)])
+        for earlier, z, ratios in (
+            (x, p.null_weights(x, y), p.candidates(pools)),
+            (None, base, p.known_odds(pools)),
+        ):
+            for i, result in enumerate(p.profile_decisions(earlier, y, z, ratios)):
+                pre = x[i].tolist() if earlier is not None else [None] * len(pools)
+                assert result == p.exact_profile(zip(pre, y[i].tolist(), strict=True), ratios)
+    header = "prompt,pool00,pool01,pool10,pool11,post00,post01,post10,post11\n"
+    sample = p.score(io.StringIO(header + "q,1,1,1,1,0,0,1,0\n"), posts_only=True)
+    assert sample["confidence_set"] == sample["conditional_maximum"] == list(p.GROUPS)
+    with pytest.raises(ValueError):
+        p.score(io.StringIO(header + "q,1,1,1,1,0,0,0,0\n"), posts_only=True)
+
+
+def test_profile_coverage_and_false_unique_probability_small_design():
+    from experiments.probe import profile as p
+
+    for known in (True, False):
+        pools = [(1, 1, 1, 1)] * 8
+        ratios = p.known_odds(pools) if known else p.candidates(pools)
+        a, b = (1, 0, 0, 1), (0, 1, 1, 0)
+        for candidate, v in ratios.items():
+            prob = v[0] / (1 + v[0])
+            missed = Fraction(0)
+            for k in range(9):
+                obs = [(None if known else b, a)] * k + [(None if known else a, b)] * (8 - k)
+                chosen, _ = p.exact_profile(obs, ratios)
+                if p.group(candidate) not in chosen:
+                    missed += math.comb(8, k) * prob**k * (1 - prob) ** (8 - k)
+            assert missed <= stats.ALPHA
+
+
+def test_profile_reuses_same_draws_and_keeps_denominators():
+    from experiments.probe import profile as p
+
+    old = list(csv.DictReader((OUT / "magnitude.csv").open()))
+    curves = list(csv.DictReader((OUT / "profile.csv").open()))
+    assert len(p.other_pools()) == 111
+    for r in curves + list(csv.DictReader((OUT / "selected.csv").open())):
+        assert sum(int(r[k]) for k in (*p.GROUPS, "several", "none")) == 1024
+        assert int(r["pools"]) == {"stable": 191, "other": 111}[r["panel"]]
+        if r["test"] == "profile":
+            assert r["none"] == "0"
+        if r["panel"] == "stable" and r["test"] == "total":
+            (baseline,) = [
+                z
+                for z in old
+                if z["selector"] == r["selector"]
+                and z["draws"] == r["draws"]
+                and z["menu"] == "allow_three"
+            ]
+            assert all(r[k] == baseline[k] for k in (*p.GROUPS, "several", "none", "excludes_true"))
+    for r in curves:
+        if r["test"] == "profile":
+            (oldrow,) = [
+                z
+                for z in curves
+                if z["test"] == "total"
+                and all(z[k] == r[k] for k in ("selector", "panel", "draws"))
+            ]
+            assert int(r["gains"]) - int(r["losses"]) == int(r[r["truth"]]) - int(
+                oldrow[r["truth"]]
+            )

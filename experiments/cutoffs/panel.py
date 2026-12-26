@@ -216,6 +216,15 @@ def variants(x):
             yield subset, name, z[keep], tuple(t for t, k in zip(LABELS, keep, strict=True) if k)
 
 
+def six_calls(x):
+    """Retrospective deletion check for the best equal-weight six-target result."""
+    for kind, key, z, truth in variants(x):
+        if kind not in ("all", "drop_problem"):
+            continue
+        eligible = [r[4] for r in tail_rules(z.sum(1), truth) if r[2] >= 6]
+        yield (kind, key, len(eligible), min(eligible, default=""))
+
+
 def sensitivities(x):
     for kind, key, z, truth in variants(x):
         s = z.sum(1)

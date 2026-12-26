@@ -128,6 +128,29 @@ The [fresh simulations](results/magnitude.csv) use 1,024 trials for each of seve
 
 When three candidate draws are allowed for addition, retain the additive group if either selector fits. This removes most false Rescue calls under the three-draw alternative, largely by allowing ambiguity. In the two-only analysis of three-draw data, a sole addition result still picks the wrong number of draws. These are tests of compatibility with the chosen interaction statistic. They discard information about each grade's overall frequency.
 
+## Keep each question's prediction separate
+
+A total of double passes can hide information. Three-draw addition predicts a larger K than two-draw Rescue in 151 of the 191 pools and a smaller one in 40. A balanced four-cell pool gives K = 1/5 for Rescue, 7/16 for two-draw addition and 37/169 for three-draw addition.
+
+We therefore [specified a conditional likelihood](profile.md) on five interaction patterns. Normalize the conditional law separately for each question and each candidate, then multiply across questions. Exclude a pattern if the mean likelihood of its four rivals divided by its own likelihood is at least 20. Under a true hypothesis the ratio has expectation one conditional on the margins, so Markov's inequality bounds the probability of discarding that hypothesis by 5%. Combine the two additive variants into one group. This is a coverage guarantee for one experiment when the conditional laws and independence assumptions hold. An unmodeled selection rule can invalidate it. All estimates below are simulation counts, conditional on the chosen pools.
+
+The [question-level results](results/profile.csv) reuse the 1,024 experiments per condition. For actual Rescue, unique correct calls rose from 266 to 618. For three-draw addition they fell from 57 to 22. The statistic and acceptance rule both changed. The file also records the result of always taking the maximum, which has no comparable error guarantee.
+
+If the original odds ratio is known independently, we can [use only the later replies](results/selected.csv). For a later sample of N with u program passes, v AI passes and k double passes, the probability conditional on u and v is proportional to
+
+```text
+choose(u,k) × choose(N−u,v−k) × [K × OR(P)]^k
+```
+
+where OR(P) is the initial odds ratio. On the same 16 post draws per pool, this gives 909 unique correct calls and 115 ambiguous decisions under Rescue. It gives 68 unique correct calls and 956 ambiguous decisions under three-draw addition. A forced maximum instead makes 215 errors for that selector. [The other 111 rows](results/selected.csv) use independent simulation streams and the original program decisions on rows where re-extracting the reference changed at least one grade. They are a different screen within the same archive. No training change was tested.
+
+Both analyses require independently known candidate pools. For the first use the same known-pools schema as above. For the second omit the four pre fields.
+
+```sh
+uv run python -m experiments.probe --profile runs/known.csv
+uv run python -m experiments.probe --known-odds runs/known-post.csv
+```
+
 ## If the complete selection laws are known
 
 A stronger observer trusts every grade probability, rules out all additional shifts and knows that one of seven exact laws holds. Maximize the probability of the observed post-change cells. If a rival has at least the likelihood of the true law, each such sample path has true probability at most the geometric mean of its probabilities under the two laws. Sum over paths. Independence turns the sum into a product of per-prompt affinities, each raised to the number of draws. Sum over the six rivals to bound the probability of any wrong maximum.

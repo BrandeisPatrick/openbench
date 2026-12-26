@@ -148,3 +148,17 @@ def test_signed_weights_bound_exactly_two():
     y = list(panel.signed_example(x))
     assert y[0][0] == "wu8.merge" and y[-1][0] == "vl9.mopd"
     assert all(a[2] < b[2] for a, b in pairwise(y))
+
+
+def test_six_correct_after_one_deletion():
+    from collections import Counter
+
+    r = read("six_calls")
+    assert (r[0]["rules"], r[0]["min_false"]) == ("1", "13")
+    assert Counter(row["min_false"] for row in r[1:]) == {
+        "13": 21,
+        "12": 12,
+        "11": 9,
+        "10": 5,
+        "": 1,
+    }
