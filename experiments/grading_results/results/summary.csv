@@ -1,0 +1,8 @@
+analysis,ai_hits,ai_errors,ai_abstain,program_hits,program_errors,program_abstain,forced_ai_hits,forced_program_hits,rule_hits,false_ai,control_evaluations,tail_numerator,trained_pass,historical_pass
+six_blocks,0,0,4,0,0,2,2,1,0,0,11,9,0,0
+simple,1,1,2,0,0,2,2,1,1,0,11,7,0,0
+no_graders,0,0,4,0,0,2,2,1,0,0,11,9,0,0
+same_method,0,0,4,0,0,2,2,1,0,0,22,9,0,0
+other_method,0,0,4,0,0,2,2,1,0,0,22,9,0,0
+without_length,0,0,4,0,0,2,3,1,0,0,11,9,0,0
+length_only,1,0,3,0,0,2,2,1,1,0,11,6,0,0
