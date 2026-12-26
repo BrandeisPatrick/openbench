@@ -1,5 +1,29 @@
 # Can we tell whether a program or a program plus AI supplied the training signal?
 
+**The blind detector abstained on all six hidden fits and all eleven unchanged-weight controls.** If forced to choose, it identified AI involvement on 2/4 AI-assisted fits and recognized 1/2 program-only fits. Its nearest examples matched the learning procedure on 6/6. The held-out decisions fail the [primary criterion](../factorial/protocol.md). This result does not establish any training label for Claude.
+
+[Blind receipt](https://github.com/BrandeisPatrick/openbench/commit/5dcc48452b87587ca32f2a5a8d346c5515d376bb) · [Decisions](results/decisions.csv) · [Full summary](results/summary.csv) · [Input changes](results/training.json) · [Control analysis](exploration.md) · [Reproduce](replay.md)
+
+Run `python -m experiments.grading_results` from the repository root with Python 3.12 to check all reported observations, diagnostics and simulations. This offline command does not rent a GPU or contact any model endpoint. The original training code is [pinned here](https://github.com/BrandeisPatrick/openbench/tree/157f246d228680c888c82cf1b5d5bd2d9f65a558/experiments/factorial).
+
+## What the fits learned
+
+Both graders assessed the same 4,096 training answers from Qwen2.5-1.5B-Instruct. Rescue changed inputs on 383/512 questions under either learner. Bonus changed supervised weights on 215 and DPO preferences on 169. The mean preference gap increased on the sampled training pairs of every fit. Under the earlier zero threshold Bonus would have changed DPO preferences on just nine questions. This is an [input calculation](results/zero_cutoff_inputs.json) with no counterfactual training.
+
+| Sealed comparison | AI hits | Program hits | Wrong | Abstentions | Forced correct |
+|---|---:|---:|---:|---:|---:|
+| Primary | 0/4 | 0/2 | 0 | 6 | 3/6 |
+| Five-feature baseline | 1/4 | 0/2 | 1 | 4 | 3/6 |
+| No parent or grading decisions | 0/4 | 0/2 | 0 | 6 | 3/6 |
+| Calibration on the other learner | 0/4 | 0/2 | 0 | 6 | 3/6 |
+| No explicit length features | 0/4 | 0/2 | 0 | 6 | 4/6 |
+
+With the primary detector, all three held-out DPO fits had an AI-assisted neighbor. All three held-out supervised fits had a program-only neighbor. Relaxing only the radius cannot give more correct calls than forced classification. The 0/11 control flags contain no evidence of specificity because the detector abstained throughout. Omitting one test template at a time yielded at most one call among six, on the DPO Rescue fit in two of the sixteen deletions.
+
+**Directional diagnostic.** On the original wording all six DPO policies increased the association between grades at the specified threshold, contrary to the predicted decrease for Rescue and absence of change for Program. All six SFT fits had no call. No fitted model triggered a call on the rewording. Selecting from three or four candidates by Rescue produced the negative direction on the original wording without changing weights. [Counts and exact tails](results/interactions.csv).
+
+## Calibration before fitting
+
 The [protocol](../factorial/protocol.md) distinguishes a grader that can rescue program failures from one that can add a bonus on program passes. Both effects require different grades for answers to the same question. We checked this on development problems before training. Each row below covers 48 prompts (24 problems in two wordings), 16 replies per prompt. All four datasets are diagnostic.
 
 | Development condition | Both fail | AI only | Program only | Both pass | Rescue prompts | Bonus prompts | Capped |

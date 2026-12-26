@@ -2,7 +2,13 @@
 
 **Can a model's replies reveal whether an AI grader influenced its training?** We test for a specific intervention on open models before considering what could transfer to a frontier API.
 
-[Study protocol](experiments/factorial/protocol.md) · [Grader validation](experiments/grading_results/) · [Numerical replay](experiments/grading_results/replay.md) · [Working paper](https://github.com/BrandeisPatrick/manuscripts/blob/main/post-training/paper.pdf) · [Earlier studies](STUDIES.md)
+[Study protocol](experiments/factorial/protocol.md) · [Results and validation](experiments/grading_results/) · [Numerical replay](experiments/grading_results/replay.md) · [Working paper](https://github.com/BrandeisPatrick/manuscripts/blob/main/post-training/paper.pdf) · [Earlier studies](STUDIES.md)
+
+## What the blind test found
+
+The detector abstained on all six hidden models and all eleven controls. When forced to choose, it matched the learning procedure on **6/6** but identified whether AI influenced the reward on only **3/6**. It gave all DPO fits the AI-assisted label and all supervised fits the program-only label. [Blind receipt](https://github.com/BrandeisPatrick/openbench/commit/5dcc48452b87587ca32f2a5a8d346c5515d376bb) · [Result table](experiments/grading_results/results/summary.csv) · [Individual decisions](experiments/grading_results/results/decisions.csv)
+
+A narrower pattern emerged **after unblinding**. All four Rescue fits produced more AI-only passes than the eight other fits, averaging the two wordings equally. The same cutoff also flagged at least five controls without any training. The separation failed on the second wording alone. [Scores and limits](experiments/grading_results/exploration.md)
 
 ## The controlled experiment
 
@@ -28,10 +34,7 @@ Use Python 3.12. The first command synchronizes the environment. The replay comm
 
 ```sh
 uv sync
-uv run python -m experiments.grading_results.development
-uv run python -m experiments.grading_results.rubric
-uv run python -m experiments.grading_results.validation
-uv run python -m experiments.grading_results.sensitivity
+uv run python -m experiments.grading_results
 ```
 
 For a new run, review the [GPU setup and privacy notes](experiments/factorial/README.md). Run this command on one prepared GPU to generate the training bank, train all twelve adapters and evaluate the models and controls.

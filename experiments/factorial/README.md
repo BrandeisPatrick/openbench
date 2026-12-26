@@ -25,4 +25,4 @@ Verify the collected data with `python -m experiments.factorial --verify --phase
 
 ## Status
 
-The final judgment rule passed the constructed checks and showed false rejections on generated answers. [Development checks and validation](../grading_results/) document the changes made before fitting. The study tests an implemented grader. No decision about the training history of any Claude Opus model follows from this design alone.
+The [completed blind test](../grading_results/) produced six abstentions. Requiring a label gives three correct answers out of six on AI involvement, while the nearest example uses the correct learning procedure in all six cases. The [prediction receipt](https://github.com/BrandeisPatrick/openbench/commit/5dcc48452b87587ca32f2a5a8d346c5515d376bb) precedes the label release. The final judgment rule passed the constructed checks and showed false rejections on generated answers. [Development checks and validation](../grading_results/) document the changes made before fitting. The study tests an implemented grader. No decision about the training history of any Claude Opus model follows from this design alone.

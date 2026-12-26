@@ -48,6 +48,7 @@ CHECKS = (
     ("graders",),
     ("cutoffs",),
     ("probe",),
+    ("grading_results",),
 )
 
 
