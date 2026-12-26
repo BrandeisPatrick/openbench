@@ -91,3 +91,13 @@ def test_validation_and_study_threshold_agree():
         **{"in": 7},
     )
     assert inputs.validate(score, request, True)["j"] == 0
+
+
+def test_development_rejections():
+    from experiments.grading_results import margin
+
+    got, review = margin.validation()
+    assert got["program_pass"] == 162
+    assert got["program_only"] == got["all_positive"] == got["only_match"] == 29
+    assert got["zero_paired_bonus"] == 0
+    assert review == {"match": 27}
