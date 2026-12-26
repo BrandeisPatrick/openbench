@@ -4,7 +4,7 @@ from experiments import grader_access
 from experiments.factorial import design as d
 from experiments.factorial import mask, recover
 from experiments.factorial.features import aggregate
-from experiments.grading_results import seal
+from experiments.grading_results import observations, outcomes, seal
 
 
 def test_end_to_end(tmp_path):
@@ -60,3 +60,48 @@ def test_end_to_end(tmp_path):
     report = recover.report(anonymous, full, truth)
     assert report["grading"]["six_blocks"]["trained_screen"]
     assert set(seal.length_check(anonymous, full)) == {"without_length", "length_only"}
+    primary, sub, calls = outcomes.all_calls(
+        anonymous, full, grader_access.predict(grader_access.strip(anonymous)), truth
+    )
+    assert primary == report
+    rows = outcomes.table_summary(sub)
+    assert len(rows) == 7
+    assert len(calls) == 141
+    outcomes.consistency_check(calls, rows)
+    assert len(outcomes.omit_template(anonymous)) == 16 * 17
+    assert len(outcomes.paired_effects(anonymous, truth)) == 8 * 9
+    v, t = outcomes.panel_values(anonymous, full, truth)
+    assert len(v) == 24 and len(t) == 46
+
+
+def test_observation_replay():
+    import pytest
+
+    def answer(k, j, f):
+        judge = int(j % 2 == 0)
+        correct = int(j % 4 == 1)
+        v = None if j % 3 == 0 else j % 4
+        m = correct if v is not None else 0
+        return dict(
+            id=k,
+            form=f,
+            draw=j,
+            text="a  b" if j % 3 == 0 else "a b " + str(j % 5),
+            v=v,
+            m=m,
+            j=judge,
+            n=20 + j,
+            stop="stop",
+            c="missing" if v is None else "right" if m else "other",
+            parts={
+                x: [12 if judge else 1, -12 if judge else 1, 64] for x in ("match", "work", "valid")
+            },
+        )
+
+    raw = [answer(k, i, f) for k, f, i, _ in d.schedule("model")]
+    saved = list(observations.collapse(raw))
+    assert not set(saved[0]) & {"text", "v", "seed"}
+    assert aggregate(raw) == aggregate(observations.expand(saved, "model"))
+    saved[0]["j"] = 0
+    with pytest.raises(ValueError, match="AI judgment"):
+        list(observations.expand(saved, "model"))
