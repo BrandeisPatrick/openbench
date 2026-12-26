@@ -261,3 +261,34 @@ def test_noncentral_conditional_laws_and_identification():
     assert mag.retain(
         dict(rescue=True, additive=False, neutral=False, bonus=False, additive3=True), True
     ) == ("rescue", "additive")
+
+
+def test_likelihood_ceilings_and_identical_alternatives():
+    from experiments.probe import likelihood as ll
+
+    for v in (Fraction(1, 3), Fraction(0), Fraction(15, 64), Fraction(1), Fraction(1, 7)):
+        w = ll.upper(v)
+        assert w * w >= v * ll.SCALE**2
+        assert w == 0 or (w - 1) ** 2 < v * ll.SCALE**2
+    h = (1, 1, 1, 1)
+    candidates = ll.laws([h])
+    for k, v in candidates.items():
+        observed = tuple(int(p * 64) for p in v[0])
+        assert sum(observed) == 64
+        assert ll.maximum([h], [observed]) == [k]
+        assert ll.affinity(v[0], v[0]) == ll.SCALE
+    rows = list(ll.bounds(audit.stable_pools()))
+    assert len(rows) == 28
+    assert max(float(r[-1]) for r in rows if r[1] == "all") < 0.000026
+
+
+def test_check_mode(monkeypatch, tmp_path):
+    import sys
+
+    from experiments.probe import __main__ as entry
+
+    (tmp_path / "one.csv").write_bytes(b"row\n1\n")
+    monkeypatch.setattr(sys, "argv", ["probe"])
+    monkeypatch.setattr(entry, "OUT", tmp_path)
+    monkeypatch.setattr(entry, "tables", lambda: {"one": b"row\n1\n"})
+    entry.main()

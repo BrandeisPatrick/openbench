@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from ..graders.collect import encode
-from . import audit, magnitude, pooling, selectors, sensitivity
+from . import audit, likelihood, magnitude, pooling, selectors, sensitivity
 from .conditional import read_counts, test_tables
 from .index import ROOT
 
@@ -67,6 +67,9 @@ def tables():
             SIM_HEADER,
             pooling.summary(pools),
         ),
+        "likelihood": encode(
+            ["selector", "rival", "pools", "post_draws", "upper"], likelihood.bounds(pools)
+        ),
         "magnitude": encode(
             [
                 "menu",
@@ -119,7 +122,25 @@ def main():
     modes.add_argument("--export", type=Path, help="Create a new directory with recomputed tables")
     modes.add_argument("--score", type=Path, help="Test complete pre/post counts in a CSV")
     modes.add_argument("--known-pools", type=Path, help="Test selection rules on known pools")
+    modes.add_argument(
+        "--fully-specified",
+        type=Path,
+        help="Compare the seven likelihoods assuming known pools and no extra grade shifts",
+    )
     args = parser.parse_args()
+    if args.fully_specified:
+        with args.fully_specified.open(newline="") as f:
+            pools, samples = magnitude.read_pools(f)
+        print(
+            json.dumps(
+                {
+                    "maximum_likelihood": likelihood.maximum(pools, [y for _, y in samples]),
+                    "scope": "Only under the seven fully specified selection laws.",
+                },
+                indent=2,
+            )
+        )
+        return
     if args.known_pools:
         with args.known_pools.open(newline="") as f:
             print(json.dumps(magnitude.score(f), indent=2))

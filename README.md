@@ -6,9 +6,9 @@
 
 ## Can a probe tell when an AI grade changes a reward?
 
-On the same question, compare how often a program and an AI judge agree before and after an intervention. A [conditional test](experiments/probe/) distinguishes two idealized rules under explicit assumptions. The AI can rescue a program failure or add a bonus to a pass. We tested the design on 191 selected pools of archived DeepSeek R1 replies, changing only which answer gets returned. In 4,096 simulations per rule, the test detected Rescue 4,096 times and Bonus 3,001 times. It flagged 4.2–5.0% of control simulations. The result illustrates the risk of attributing an inference change to training. The archived Opus replies lack the paired grades required for the test.
+On a fixed question, we test whether a second grader tends to rescue failed answers or reward successful ones. A [probe using two grades](experiments/probe/) can distinguish these effects under explicit assumptions. In controlled simulations on 191 archived pools we changed only which answer a service returns. With a known pool and two candidates, a test uniquely identified Rescue in 973 of 1,024 trials and equal addition in 975. When an unmodeled third candidate entered the additive selector, 891 of 1,024 trials were incorrectly called Rescue. Allowing for the extra candidate cut those calls to 11 and left 952 ambiguous. This is evidence about selection. No verified training intervention or Opus history was recovered by this probe.
 
-[Proof and example](experiments/probe/#what-is-identifiable) · [Question index](experiments/probe/addresses.csv) · [Simulation results](experiments/probe/results/pooling.csv) · [Opus feasibility](experiments/probe/results/opus.csv)
+[Proof and example](experiments/probe/#what-is-identifiable) · [Question index](experiments/probe/addresses.csv) · [Simulation results](experiments/probe/results/magnitude.csv) · [Likelihood bound](experiments/probe/results/likelihood.csv) · [Opus feasibility](experiments/probe/results/opus.csv)
 
 ## Can we recover the method on open models and apply it to Opus?
 

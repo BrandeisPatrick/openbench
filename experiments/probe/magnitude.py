@@ -40,7 +40,7 @@ def retain(passed, expanded):
     )
 
 
-def score(f):
+def read_pools(f):
     rows = csv.reader(f, strict=True)
     if tuple(next(rows, ())) != COLUMNS:
         raise ValueError(f"Expected {','.join(COLUMNS)}")
@@ -59,6 +59,17 @@ def score(f):
         data = tuple(map(int, r[1:]))
         pools.append(data[:4])
         tables.append((data[4:8], data[8:]))
+    if (
+        not pools
+        or any(min(h) < 1 or sum(h) > 8 for h in pools)
+        or any(sum(x) == 0 or sum(y) == 0 for x, y in tables)
+    ):
+        raise ValueError("Each known pool must contain all cells, 4 to 8 answers and both samples")
+    return pools, tables
+
+
+def score(f):
+    pools, tables = read_pools(f)
     results = {k: test_tables(tables, v).p_value for k, v in candidates(pools).items()}
     passed = {k: p > ALPHA for k, p in results.items()}
     return {

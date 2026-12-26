@@ -109,4 +109,42 @@ Write x for the number of 00 replies, y for 01 and 10 combined, and n for the po
 
 In the [191 pools](results/effects.csv), the median K is 0.20 for Rescue, 0.4375 for addition and 1.40 for Bonus. The distances from one help explain the unequal power. As a [sensitivity check](sensitivity.md), the block test can use its entire 5% allowance by randomizing at the first non-rejected count in each tail. Integrating over this extra randomness gives 12.49% positive calls for Bonus. The full-table test remains substantially more sensitive here even with its conservative threshold.
 
+## Does the size of the change identify the selector?
+
+The [known-pool design](magnitude.md) gives the auditor the true distribution of candidates in each pool, independently of the observed data. Let z = n − x − y be the number of double passes. Rescue gives K = x/(n+x). Addition gives x(n+x+y)/(2x+y)². Since n+x > 2x+y, the additive K exceeds the Rescue K. On all 70 small tables the order is Rescue < addition < 1 < Bonus. This is a statement about the population quantities.
+
+For each proposed selector we multiply the conditional weights within each question by its K raised to the feasible later 11 count. Keep every candidate whose two-sided conditional probability exceeds 0.05. A unique call requires one surviving group. Unchanged, program only and judge only form one neutral group under this comparison. When the true law is listed, a wrong unique call requires rejecting it. This gives a 5% upper bound on the probability of such a call in the experiment, with no guarantee conditional on getting a unique answer. Separate tests do not guarantee the inclusion of every compatible rule simultaneously.
+
+The [fresh simulations](results/magnitude.csv) use 1,024 trials for each of seven scenarios. The table shows all six outcomes for the comparisons highlighted in the paper. Every trial uses 191 pools with 16 observed replies per policy per pool.
+
+| True selection | Draws allowed for addition | Rescue | Addition | Neutral | Bonus | Several | None |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Rescue, two | Two | 973 | 0 | 0 | 0 | 0 | 51 |
+| Addition, two | Two | 0 | 975 | 0 | 0 | 0 | 49 |
+| Addition, three | Two | 891 | 57 | 0 | 0 | 72 | 4 |
+| Rescue, two | Two or three | 266 | 25 | 0 | 0 | 707 | 26 |
+| Addition, two | Two or three | 0 | 985 | 0 | 0 | 0 | 39 |
+| Addition, three | Two or three | 11 | 57 | 0 | 0 | 952 | 4 |
+
+When three candidate draws are allowed for addition, retain the additive group if either selector fits. This removes most false Rescue calls under the three-draw alternative, largely by allowing ambiguity. In the two-only analysis of three-draw data, a sole addition result still picks the wrong number of draws. These are tests of compatibility with the chosen interaction statistic. They discard information about each grade's overall frequency.
+
+## If the complete selection laws are known
+
+A stronger observer trusts every grade probability, rules out all additional shifts and knows that one of seven exact laws holds. Maximize the probability of the observed post-change cells. If a rival has at least the likelihood of the true law, each such sample path has true probability at most the geometric mean of its probabilities under the two laws. Sum over paths. Independence turns the sum into a product of per-prompt affinities, each raised to the number of draws. Sum over the six rivals to bound the probability of any wrong maximum.
+
+The [largest bound](results/likelihood.csv) is below 0.000026 with 16 selected draws per pool. This is a mathematical upper bound in a simple, fully specified experiment. It uses no measured accuracy on trained models. [The implementation](likelihood.py) rounds each square root upward to the next multiple of 10⁻¹² and computes the product and union bound with integers before rounding upward for display.
+
+Both stronger analyses take a CSV with the following columns.
+
+```text
+prompt,pool00,pool01,pool10,pool11,pre00,pre01,pre10,pre11,post00,post01,post10,post11
+```
+
+Use exact counts from an independently known, uniform, four-to-eight candidate pool for each prompt. Do not use the sampled pre counts to estimate these four extra inputs. The likelihood command accepts the same file but uses only the known pool and the post counts. It always returns the maximizers, even when all seven hypotheses are poor.
+
+```sh
+uv run python -m experiments.probe --known-pools runs/known.csv
+uv run python -m experiments.probe --fully-specified runs/known.csv
+```
+
 **Next validation.** Freeze a separate set of questions, use genuinely matched training runs sharing a base and examples, and hold out a model family. Compare against changes in decoding and answer selection with the checkpoint fixed. Reward proxies that disagree with the actual graders, different ancestors or unknown serving changes can defeat attribution. No weight or API call was needed here.
