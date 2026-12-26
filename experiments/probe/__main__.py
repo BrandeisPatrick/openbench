@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from ..graders.collect import encode
-from . import audit, likelihood, magnitude, pooling, selectors, sensitivity
+from . import audit, likelihood, magnitude, pooling, profile, selectors, sensitivity
 from .conditional import read_counts, test_tables
 from .index import ROOT
 
@@ -67,6 +67,28 @@ def tables():
             SIM_HEADER,
             pooling.summary(pools),
         ),
+        "profile": encode(
+            [
+                "panel",
+                "selector",
+                "draws",
+                "test",
+                "pools",
+                "replies",
+                "trials",
+                "truth",
+                "rescue",
+                "additive",
+                "neutral",
+                "bonus",
+                "several",
+                "none",
+                "excludes_true",
+                "gains",
+                "losses",
+            ],
+            profile.comparison(pools),
+        ),
         "likelihood": encode(
             ["selector", "rival", "pools", "post_draws", "upper"], likelihood.bounds(pools)
         ),
@@ -127,7 +149,14 @@ def main():
         type=Path,
         help="Compare the seven likelihoods assuming known pools and no extra grade shifts",
     )
+    modes.add_argument(
+        "--profile", type=Path, help="Retain each known pool's conditional likelihood"
+    )
     args = parser.parse_args()
+    if args.profile:
+        with args.profile.open(newline="") as f:
+            print(json.dumps(profile.score(f), indent=2))
+        return
     if args.fully_specified:
         with args.fully_specified.open(newline="") as f:
             pools, samples = magnitude.read_pools(f)
