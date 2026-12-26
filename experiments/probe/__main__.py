@@ -5,15 +5,37 @@ import json
 from pathlib import Path
 
 from ..graders.collect import encode
-from . import audit, pooling, selectors
+from . import audit, pooling, selectors, sensitivity
 from .conditional import read_counts, test_tables
 from .index import ROOT
 
 OUT = ROOT / "results"
 
 
+SIM_HEADER = [
+    "rule",
+    "pools",
+    "replies",
+    "experiments",
+    "blocks_mean_informative",
+    "blocks_negative",
+    "blocks_positive",
+    "blocks_inconclusive",
+    "pooled_mean_informative",
+    "pooled_negative",
+    "pooled_positive",
+    "pooled_inconclusive",
+    "event",
+    "pooled_only",
+    "blocks_only",
+    "difference",
+    "mc_se",
+]
+
+
 def tables():
     audit.addresses()
+    pools = audit.stable_pools()
     keys = ("original", "reparsed")
     order = [audit.order(k == "reparsed").values() for k in keys]
     return {
@@ -42,26 +64,17 @@ def tables():
             audit.opus(),
         ),
         "pooling": encode(
-            [
-                "rule",
-                "pools",
-                "replies",
-                "experiments",
-                "blocks_mean_informative",
-                "blocks_negative",
-                "blocks_positive",
-                "blocks_inconclusive",
-                "pooled_mean_informative",
-                "pooled_negative",
-                "pooled_positive",
-                "pooled_inconclusive",
-                "event",
-                "pooled_only",
-                "blocks_only",
-                "difference",
-                "mc_se",
-            ],
-            pooling.summary(audit.stable_pools()),
+            SIM_HEADER,
+            pooling.summary(pools),
+        ),
+        "challenge": encode(SIM_HEADER, pooling.summary(pools, ("additive",))),
+        "effects": encode(
+            ["rule", "pools", "k_min", "k_median", "k_max", "random_negative", "random_positive"],
+            sensitivity.effects(pools),
+        ),
+        "histograms": encode(
+            ["k", "n00", "n01", "n10", "n11", "rows", "rescue", "bonus", "additive"],
+            sensitivity.histograms(pools),
         ),
         "selectors": encode(
             [
@@ -77,7 +90,7 @@ def tables():
                 "prob_positive",
                 "prob_inconclusive",
             ],
-            selectors.replay(audit.stable_pools()),
+            selectors.replay(pools),
         ),
     }
 

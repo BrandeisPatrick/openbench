@@ -14,7 +14,11 @@ REWARDS = {
     "judge": (0, 1, 0, 1),
     "rescue": (0, 1, 1, 1),
     "bonus": (0, 0, 1, 2),
+    "additive": (0, 1, 1, 2),
 }
+
+
+PRIMARY = ("unchanged", "program", "judge", "rescue", "bonus")
 
 
 def policies(hist, rule):
@@ -99,7 +103,7 @@ def calls(rates):
 
 def replay(pools):
     rows = []
-    for rule in REWARDS:
+    for rule in PRIMARY:
         rates = [orientations(pool, rule) for pool in pools]
         pos, neg = map(sum, zip(*rates, strict=True))
         for repeats in (1, 8):

@@ -1,0 +1,2 @@
+rule,pools,replies,experiments,blocks_mean_informative,blocks_negative,blocks_positive,blocks_inconclusive,pooled_mean_informative,pooled_negative,pooled_positive,pooled_inconclusive,event,pooled_only,blocks_only,difference,mc_se
+additive,191,6112,4096,23.67431641,1575,0,2521,168.59472656,4096,0,0,negative,2521,0,0.61547852,0.00760221

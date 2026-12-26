@@ -9,7 +9,7 @@ from itertools import combinations, product
 
 import numpy as np
 import pytest
-from experiments.probe import audit, index, pooling
+from experiments.probe import audit, index, pooling, sensitivity
 from experiments.probe import conditional as stats
 from experiments.probe import selectors as sel
 from experiments.probe.__main__ import OUT
@@ -95,7 +95,9 @@ def test_directions_and_selection_by_enumeration():
             )
             assert tuple(Fraction(chosen[i], len(pool) ** 2) for i in range(4)) == q
             a, b = sel.orientations(hist, rule)
-            assert int(a > b) - int(a < b) == {"rescue": -1, "bonus": 1}.get(rule, 0)
+            assert int(a > b) - int(a < b) == {"rescue": -1, "bonus": 1, "additive": -1}.get(
+                rule, 0
+            )
             ratio = [v / u for u, v in zip(p, q, strict=True)]
             for i, k in enumerate((7, 11, 21, 33)):
                 ratio[i] *= k  # row multipliers 1, 3 and column multipliers 7, 11
@@ -202,3 +204,19 @@ def test_question_export_requires_an_exact_shard(monkeypatch):
     row["source"] = "changed"
     with pytest.raises(ValueError, match="differs"):
         index.rebuild(load)
+
+
+def test_additive_identity_and_boundary():
+    truth = list(sensitivity.histograms(audit.stable_pools()))
+    assert len(truth) == 70 and sum(row[5] for row in truth) == 191
+    assert all(row[6] < row[8] < 1 < row[7] for row in truth)
+    assert {row[0] for row in truth} == set(range(4, 9))
+    for t, k in enumerate(sel.cutoffs(100)):
+        w = sensitivity.boundary(t, k)
+        assert 0 <= w < 1
+        assert sum(math.comb(t, j) for j in range(k + 1)) + w * math.comb(t, k + 1) == Fraction(
+            2**t, 40
+        )
+    for n in (0, 1, 5, 11):
+        rates = [(Fraction(1, 9), Fraction(1, 9))] * n
+        assert sensitivity.randomized(rates) == pytest.approx((0.025, 0.025))

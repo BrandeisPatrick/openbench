@@ -101,4 +101,12 @@ The [follow-up](pooling.md) uses 4,096 simulated experiments per rule. Each expe
 
 The [implementation](pooling.py) uses NumPy PCG64, seed 26122601 with a separate index per rule in table order, and batches of 64. It evaluates the conditional probabilities in double precision, checking borderline outcomes with the integer scorer. The [tests](../../tests/test_probe.py) verify all two-plus-two patterns, small allocations of labeled draws, ordered candidate pairs, analytical and simulation probabilities, and scalar versus vectorized laws.
 
+## Does a negative direction identify Rescue?
+
+[No.](results/challenge.csv) We added a challenge after the four-rule study. Give the program and judge one point each, then use the same best-of-two selector. This always values the judge, even on passes. Yet the full test called a negative direction in all 4,096 simulations with this additive reward. That is also the direction predicted by Rescue.
+
+Write x for the number of 00 replies, y for 01 and 10 combined, and n for the pool size. For additive rewards 0, 1 and 2 the three multipliers are x/n, (2x+y)/n and (n+x+y)/n. Hence K = x(n+x+y)/(2x+y)². Subtract the numerator from the denominator to get x(3x+3y−n)+y², strictly positive for x ≥ 1, y ≥ 2 and n ≤ 8. [All 70 possible histograms](results/histograms.csv) therefore have K below one. The two rules need not produce the same magnitude.
+
+In the [191 pools](results/effects.csv), the median K is 0.20 for Rescue, 0.4375 for addition and 1.40 for Bonus. The distances from one help explain the unequal power. As a [sensitivity check](sensitivity.md), the block test can use its entire 5% allowance by randomizing at the first non-rejected count in each tail. Integrating over this extra randomness gives 12.49% positive calls for Bonus. The full-table test remains substantially more sensitive here even with its conservative threshold.
+
 **Next validation.** Freeze a separate set of questions, use genuinely matched training runs sharing a base and examples, and hold out a model family. Compare against changes in decoding and answer selection with the checkpoint fixed. Reward proxies that disagree with the actual graders, different ancestors or unknown serving changes can defeat attribution. No weight or API call was needed here.

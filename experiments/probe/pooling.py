@@ -5,7 +5,7 @@ import math
 import numpy as np
 
 from .conditional import ALPHA, test_tables
-from .selectors import REWARDS, cutoffs, policies
+from .selectors import PRIMARY, REWARDS, cutoffs, policies
 
 SEED = 26122601
 DRAW = 16
@@ -108,10 +108,10 @@ def simulate(pools, rule, n=REPLICATES):
     return np.vstack(rows)
 
 
-def summary(pools):
-    for rule in REWARDS:
+def summary(pools, rules=PRIMARY):
+    for rule in rules:
         sim = simulate(pools, rule)
-        goal = {"rescue": -1, "bonus": 1}.get(rule)
+        goal = {"rescue": -1, "bonus": 1, "additive": -1}.get(rule)
         d = (sim[:, :2] != 0 if goal is None else sim[:, :2] == goal).astype(int)
         diff = d[:, 1] - d[:, 0]
         record = [rule, len(pools), 2 * DRAW * len(pools), len(sim)]
@@ -121,7 +121,7 @@ def summary(pools):
             )
         yield [
             *record,
-            "either" if goal is None else rule,
+            "either" if goal is None else ("negative" if rule == "additive" else rule),
             int((diff == 1).sum()),
             int((diff == -1).sum()),
             f"{diff.mean():.8f}",
