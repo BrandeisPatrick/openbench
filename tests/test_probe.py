@@ -1,0 +1,204 @@
+"""Check the probe against explicit allocations, known laws and archived inputs."""
+
+import csv
+import io
+import math
+from collections import Counter
+from fractions import Fraction
+from itertools import combinations, product
+
+import numpy as np
+import pytest
+from experiments.probe import audit, index, pooling
+from experiments.probe import conditional as stats
+from experiments.probe import selectors as sel
+from experiments.probe.__main__ import OUT
+
+
+def test_single_prompt_and_null_rows():
+    assert stats.counts("0001", "1011") == (1, 2, 0, 1)
+    with pytest.raises(ValueError):
+        stats.counts("0x", "01")
+    with pytest.raises(ValueError):
+        stats.counts("00", "1")
+    with pytest.raises(ValueError):
+        stats.test_tables([])
+    a, b = (1, 0, 0, 1), (0, 1, 1, 0)
+    x = stats.test_tables([(a, b)] * 6)
+    assert (x.p_value, x.direction) == (Fraction(1, 32), "negative")
+    assert stats.test_tables([(b, a)] * 6).direction == "positive"
+    assert stats.test_tables([(b, a)] * 5).direction == "inconclusive"
+    assert stats.test_tables([(a, b), (b, a)]).p_value == 1
+    assert stats.test_tables([(a, a)]).informative == 0
+    assert stats.test_tables([((1, 0, 0, 3), (0, 2, 1, 1))]).p_value == Fraction(1, 2)
+
+
+def test_integer_weights_against_distinguishable_ball_assignments():
+    """Brute-force the permitted allocations of labeled draws, with margin constraints."""
+    for cells in ((0, 1, 2, 3), (0, 0, 1, 2, 3, 3, 3), (0, 0, 1, 1, 2, 2, 3, 3), (0, 0, 1, 2, 3)):
+        totals = Counter(cells)
+        for cut in range(1, len(cells)):
+            alternatives = {}
+            for chosen in combinations(range(len(cells)), cut):
+                r = Counter(cells[i] for i in chosen)
+                x = tuple(totals[i] - r[i] for i in range(4))
+                y = tuple(r[i] for i in range(4))
+                key = r[1] + r[3], r[2] + r[3]
+                alternatives.setdefault(key, []).append((x, y))
+            for group in alternatives.values():
+                for x, y in set(group):
+                    left = sum(v[3] <= y[3] for _, v in group)
+                    right = sum(v[3] >= y[3] for _, v in group)
+                    result = stats.test_tables([(x, y)])
+                    assert result.left == Fraction(left, len(group))
+                    assert result.right == Fraction(right, len(group))
+
+
+def test_two_replies_need_opposing_diagonals():
+    for cells in product(range(4), repeat=4):
+        x, y = (tuple(z.count(i) for i in range(4)) for z in (cells[:2], cells[2:]))
+        info = stats.test_tables([(x, y)]).informative
+        assert info == (len(set(cells)) == 4 and sum(cells[:2]) == 3)
+    for g in product((None, 0, 1), repeat=4):
+        resolved, possible = audit.opportunity(g[:2], g[2:])
+        assert resolved == (None not in g)
+        assert possible == any(
+            sum(r[:2]) == sum(r[2:]) == 1
+            for r in product(*((0, 1) if i is None else (i,) for i in g))
+        )
+
+
+def test_input_guards():
+    h = ",".join(stats.FIELDS) + "\n"
+    m = "a,1,0,0,1,0,1,1,0\n"
+    assert stats.test_tables(stats.read_counts(io.StringIO(h + m))).prompts == 1
+    for bad in (
+        m,
+        h,
+        h + m + m,
+        h + ",1,0,0,1,0,1,1,0\n",
+        h + "b,0,0,0,0,0,1,1,0\n",
+        h + "a,1,0,x,1,0,1,1,0\n",
+        h + "a,1,-1,0,1,0,1,1,0\n",
+    ):
+        with pytest.raises(ValueError):
+            stats.test_tables(stats.read_counts(io.StringIO(bad)))
+
+
+def test_directions_and_selection_by_enumeration():
+    for hist in ((1, 1, 1, 1), (2, 1, 2, 3), (4, 2, 1, 1)):
+        pool = [i for i, n in enumerate(hist) for _ in range(n)]
+        for rule, rewards in sel.REWARDS.items():
+            p, q = sel.policies(hist, rule)
+            chosen = Counter(
+                a if rewards[a] >= rewards[b] else b for a, b in product(pool, repeat=2)
+            )
+            assert tuple(Fraction(chosen[i], len(pool) ** 2) for i in range(4)) == q
+            a, b = sel.orientations(hist, rule)
+            assert int(a > b) - int(a < b) == {"rescue": -1, "bonus": 1}.get(rule, 0)
+            ratio = [v / u for u, v in zip(p, q, strict=True)]
+            for i, k in enumerate((7, 11, 21, 33)):
+                ratio[i] *= k  # row multipliers 1, 3 and column multipliers 7, 11
+            assert a / b == ratio[0] * ratio[3] / (ratio[1] * ratio[2])
+
+
+def test_block_power_against_full_distribution():
+    rates = [(Fraction(1, 8), Fraction(1, 3)), (Fraction(1, 7), Fraction(1, 11))] * 4
+    truth = Counter()
+    for outcomes in product((-1, 0, 1), repeat=len(rates)):
+        weight = math.prod(
+            {1: a, -1: b, 0: 1 - a - b}[k] for k, (a, b) in zip(outcomes, rates, strict=True)
+        )
+        truth[len(outcomes) - outcomes.count(0), outcomes.count(1)] += weight
+    x = sel.distribution(rates)
+    for key, w in truth.items():
+        assert x[key] == pytest.approx(float(w))
+    for n, c in enumerate(sel.cutoffs(256)):
+        tail = sum(math.comb(n, i) for i in range(c + 1))
+        assert 40 * tail <= 2**n < 40 * (tail + math.comb(n, c + 1))
+
+
+def test_pooled_reference_matches_scalar():
+    pools = audit.stable_pools()
+    rng = np.random.default_rng(308)
+    pre, post = pooling.draws(rng, pools, "bonus", 6)
+    x, y = pooling.cell_counts(pre), pooling.cell_counts(post)
+    score, width, w = pooling.null_weights(x, y)
+    calls, _ = pooling.pooled(x, y)
+    for i in range(len(calls)):
+        assert calls[i] == pooling.exact(x[i], y[i])
+        for j in range(len(pools)):
+            t, weights = stats.stratum(x[i, j].tolist(), y[i, j].tolist())
+            assert t == score[i, j] and len(weights) == width[i, j] + 1
+            assert np.allclose(
+                np.array(weights) / sum(weights), w[i, j, : len(weights)], rtol=1e-12, atol=1e-15
+            )
+
+
+def test_archive_and_controls():
+    audit.addresses()
+    assert audit.coverage()[1] == ("4plus", 67659, 67659, 302, 250, 205, 191)
+    assert len(audit.stable_pools()) == 191
+    assert audit.halves() == (9644, 14, 20, 2, 9608)
+    assert audit.halves(True) == (9644, 10, 14, 0, 9620)
+    assert [audit.order(key).informative for key in (False, True)] == [141, 107]
+    assert all(audit.order(k).direction == "inconclusive" for k in (False, True))
+    assert [r[3:] for r in audit.opus() if r[1:3] == ("48", "5")] == [
+        (192, 190, 13, 2, 14),
+        (192, 191, 12, 1, 12),
+    ]
+    assert index.flags("10110101", "10111110", "10110101") == (1, 1, 1)
+    assert index.flags("10110101", "10111110", "1x110101") == (0, 0, 0)
+
+
+def test_mc_replicates_analytical_sign_power():
+    with (OUT / "selectors.csv").open() as f:
+        law = {r["rule"]: r for r in csv.DictReader(f) if r["blocks_per_pool"] == "8"}
+    with (OUT / "pooling.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == len(law) == 5
+    for r in rows:
+        n = int(r["experiments"])
+        for a in ("negative", "positive", "inconclusive"):
+            p = float(law[r["rule"]]["prob_" + a])
+            assert abs(int(r["blocks_" + a]) - n * p) < max(2, 5 * math.sqrt(n * p * (1 - p)))
+        for kind in ("blocks_", "pooled_"):
+            assert sum(int(r[kind + a]) for a in ("negative", "positive", "inconclusive")) == n
+        assert (int(r["pooled_only"]) - int(r["blocks_only"])) / n == pytest.approx(
+            float(r["difference"]), abs=1e-8
+        )
+
+
+def test_question_export_requires_an_exact_shard(monkeypatch):
+    import hashlib
+    from types import SimpleNamespace
+
+    from experiments.graders.collect import GRADES, pack, summarize
+
+    grades = [[False, False, True, True], [False, True, False, True]]
+    row = dict(
+        problem="Example",
+        answer="1",
+        source="test",
+        question_type="number",
+        solution_is_valid="Yes",
+        problem_is_valid="Yes",
+        generations_count=4,
+        correctness=dict(zip(GRADES, [*grades, grades[0]], strict=True)),
+    )
+    digest = hashlib.sha256(pack(summarize(0, [row]))[0]).hexdigest()
+    file = {"grade_hash": digest, "rows": 1}
+    monkeypatch.setattr(index, "FILES", [file])
+
+    def load(*_):
+        return SimpleNamespace(
+            iter_batches=lambda *a, **kw: [SimpleNamespace(to_pylist=lambda: [row])]
+        )
+
+    selected = []
+    raw = index.rebuild(load, selected)
+    assert raw.decode().splitlines()[1] == "0,0,test,4,0011,0101,0011,1,1,1"
+    assert selected == [{"prompt": "0:0", "problem": "Example", "reference": "1"}]
+    row["source"] = "changed"
+    with pytest.raises(ValueError, match="differs"):
+        index.rebuild(load)

@@ -47,6 +47,7 @@ CHECKS = (
     ("paths",),
     ("graders",),
     ("cutoffs",),
+    ("probe",),
 )
 
 

@@ -2,7 +2,13 @@
 
 **Can a change in behavior reveal a change in post-training?** We test predictors on releases with documented training. A score jump could reflect a different starting model, an inference change, a change in how teachers contributed to training, or several of these at once.
 
-[Read the paper](https://github.com/BrandeisPatrick/manuscripts/blob/main/post-training/paper.pdf) · [Reward tests](experiments/penalty/) · [Training domains](experiments/objectives/) · [Opus comparisons](experiments/censoring/) · [Manuscripts](https://github.com/BrandeisPatrick/manuscripts) · [Offline checks](#reproduce-the-results)
+[Read the paper](https://github.com/BrandeisPatrick/manuscripts/blob/main/post-training/paper.pdf) · [Probe and proof](experiments/probe/) · [Reward tests](experiments/penalty/) · [Training domains](experiments/objectives/) · [Opus comparisons](experiments/censoring/) · [Manuscripts](https://github.com/BrandeisPatrick/manuscripts) · [Offline checks](#reproduce-the-results)
+
+## Can a probe tell when an AI grade changes a reward?
+
+On the same question, compare how often a program and an AI judge agree before and after an intervention. A [conditional test](experiments/probe/) distinguishes two idealized rules under explicit assumptions. The AI can rescue a program failure or add a bonus to a pass. We tested the design on 191 selected pools of archived DeepSeek R1 replies, changing only which answer gets returned. In 4,096 simulations per rule, the test detected Rescue 4,096 times and Bonus 3,001 times. It flagged 4.2–5.0% of control simulations. The result illustrates the risk of attributing an inference change to training. The archived Opus replies lack the paired grades required for the test.
+
+[Proof and example](experiments/probe/#what-is-identifiable) · [Question index](experiments/probe/addresses.csv) · [Simulation results](experiments/probe/results/pooling.csv) · [Opus feasibility](experiments/probe/results/opus.csv)
 
 ## Can we recover the method on open models and apply it to Opus?
 
