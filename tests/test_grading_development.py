@@ -37,3 +37,20 @@ def test_rubric_requires_each_check():
     for k in g.PARTS:
         assert g.decision({**data, k: [3.0, 3.0, 20]})["j"] == 0
         assert g.decision({**data, k: [1.0, 2.0, 20]})["j"] == 0
+
+
+def test_rubric_and_recalibration():
+    from experiments import grader_check as check
+    from experiments.grading_results.rubric import recalibration, rubric
+
+    basic = rubric()
+    assert basic["selected"] == "format"
+    assert basic["audit"]["agree"] == 74
+    assert basic["fixtures"]["bare_box"] == basic["fixtures"]["partial"] == 0
+    revised = recalibration()
+    assert revised["selected"] == check.INSTRUCTION == "short"
+    assert sum(revised["cases"].values()) == 159
+    assert revised["original_audit"] == 89
+    assert len(list(check.cases())) == 160
+    assert {x[-1] for x in check.jobs()}.isdisjoint(x[-1] for k in g.CASES for x in g.jobs(k))
+    assert {x[1] for x in check.cases()}.isdisjoint(x[1] for x in g.fixtures())
