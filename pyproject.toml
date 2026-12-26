@@ -1,7 +1,7 @@
 [project]
 name = "openbench"
 version = "0.2.0"
-description = "Black-box evaluation of specialist integration in language models"
+description = "Black-box tests of post-training recovery in language models"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
