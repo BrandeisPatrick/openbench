@@ -1,6 +1,16 @@
 """Verify the complete AI-grading study offline. Acquisition is a separate GPU command."""
 
-from . import development, exploration, release, rubric, sensitivity, validation
+from . import (
+    comparisons,
+    development,
+    exploration,
+    release,
+    response_control,
+    robustness,
+    rubric,
+    sensitivity,
+    validation,
+)
 from .development import ROOT
 from .outcomes import csv_text
 
@@ -23,6 +33,9 @@ def main():
     output = release.compute()
     release.write_outputs(output, release.seal.ROOT, False)
     release.write_outputs(exploration.explore(), release.seal.ROOT, False)
+    robustness.run()
+    comparisons.run()
+    response_control.run()
     print("Verified the 12-fit grade recovery study and exploratory controls.")
     print(csv_text(output["summary"]), end="")
 

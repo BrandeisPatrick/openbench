@@ -6,7 +6,7 @@
 
 Run `python -m experiments.grading_results` from the repository root with Python 3.12 to check all reported observations, diagnostics and simulations. This offline command does not rent a GPU or contact any model endpoint. The original training code is [pinned here](https://github.com/BrandeisPatrick/openbench/tree/157f246d228680c888c82cf1b5d5bd2d9f65a558/experiments/factorial).
 
-## What the fits learned
+## What changed during training
 
 Both graders assessed the same 4,096 training answers from Qwen2.5-1.5B-Instruct. Rescue changed inputs on 383/512 questions under either learner. Bonus changed supervised weights on 215 and DPO preferences on 169. The mean preference gap increased on the sampled training pairs of every fit. Under the earlier zero threshold Bonus would have changed DPO preferences on just nine questions. This is an [input calculation](results/zero_cutoff_inputs.json) with no counterfactual training.
 
@@ -21,6 +21,12 @@ Both graders assessed the same 4,096 training answers from Qwen2.5-1.5B-Instruct
 With the primary detector, all three held-out DPO fits had an AI-assisted neighbor. All three held-out supervised fits had a program-only neighbor. Relaxing only the radius cannot give more correct calls than forced classification. The 0/11 control flags contain no evidence of specificity because the detector abstained throughout. Omitting one test template at a time yielded at most one call among six, on the DPO Rescue fit in two of the sixteen deletions.
 
 **Directional diagnostic.** On the original wording all six DPO policies increased the association between grades at the specified threshold, contrary to the predicted decrease for Rescue and absence of change for Program. All six SFT fits had no call. No fitted model triggered a call on the rewording. Selecting from three or four candidates by Rescue produced the negative direction on the original wording without changing weights. [Counts and exact tails](results/interactions.csv).
+
+## Further checks after opening the labels
+
+* [Matched comparisons](comparisons.md) recover the order of all three rules in four matched training groups and three groups with unchanged weights. The rule uses the known group composition. It fails on most reworded comparisons. A separate bound tests the narrower hypothesis of selection from four proposals drawn from a specified model.
+* [Parser and sampling sensitivity](exploration.md#how-much-depends-on-the-final-box) show that accepting the last correct numeric box despite trailing text erases the apparent separation.
+* [Synthetic distributions](response_control.md) measure how often the unchanged detector recognizes specified effects of selection. None of the 256 simulated panels passes the trained-target criterion at weight four.
 
 ## Calibration before fitting
 

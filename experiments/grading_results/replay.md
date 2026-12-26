@@ -51,3 +51,7 @@ We therefore report the same [diagnostic](margin.py) for the candidate bank and 
 ## Candidate subsampling
 
 [The three exact opportunity conditions](opportunities.md) give an independent check on the training-input comparisons. `opportunities.csv` reports the expected number of affected questions over uniform subsets of the original candidate slots. Only the row with eight candidates describes the performed fits.
+
+## Retrospective diagnostics
+
+`python -m experiments.grading_results` also checks the [single-score comparisons](exploration.md), [matched rules and alternative selectors](comparisons.md) and [simulation of the six-block detector](response_control.md). In addition to the public observations, the evaluation with a relaxed checker uses one binary flag per original answer indicating whether its last numeric box matches the gold answer. The flags can only be re-extracted with the original texts. The command `python -m experiments.grading_results.robustness --export-from runs/factorial-v2` verifies each original record against the anonymized release, then verifies the flag archive. Uniform half-sample calculations use only the original sealed tables.
